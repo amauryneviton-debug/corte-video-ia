@@ -74,7 +74,7 @@ for s, e, txt in TAGS:
     anim = r"{\fad(80,160)\fscx70\fscy70\t(0,160,\fscx108\fscy108)\t(160,300,\fscx100\fscy100)}"
     ev.append(f"Dialogue: 2,{ts(S)},{ts(E)},Tag,,0,0,0,,{anim}{txt}")
 # ---- parte 1 de 3: selo fixo e aviso de continuação (sem CTA; ele fica na última parte)
-ev.append(f"Dialogue: 5,{ts(0)},{ts(TOTAL)},Part,,0,0,0,,{{\\fad(150,0)}}PARTE 1/3")
+ev.append(f"Dialogue: 5,{ts(0)},{ts(TOTAL)},Part,,0,0,0,,{{\\fad(150,0)}}PARTE 1/2")
 ev.append(f"Dialogue: 5,{ts(TOTAL-1.6)},{ts(TOTAL)},Cont,,0,0,0,,{{\\fad(150,0)\\an5\\move(560,1070,540,1070,0,400)}}CONTINUA ›")
 open('entregas/legendas.ass', 'w').write(hdr + "\n".join(ev) + "\n")
 
