@@ -1,6 +1,6 @@
 import json, subprocess, sys, os
 SS = 0.6          # início no bruto
-TAIL = 3.0        # congela o último quadro para o CTA
+TAIL = 0.0        # congela o último quadro para o CTA
 SRC_END = 30.12
 D = SRC_END - SS  # duração do corte
 TOTAL = D + TAIL
@@ -24,6 +24,8 @@ Format: Name,Fontname,Fontsize,PrimaryColour,SecondaryColour,OutlineColour,BackC
 Style: Leg,Inter Black,78,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,7,0,2,60,60,330,1
 Style: Tag,Inter Black,64,&H00FFFFFF,&H00FFFFFF,&H00000000,&HB0000000,0,0,0,0,100,100,0,0,3,18,0,8,60,60,260,1
 Style: Big,Inter Black,130,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,9,0,5,60,60,0,1
+Style: Part,Inter Black,40,&H00FFFFFF,&H00FFFFFF,&H00000000,&H80000000,0,0,0,0,100,100,2,0,3,12,0,9,50,50,110,1
+Style: Cont,Inter Black,46,&H0000E6FF,&H0000E6FF,&H00000000,&H00000000,0,0,0,0,100,100,2,0,1,5,0,5,0,0,0,1
 Style: Arr,DejaVu Sans,150,&H0000E6FF,&H0000E6FF,&H00000000,&H00000000,1,0,0,0,100,100,0,0,1,8,0,5,0,0,0,1
 
 [Events]
@@ -71,15 +73,9 @@ for s, e, txt in TAGS:
     S, E = t(s), t(e)
     anim = r"{\fad(80,160)\fscx70\fscy70\t(0,160,\fscx108\fscy108)\t(160,300,\fscx100\fscy100)}"
     ev.append(f"Dialogue: 2,{ts(S)},{ts(E)},Tag,,0,0,0,,{anim}{txt}")
-# ---- CTA final
-cs = t(30.12)
-ev.append(f"Dialogue: 3,{ts(cs)},{ts(TOTAL)},Big,,0,0,0,,{{\\pos(540,820)\\fad(120,0)\\fscx60\\fscy60\\t(0,200,\\fscx110\\fscy110)\\t(200,330,\\fscx100\\fscy100)}}COMENTE\\N{{\\c{YEL}}}\"EU QUERO\"")
-ev.append(f"Dialogue: 3,{ts(cs+0.5)},{ts(TOTAL)},Big,,0,0,0,,{{\\pos(540,1130)\\fad(120,0)\\fscx60\\fscy60\\t(0,200,\\fscx105\\fscy105)\\t(200,330,\\fscx100\\fscy100)\\fs96}}E CHAMA\\NNO DIRECT")
-# seta que quica
-n = 0; x = cs + 0.9
-while x < TOTAL:
-    ev.append(f"Dialogue: 4,{ts(x)},{ts(min(x+0.6,TOTAL))},Arr,,0,0,0,,{{\\move(540,1370,540,1420,0,300)\\move(540,1370,540,1420,0,300)}}▼")
-    x += 0.6
+# ---- parte 1 de 3: selo fixo e aviso de continuação (sem CTA; ele fica na última parte)
+ev.append(f"Dialogue: 5,{ts(0)},{ts(TOTAL)},Part,,0,0,0,,{{\\fad(150,0)}}PARTE 1/3")
+ev.append(f"Dialogue: 5,{ts(TOTAL-1.6)},{ts(TOTAL)},Cont,,0,0,0,,{{\\fad(150,0)\\move(900,1760,860,1760,0,400)}}CONTINUA ›")
 open('entregas/legendas.ass', 'w').write(hdr + "\n".join(ev) + "\n")
 
 # ---- zoom: punch-in suave nos destaques
@@ -93,13 +89,13 @@ Z = "1.06+" + "+".join(terms)
 vf = (f"vidstabtransform=input=entregas/stab.trf:smoothing=12:zoom=0,"
       f"scale=w='trunc(1080*({Z})/2)*2':h=-2:eval=frame:flags=bicubic,"
       f"crop=1080:1920,eq=contrast=1.08:saturation=1.22:gamma=0.98,unsharp=5:5:0.5,"
-      f"tpad=stop_mode=clone:stop_duration={TAIL},fps=30,"
+      "fps=30,"
       f"subtitles=entregas/legendas.ass:fontsdir=/usr/share/fonts/opentype/inter:force_style=,format=yuv420p")
 open('entregas/vf.txt', 'w').write(vf)
 src = 'bruto/video.mov'
 run = lambda c: subprocess.run(c, check=True)
 run(['ffmpeg','-v','error','-y','-ss',str(SS),'-i',src,'-vf','vidstabdetect=shakiness=6:result=entregas/stab.trf','-an','-f','null','-'])
-af = f"highpass=f=90,afftdn=nr=12,loudnorm=I=-16:TP=-1.5:LRA=9,apad=pad_dur={TAIL}"
+af = f"highpass=f=90,afftdn=nr=12,loudnorm=I=-16:TP=-1.5:LRA=9"
 run(['ffmpeg','-v','error','-y','-ss',str(SS),'-i',src,'-filter_script:v','entregas/vf.txt','-af',af,
      '-t',f'{TOTAL:.2f}','-c:v','libx264','-crf','18','-preset','medium','-c:a','aac','-b:a','192k','-movflags','+faststart',
-     'entregas/anuncio_compass_9x16.mp4'])
+     'entregas/anuncio_compass_parte1_9x16.mp4'])
