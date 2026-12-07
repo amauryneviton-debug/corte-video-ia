@@ -1,0 +1,6 @@
+BRUTO 20.0s, 56 palavras, 2 frases. Índices = número da palavra (use em cortes.json e receita.json).
+F1 [0-34] 0.0-10.4s | os dois vão estar no estoque, o 1 está confirmado, é um carro da diretoria que está trocando, mesmo ano, quilômetro atrás de parecida, diferencial de um para o outro, 1 tem interna branca, diferença,
+F2 [35-55] 11.0-20.0s | todos dois revisados, versão limitade, bem parecido por fora, igual por fora, por dentro tem um diferencial, né, 1 interna branca.
+GAGUEJADAS (confira com o roteiro aprovado e corte simples): nenhuma
+SUSPEITAS (palavra comprida demais, pode ter gaguejada dentro que o transcritor não separou): palavra 33 "branca," 9.14-9.90s: gere opções com cortar.py --aparar 33 e mande ouvir; palavra 54 "interna" 18.96-19.76s: gere opções com cortar.py --aparar 54 e mande ouvir
+NOMES CITADOS (conferir grafia, pedir foto/logo): nenhum
