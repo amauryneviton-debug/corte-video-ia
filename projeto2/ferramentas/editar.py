@@ -4,7 +4,7 @@ TAIL = 0.0        # congela o último quadro para o CTA
 SRC_END = 19.98
 D = SRC_END - SS  # duração do corte
 TOTAL = D + TAIL
-W = json.load(open('bruto/palavras.json'))
+W = [w for i,w in enumerate(json.load(open('bruto/palavras.json'))) if i not in (6,22)]
 FIX = {'limitade,': 'limitada,', '1': 'um', 'quilômetro': 'quilometragem', 'atrás': '', 'de': 'de'}
 def t(x): return max(0, x - SS)
 def ts(s):

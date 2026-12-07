@@ -19,11 +19,10 @@ Dialogue: 1,0:00:00.00,0:00:00.14,Leg,,0,0,0,,{\c&H0000E6FF&\fscx118\fscy118\t(0
 Dialogue: 1,0:00:00.14,0:00:00.24,Leg,,0,0,0,,OS DOIS {\c&H0000E6FF&\fscx118\fscy118\t(0,110,\fscx100\fscy100)}VÃO{\r}
 Dialogue: 1,0:00:00.24,0:00:00.38,Leg,,0,0,0,,{\c&H0000E6FF&\fscx118\fscy118\t(0,110,\fscx100\fscy100)}ESTAR{\r} NO ESTOQUE
 Dialogue: 1,0:00:00.38,0:00:00.48,Leg,,0,0,0,,ESTAR {\c&H0000E6FF&\fscx118\fscy118\t(0,110,\fscx100\fscy100)}NO{\r} ESTOQUE
-Dialogue: 1,0:00:00.48,0:00:00.88,Leg,,0,0,0,,ESTAR NO {\c&H0000E6FF&\fscx118\fscy118\t(0,110,\fscx100\fscy100)}ESTOQUE{\r}
-Dialogue: 1,0:00:00.88,0:00:00.90,Leg,,0,0,0,,{\c&H0000E6FF&\fscx118\fscy118\t(0,110,\fscx100\fscy100)}O{\r} UM ESTÁ
-Dialogue: 1,0:00:00.90,0:00:01.00,Leg,,0,0,0,,O {\c&H0000E6FF&\fscx118\fscy118\t(0,110,\fscx100\fscy100)}UM{\r} ESTÁ
-Dialogue: 1,0:00:01.00,0:00:01.12,Leg,,0,0,0,,O UM {\c&H0000E6FF&\fscx118\fscy118\t(0,110,\fscx100\fscy100)}ESTÁ{\r}
-Dialogue: 1,0:00:01.12,0:00:02.14,Leg,,0,0,0,,{\c&H0000E6FF&\fscx118\fscy118\t(0,110,\fscx100\fscy100)}CONFIRMADO{\r}
+Dialogue: 1,0:00:00.48,0:00:00.90,Leg,,0,0,0,,ESTAR NO {\c&H0000E6FF&\fscx118\fscy118\t(0,110,\fscx100\fscy100)}ESTOQUE{\r}
+Dialogue: 1,0:00:00.90,0:00:01.00,Leg,,0,0,0,,{\c&H0000E6FF&\fscx118\fscy118\t(0,110,\fscx100\fscy100)}UM{\r} ESTÁ CONFIRMADO
+Dialogue: 1,0:00:01.00,0:00:01.12,Leg,,0,0,0,,UM {\c&H0000E6FF&\fscx118\fscy118\t(0,110,\fscx100\fscy100)}ESTÁ{\r} CONFIRMADO
+Dialogue: 1,0:00:01.12,0:00:02.14,Leg,,0,0,0,,UM ESTÁ {\c&H0000E6FF&\fscx118\fscy118\t(0,110,\fscx100\fscy100)}CONFIRMADO{\r}
 Dialogue: 1,0:00:02.14,0:00:02.58,Leg,,0,0,0,,{\c&H0000E6FF&\fscx118\fscy118\t(0,110,\fscx100\fscy100)}É{\r} UM CARRO
 Dialogue: 1,0:00:02.58,0:00:02.64,Leg,,0,0,0,,É {\c&H0000E6FF&\fscx118\fscy118\t(0,110,\fscx100\fscy100)}UM{\r} CARRO
 Dialogue: 1,0:00:02.64,0:00:02.80,Leg,,0,0,0,,É UM {\c&H0000E6FF&\fscx118\fscy118\t(0,110,\fscx100\fscy100)}CARRO{\r}
@@ -34,9 +33,8 @@ Dialogue: 1,0:00:03.64,0:00:03.80,Leg,,0,0,0,,{\c&H0000E6FF&\fscx118\fscy118\t(0
 Dialogue: 1,0:00:03.80,0:00:04.46,Leg,,0,0,0,,ESTÁ {\c&H0000E6FF&\fscx118\fscy118\t(0,110,\fscx100\fscy100)}TROCANDO{\r}
 Dialogue: 1,0:00:04.46,0:00:04.76,Leg,,0,0,0,,{\c&H0000E6FF&\fscx118\fscy118\t(0,110,\fscx100\fscy100)}MESMO{\r} ANO
 Dialogue: 1,0:00:04.76,0:00:05.38,Leg,,0,0,0,,MESMO {\c&H0000E6FF&\fscx118\fscy118\t(0,110,\fscx100\fscy100)}ANO{\r}
-Dialogue: 1,0:00:05.38,0:00:05.92,Leg,,0,0,0,,{\c&H0000E6FF&\fscx118\fscy118\t(0,110,\fscx100\fscy100)}QUILOMETRAGEM{\r} DE PARECIDA
-Dialogue: 1,0:00:05.92,0:00:06.02,Leg,,0,0,0,,QUILOMETRAGEM {\c&H0000E6FF&\fscx118\fscy118\t(0,110,\fscx100\fscy100)}DE{\r} PARECIDA
-Dialogue: 1,0:00:06.02,0:00:06.93,Leg,,0,0,0,,QUILOMETRAGEM DE {\c&H0000E6FF&\fscx118\fscy118\t(0,110,\fscx100\fscy100)}PARECIDA{\r}
+Dialogue: 1,0:00:05.38,0:00:06.02,Leg,,0,0,0,,{\c&H0000E6FF&\fscx118\fscy118\t(0,110,\fscx100\fscy100)}QUILOMETRAGEM{\r} PARECIDA
+Dialogue: 1,0:00:06.02,0:00:06.93,Leg,,0,0,0,,QUILOMETRAGEM {\c&H0000E6FF&\fscx118\fscy118\t(0,110,\fscx100\fscy100)}PARECIDA{\r}
 Dialogue: 1,0:00:06.96,0:00:07.66,Leg,,0,0,0,,{\c&H0000E6FF&\fscx118\fscy118\t(0,110,\fscx100\fscy100)}DIFERENCIAL{\r} DE UM
 Dialogue: 1,0:00:07.66,0:00:07.84,Leg,,0,0,0,,DIFERENCIAL {\c&H0000E6FF&\fscx118\fscy118\t(0,110,\fscx100\fscy100)}DE{\r} UM
 Dialogue: 1,0:00:07.84,0:00:07.96,Leg,,0,0,0,,DIFERENCIAL DE {\c&H0000E6FF&\fscx118\fscy118\t(0,110,\fscx100\fscy100)}UM{\r}
