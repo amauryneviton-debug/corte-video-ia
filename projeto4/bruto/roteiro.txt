@@ -1,0 +1,9 @@
+BRUTO 14.4s, 31 palavras, 5 frases. Índices = número da palavra (use em cortes.json e receita.json).
+F1 [0-2] 0.0-0.6s | é isso mesmo,
+F2 [3-17] 1.2-5.3s | esse é a versão top de linha, só não vem com o teto só lá,
+F3 [18-21] 5.9-8.5s | diferencial desse carro aqui,
+F4 [22-23] 9.2-9.7s | dos dois,
+F5 [24-30] 10.6-13.9s | todos os dois vão com o 2027.
+GAGUEJADAS (confira com o roteiro aprovado e corte simples): nenhuma
+SUSPEITAS (palavra comprida demais, pode ter gaguejada dentro que o transcritor não separou): palavra 24 "todos" 10.58-11.72s: gere opções com cortar.py --aparar 24 e mande ouvir
+NOMES CITADOS (conferir grafia, pedir foto/logo): nenhum

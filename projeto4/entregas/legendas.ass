@@ -1,0 +1,56 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 0
+
+[V4+ Styles]
+Format: Name,Fontname,Fontsize,PrimaryColour,SecondaryColour,OutlineColour,BackColour,Bold,Italic,Underline,StrikeOut,ScaleX,ScaleY,Spacing,Angle,BorderStyle,Outline,Shadow,Alignment,MarginL,MarginR,MarginV,Encoding
+Style: Leg,Inter Black,78,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,7,0,2,100,100,680,1
+Style: Tag,Inter Black,56,&H00FFFFFF,&H00FFFFFF,&H00000000,&HB0000000,0,0,0,0,100,100,0,0,3,16,0,8,100,100,330,1
+Style: Big,Inter Black,130,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,9,0,5,60,60,0,1
+Style: Part,Inter Black,34,&H00FFFFFF,&H00FFFFFF,&H00000000,&H80000000,0,0,0,0,100,100,2,0,3,12,0,7,100,100,450,1
+Style: Cont,Inter Black,46,&H0000E6FF,&H0000E6FF,&H00000000,&H00000000,0,0,0,0,100,100,2,0,1,5,0,5,0,0,0,1
+Style: Arr,DejaVu Sans,150,&H0000E6FF,&H0000E6FF,&H00000000,&H00000000,1,0,0,0,100,100,0,0,1,8,0,5,0,0,0,1
+
+[Events]
+Format: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text
+Dialogue: 1,0:00:00.00,0:00:00.26,Leg,,0,0,0,,{\c&H0000E6FF&\fscx118\fscy118\t(0,110,\fscx100\fscy100)}É{\r} ISSO MESMO
+Dialogue: 1,0:00:00.26,0:00:00.42,Leg,,0,0,0,,É {\c&H0000E6FF&\fscx118\fscy118\t(0,110,\fscx100\fscy100)}ISSO{\r} MESMO
+Dialogue: 1,0:00:00.42,0:00:00.87,Leg,,0,0,0,,É ISSO {\c&H0000E6FF&\fscx118\fscy118\t(0,110,\fscx100\fscy100)}MESMO{\r}
+Dialogue: 1,0:00:01.24,0:00:02.48,Leg,,0,0,0,,{\c&H0000E6FF&\fscx118\fscy118\t(0,110,\fscx100\fscy100)}ESSE{\r} É A
+Dialogue: 1,0:00:02.48,0:00:02.78,Leg,,0,0,0,,ESSE {\c&H0000E6FF&\fscx118\fscy118\t(0,110,\fscx100\fscy100)}É{\r} A
+Dialogue: 1,0:00:02.78,0:00:03.06,Leg,,0,0,0,,{\c&H0000E6FF&\fscx118\fscy118\t(0,110,\fscx100\fscy100)}VERSÃO{\r} TOP DE
+Dialogue: 1,0:00:03.06,0:00:03.42,Leg,,0,0,0,,VERSÃO {\c&H0000E6FF&\fscx118\fscy118\t(0,110,\fscx100\fscy100)}TOP{\r} DE
+Dialogue: 1,0:00:03.42,0:00:03.64,Leg,,0,0,0,,VERSÃO TOP {\c&H0000E6FF&\fscx118\fscy118\t(0,110,\fscx100\fscy100)}DE{\r}
+Dialogue: 1,0:00:03.64,0:00:04.08,Leg,,0,0,0,,{\c&H0000E6FF&\fscx118\fscy118\t(0,110,\fscx100\fscy100)}LINHA{\r}
+Dialogue: 1,0:00:04.08,0:00:04.30,Leg,,0,0,0,,{\c&H0000E6FF&\fscx118\fscy118\t(0,110,\fscx100\fscy100)}SÓ{\r} NÃO VEM
+Dialogue: 1,0:00:04.30,0:00:04.42,Leg,,0,0,0,,SÓ {\c&H0000E6FF&\fscx118\fscy118\t(0,110,\fscx100\fscy100)}NÃO{\r} VEM
+Dialogue: 1,0:00:04.42,0:00:04.54,Leg,,0,0,0,,SÓ NÃO {\c&H0000E6FF&\fscx118\fscy118\t(0,110,\fscx100\fscy100)}VEM{\r}
+Dialogue: 1,0:00:04.54,0:00:04.72,Leg,,0,0,0,,{\c&H0000E6FF&\fscx118\fscy118\t(0,110,\fscx100\fscy100)}COM{\r} O TETO
+Dialogue: 1,0:00:04.72,0:00:04.86,Leg,,0,0,0,,COM {\c&H0000E6FF&\fscx118\fscy118\t(0,110,\fscx100\fscy100)}O{\r} TETO
+Dialogue: 1,0:00:04.86,0:00:04.92,Leg,,0,0,0,,COM O {\c&H0000E6FF&\fscx118\fscy118\t(0,110,\fscx100\fscy100)}TETO{\r}
+Dialogue: 1,0:00:04.92,0:00:05.37,Leg,,0,0,0,,{\c&H0000E6FF&\fscx118\fscy118\t(0,110,\fscx100\fscy100)}SOLAR{\r}
+Dialogue: 1,0:00:05.94,0:00:07.60,Leg,,0,0,0,,{\c&H0000E6FF&\fscx118\fscy118\t(0,110,\fscx100\fscy100)}DIFERENCIAL{\r} DESSE CARRO
+Dialogue: 1,0:00:07.60,0:00:07.90,Leg,,0,0,0,,DIFERENCIAL {\c&H0000E6FF&\fscx118\fscy118\t(0,110,\fscx100\fscy100)}DESSE{\r} CARRO
+Dialogue: 1,0:00:07.90,0:00:08.22,Leg,,0,0,0,,DIFERENCIAL DESSE {\c&H0000E6FF&\fscx118\fscy118\t(0,110,\fscx100\fscy100)}CARRO{\r}
+Dialogue: 1,0:00:08.22,0:00:08.71,Leg,,0,0,0,,{\c&H0000E6FF&\fscx118\fscy118\t(0,110,\fscx100\fscy100)}AQUI{\r}
+Dialogue: 1,0:00:09.18,0:00:09.28,Leg,,0,0,0,,{\c&H0000E6FF&\fscx118\fscy118\t(0,110,\fscx100\fscy100)}DOS{\r} DOIS
+Dialogue: 1,0:00:09.28,0:00:09.93,Leg,,0,0,0,,DOS {\c&H0000E6FF&\fscx118\fscy118\t(0,110,\fscx100\fscy100)}DOIS{\r}
+Dialogue: 1,0:00:10.58,0:00:11.72,Leg,,0,0,0,,{\c&H0000E6FF&\fscx118\fscy118\t(0,110,\fscx100\fscy100)}TODOS{\r} OS DOIS
+Dialogue: 1,0:00:11.72,0:00:12.04,Leg,,0,0,0,,TODOS {\c&H0000E6FF&\fscx118\fscy118\t(0,110,\fscx100\fscy100)}OS{\r} DOIS
+Dialogue: 1,0:00:12.04,0:00:12.32,Leg,,0,0,0,,TODOS OS {\c&H0000E6FF&\fscx118\fscy118\t(0,110,\fscx100\fscy100)}DOIS{\r}
+Dialogue: 1,0:00:12.32,0:00:12.74,Leg,,0,0,0,,{\c&H0000E6FF&\fscx118\fscy118\t(0,110,\fscx100\fscy100)}VÃO{\r} COM O
+Dialogue: 1,0:00:12.74,0:00:12.90,Leg,,0,0,0,,VÃO {\c&H0000E6FF&\fscx118\fscy118\t(0,110,\fscx100\fscy100)}COM{\r} O
+Dialogue: 1,0:00:12.90,0:00:13.00,Leg,,0,0,0,,VÃO COM {\c&H0000E6FF&\fscx118\fscy118\t(0,110,\fscx100\fscy100)}O{\r}
+Dialogue: 1,0:00:13.00,0:00:14.11,Leg,,0,0,0,,{\c&H0000E6FF&\fscx118\fscy118\t(0,110,\fscx100\fscy100)}2027{\r}
+Dialogue: 2,0:00:01.20,0:00:04.00,Tag,,0,0,0,,{\fad(80,160)\fscx70\fscy70\t(0,160,\fscx108\fscy108)\t(160,300,\fscx100\fscy100)}{\c&H0000E6FF&}✔{\c&HFFFFFF&} VERSÃO {\c&H0000E6FF&}TOP DE LINHA
+Dialogue: 2,0:00:04.10,0:00:05.80,Tag,,0,0,0,,{\fad(80,160)\fscx70\fscy70\t(0,160,\fscx108\fscy108)\t(160,300,\fscx100\fscy100)}SÓ NÃO VEM COM {\c&H0000E6FF&}TETO SOLAR
+Dialogue: 2,0:00:10.50,0:00:14.00,Tag,,0,0,0,,{\fad(80,160)\fscx70\fscy70\t(0,160,\fscx108\fscy108)\t(160,300,\fscx100\fscy100)}{\c&H0000E6FF&}✔{\c&HFFFFFF&} OS DOIS {\c&H0000E6FF&}COM 2027
+Dialogue: 5,0:00:00.00,0:00:17.20,Part,,0,0,0,,{\fad(150,0)}PARTE 3/3
+Dialogue: 3,0:00:14.00,0:00:17.20,Big,,0,0,0,,{\pos(540,700)\fad(120,0)\fscx60\fscy60\t(0,200,\fscx110\fscy110)\t(200,330,\fscx100\fscy100)}COMENTE\N{\c&H0000E6FF&}"EU QUERO"
+Dialogue: 3,0:00:14.50,0:00:17.20,Big,,0,0,0,,{\pos(540,980)\fad(120,0)\fscx60\fscy60\t(0,200,\fscx105\fscy105)\t(200,330,\fscx100\fscy100)\fs96}E CHAMA\NNO DIRECT
+Dialogue: 4,0:00:14.90,0:00:15.50,Arr,,0,0,0,,{\move(540,1130,540,1170,0,300)}▼
+Dialogue: 4,0:00:15.50,0:00:16.10,Arr,,0,0,0,,{\move(540,1130,540,1170,0,300)}▼
+Dialogue: 4,0:00:16.10,0:00:16.70,Arr,,0,0,0,,{\move(540,1130,540,1170,0,300)}▼
+Dialogue: 4,0:00:16.70,0:00:17.20,Arr,,0,0,0,,{\move(540,1130,540,1170,0,300)}▼

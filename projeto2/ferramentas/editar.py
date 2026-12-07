@@ -17,14 +17,14 @@ hdr = """[Script Info]
 ScriptType: v4.00+
 PlayResX: 1080
 PlayResY: 1920
-WrapStyle: 2
+WrapStyle: 0
 
 [V4+ Styles]
 Format: Name,Fontname,Fontsize,PrimaryColour,SecondaryColour,OutlineColour,BackColour,Bold,Italic,Underline,StrikeOut,ScaleX,ScaleY,Spacing,Angle,BorderStyle,Outline,Shadow,Alignment,MarginL,MarginR,MarginV,Encoding
-Style: Leg,Inter Black,78,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,7,0,2,60,60,330,1
-Style: Tag,Inter Black,64,&H00FFFFFF,&H00FFFFFF,&H00000000,&HB0000000,0,0,0,0,100,100,0,0,3,18,0,8,60,60,260,1
+Style: Leg,Inter Black,78,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,7,0,2,100,100,680,1
+Style: Tag,Inter Black,56,&H00FFFFFF,&H00FFFFFF,&H00000000,&HB0000000,0,0,0,0,100,100,0,0,3,16,0,8,100,100,330,1
 Style: Big,Inter Black,130,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,9,0,5,60,60,0,1
-Style: Part,Inter Black,40,&H00FFFFFF,&H00FFFFFF,&H00000000,&H80000000,0,0,0,0,100,100,2,0,3,12,0,9,50,50,110,1
+Style: Part,Inter Black,34,&H00FFFFFF,&H00FFFFFF,&H00000000,&H80000000,0,0,0,0,100,100,2,0,3,12,0,7,100,100,450,1
 Style: Cont,Inter Black,46,&H0000E6FF,&H0000E6FF,&H00000000,&H00000000,0,0,0,0,100,100,2,0,1,5,0,5,0,0,0,1
 Style: Arr,DejaVu Sans,150,&H0000E6FF,&H0000E6FF,&H00000000,&H00000000,1,0,0,0,100,100,0,0,1,8,0,5,0,0,0,1
 
@@ -75,7 +75,7 @@ for s, e, txt in TAGS:
     ev.append(f"Dialogue: 2,{ts(S)},{ts(E)},Tag,,0,0,0,,{anim}{txt}")
 # ---- parte 1 de 3: selo fixo e aviso de continuação (sem CTA; ele fica na última parte)
 ev.append(f"Dialogue: 5,{ts(0)},{ts(TOTAL)},Part,,0,0,0,,{{\\fad(150,0)}}PARTE 2/3")
-ev.append(f"Dialogue: 5,{ts(TOTAL-1.6)},{ts(TOTAL)},Cont,,0,0,0,,{{\\fad(150,0)\\move(900,1760,860,1760,0,400)}}CONTINUA ›")
+ev.append(f"Dialogue: 5,{ts(TOTAL-1.6)},{ts(TOTAL)},Cont,,0,0,0,,{{\\fad(150,0)\\an5\\move(560,1070,540,1070,0,400)}}CONTINUA ›")
 open('entregas/legendas.ass', 'w').write(hdr + "\n".join(ev) + "\n")
 
 # ---- zoom: punch-in suave nos destaques

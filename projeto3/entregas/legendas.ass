@@ -1,0 +1,37 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 0
+
+[V4+ Styles]
+Format: Name,Fontname,Fontsize,PrimaryColour,SecondaryColour,OutlineColour,BackColour,Bold,Italic,Underline,StrikeOut,ScaleX,ScaleY,Spacing,Angle,BorderStyle,Outline,Shadow,Alignment,MarginL,MarginR,MarginV,Encoding
+Style: Leg,Inter Black,78,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,7,0,2,100,100,680,1
+Style: Tag,Inter Black,56,&H00FFFFFF,&H00FFFFFF,&H00000000,&HB0000000,0,0,0,0,100,100,0,0,3,16,0,8,100,100,330,1
+Style: Big,Inter Black,130,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,9,0,5,60,60,0,1
+Style: Part,Inter Black,34,&H00FFFFFF,&H00FFFFFF,&H00000000,&H80000000,0,0,0,0,100,100,2,0,3,12,0,7,100,100,450,1
+Style: Cont,Inter Black,46,&H0000E6FF,&H0000E6FF,&H00000000,&H00000000,0,0,0,0,100,100,2,0,1,5,0,5,0,0,0,1
+Style: Arr,DejaVu Sans,150,&H0000E6FF,&H0000E6FF,&H00000000,&H00000000,1,0,0,0,100,100,0,0,1,8,0,5,0,0,0,1
+
+[Events]
+Format: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text
+Dialogue: 1,0:00:00.00,0:00:00.34,Leg,,0,0,0,,{\c&H0000E6FF&\fscx118\fscy118\t(0,110,\fscx100\fscy100)}DENTRO{\r} TEM UM
+Dialogue: 1,0:00:00.34,0:00:00.80,Leg,,0,0,0,,DENTRO {\c&H0000E6FF&\fscx118\fscy118\t(0,110,\fscx100\fscy100)}TEM{\r} UM
+Dialogue: 1,0:00:00.80,0:00:00.88,Leg,,0,0,0,,DENTRO TEM {\c&H0000E6FF&\fscx118\fscy118\t(0,110,\fscx100\fscy100)}UM{\r}
+Dialogue: 1,0:00:00.88,0:00:01.75,Leg,,0,0,0,,{\c&H0000E6FF&\fscx118\fscy118\t(0,110,\fscx100\fscy100)}DIFERENCIAL{\r}
+Dialogue: 1,0:00:02.58,0:00:02.94,Leg,,0,0,0,,{\c&H0000E6FF&\fscx118\fscy118\t(0,110,\fscx100\fscy100)}NÉ?{\r} UMA INTERNA
+Dialogue: 1,0:00:02.94,0:00:03.18,Leg,,0,0,0,,NÉ? {\c&H0000E6FF&\fscx118\fscy118\t(0,110,\fscx100\fscy100)}UMA{\r} INTERNA
+Dialogue: 1,0:00:03.18,0:00:04.04,Leg,,0,0,0,,NÉ? UMA {\c&H0000E6FF&\fscx118\fscy118\t(0,110,\fscx100\fscy100)}INTERNA{\r}
+Dialogue: 1,0:00:04.04,0:00:04.16,Leg,,0,0,0,,{\c&H0000E6FF&\fscx118\fscy118\t(0,110,\fscx100\fscy100)}É{\r} BRANCA E
+Dialogue: 1,0:00:04.16,0:00:04.54,Leg,,0,0,0,,É {\c&H0000E6FF&\fscx118\fscy118\t(0,110,\fscx100\fscy100)}BRANCA{\r} E
+Dialogue: 1,0:00:04.54,0:00:05.52,Leg,,0,0,0,,É BRANCA {\c&H0000E6FF&\fscx118\fscy118\t(0,110,\fscx100\fscy100)}E{\r}
+Dialogue: 1,0:00:05.52,0:00:05.64,Leg,,0,0,0,,{\c&H0000E6FF&\fscx118\fscy118\t(0,110,\fscx100\fscy100)}OUTRA{\r} INTERNA PRETA
+Dialogue: 1,0:00:05.64,0:00:06.04,Leg,,0,0,0,,OUTRA {\c&H0000E6FF&\fscx118\fscy118\t(0,110,\fscx100\fscy100)}INTERNA{\r} PRETA
+Dialogue: 1,0:00:06.04,0:00:07.07,Leg,,0,0,0,,OUTRA INTERNA {\c&H0000E6FF&\fscx118\fscy118\t(0,110,\fscx100\fscy100)}PRETA{\r}
+Dialogue: 1,0:00:08.24,0:00:08.58,Leg,,0,0,0,,{\c&H0000E6FF&\fscx118\fscy118\t(0,110,\fscx100\fscy100)}TODOS{\r} DOIS
+Dialogue: 1,0:00:08.58,0:00:09.21,Leg,,0,0,0,,TODOS {\c&H0000E6FF&\fscx118\fscy118\t(0,110,\fscx100\fscy100)}DOIS{\r}
+Dialogue: 2,0:00:00.00,0:00:01.80,Tag,,0,0,0,,{\fad(80,160)\fscx70\fscy70\t(0,160,\fscx108\fscy108)\t(160,300,\fscx100\fscy100)}DENTRO TEM {\c&H0000E6FF&}DIFERENCIAL
+Dialogue: 2,0:00:02.90,0:00:05.30,Tag,,0,0,0,,{\fad(80,160)\fscx70\fscy70\t(0,160,\fscx108\fscy108)\t(160,300,\fscx100\fscy100)}UMA TEM {\c&H0000E6FF&}INTERNA BRANCA
+Dialogue: 2,0:00:05.50,0:00:07.40,Tag,,0,0,0,,{\fad(80,160)\fscx70\fscy70\t(0,160,\fscx108\fscy108)\t(160,300,\fscx100\fscy100)}OUTRA {\c&H0000E6FF&}INTERNA PRETA
+Dialogue: 5,0:00:00.00,0:00:09.40,Part,,0,0,0,,{\fad(150,0)}PARTE 2/3
+Dialogue: 5,0:00:07.80,0:00:09.40,Cont,,0,0,0,,{\fad(150,0)\an5\move(560,1070,540,1070,0,400)}CONTINUA ›

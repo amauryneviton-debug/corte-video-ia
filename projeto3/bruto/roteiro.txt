@@ -1,0 +1,8 @@
+BRUTO 13.7s, 15 palavras, 4 frases. Índices = número da palavra (use em cortes.json e receita.json).
+F1 [0-3] 0.0-1.5s | dentro tem um diferencial,
+F2 [4-4] 2.6-2.8s | né?
+F3 [5-12] 2.9-6.8s | Uma interna é branca e outra interna preta.  (pausa 1.4s)
+F4 [13-14] 8.2-9.0s | Todos dois.
+GAGUEJADAS (confira com o roteiro aprovado e corte simples): nenhuma
+SUSPEITAS (palavra comprida demais, pode ter gaguejada dentro que o transcritor não separou): palavra 6 "interna" 3.18-4.04s: gere opções com cortar.py --aparar 6 e mande ouvir; palavra 12 "preta." 6.04-6.82s: gere opções com cortar.py --aparar 12 e mande ouvir
+NOMES CITADOS (conferir grafia, pedir foto/logo): nenhum
