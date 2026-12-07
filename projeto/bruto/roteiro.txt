@@ -1,0 +1,10 @@
+BRUTO 30.1s, 78 palavras, 6 frases. Índices = número da palavra (use em cortes.json e receita.json).
+F1 [0-0] 0.0-0.4s | rapidinho,
+F2 [1-4] 0.9-1.7s | os dois carros estão  (REPETIDA? parecida com a seguinte)
+F3 [5-32] 2.3-11.9s | Estão acabando de entrar no estoque, são carros que, os carros vão entrar fisicamente, lá para sexta -feira, talvez os dois vão estar no estoque, um está confirmado,
+F4 [33-44] 12.5-16.7s | é um carro da diretoria que está trocando, mesmo ano, quilômetragem parecida,
+F5 [45-55] 17.2-20.4s | diferencial de um para o outro, um tem interna branca, diferença,
+F6 [56-77] 21.1-30.0s | todos os dois revisados, versão limitade, bem parecido por fora, igual por fora, por dentro tem um diferencial, né, um interna branca.
+GAGUEJADAS (confira com o roteiro aprovado e corte simples): nenhuma
+SUSPEITAS (palavra comprida demais, pode ter gaguejada dentro que o transcritor não separou): palavra 21 "sexta" 8.28-9.04s: gere opções com cortar.py --aparar 21 e mande ouvir; palavra 54 "branca," 19.16-19.92s: gere opções com cortar.py --aparar 54 e mande ouvir; palavra 76 "interna" 28.98-29.80s: gere opções com cortar.py --aparar 76 e mande ouvir
+NOMES CITADOS (conferir grafia, pedir foto/logo): Estão
