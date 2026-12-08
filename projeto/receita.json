@@ -1,0 +1,108 @@
+{
+ "estilo": {
+  "fundo": "ambiente_escuro",
+  "cor": "#F5A524",
+  "destaque": "#FFC94D",
+  "titulo_fonte": "forte",
+  "titulo_cor": "#FFFFFF",
+  "cartao": "nenhum",
+  "legenda": {
+   "tipo": "forte",
+   "fonte": "bold",
+   "palavras": 2,
+   "y": 0.72,
+   "tamanho": 40,
+   "maiusculas": false,
+   "fixo": true
+  },
+  "sons": true
+ },
+ "corrigir_indice": {
+  "1": "Salmos"
+ },
+ "chaves": [
+  "senhor",
+  "sustentará",
+  "jamais",
+  "justo",
+  "coração",
+  "movimento"
+ ],
+ "socos": [],
+ "planos": [
+  {
+   "palavras": [
+    0
+   ],
+   "layout": "rosto",
+   "ref": 0.1,
+   "titulo": "SALMOS 55:22",
+   "titulo_y": 0.15,
+   "titulo_tamanho": 110,
+   "titulo_eventos": [
+    {
+     "palavra": 8,
+     "texto": "ENTREGUE SUAS|PREOCUPAÇÕES"
+    }
+   ]
+  },
+  {
+   "palavras": [
+    14
+   ],
+   "layout": "rosto",
+   "ref": 4.2,
+   "titulo": "ELE TE|SUSTENTARÁ",
+   "titulo_y": 0.17,
+   "titulo_tamanho": 120,
+   "zoom": 1.25
+  },
+  {
+   "palavras": [
+    17
+   ],
+   "layout": "rosto",
+   "ref": 38.9,
+   "titulo": "JAMAIS",
+   "titulo_y": 0.18,
+   "titulo_tamanho": 130,
+   "titulo_eventos": [
+    {
+     "palavra": 24,
+     "texto": "O JUSTO|NÃO CAI"
+    }
+   ]
+  },
+  {
+   "palavras": [
+    27
+   ],
+   "layout": "rosto",
+   "ref": 48.7,
+   "titulo": "LEVA ESSA PALAVRA|NO CORAÇÃO",
+   "titulo_y": 0.15,
+   "titulo_tamanho": 100
+  },
+  {
+   "palavras": [
+    34
+   ],
+   "layout": "rosto",
+   "ref": 46.8,
+   "transicao": true
+  },
+  {
+   "palavras": [
+    35
+   ],
+   "layout": "final",
+   "ref": 52.9,
+   "cta": "MOVIMENTO|GERA MOVIMENTO",
+   "cta_estilo": "texto",
+   "cta_fonte": "forte",
+   "cta_y": 0.66,
+   "cta_tamanho": 150,
+   "cta_ultima_destaque": true
+  }
+ ]
+}
