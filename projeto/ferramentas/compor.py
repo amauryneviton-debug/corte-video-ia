@@ -28,13 +28,19 @@ enc = subprocess.Popen(['ffmpeg', '-y', '-v', 'error', '-f', 'rawvideo', '-pix_f
                         '-pix_fmt', 'yuv420p', '-c:a', 'copy', '-shortest', tmp], stdin=subprocess.PIPE)
 quente = np.array([1.04, 1.0, 0.95], np.float32)          # leve tom quente na pessoa (luz do pôr do sol)
 luz = np.array([255, 190, 150], np.float32)
+_yy, _xx = np.mgrid[0:H, 0:W].astype(np.float32)
+VINHETA = np.clip(1.15 - 0.75 * np.sqrt(((_xx / W - 0.5) * 1.6) ** 2 + ((_yy / H - 0.38) * 1.1) ** 2), 0.35, 1)[..., None]
 for k, (fr, a, ceu) in enumerate(zip(ler(orig), ler(os.path.join(P, 'recorte-alpha.mp4'), 'gray', 1), ler(os.path.join(P, 'cenas', 'fundo.mp4')))):
     al = a.astype(np.float32) / 255
     al = cv2.GaussianBlur(al, (0, 0), 1.2)[..., None]       # borda macia
     borda = np.clip(al[..., 0] - cv2.erode(al[..., 0], np.ones((9, 9), np.uint8)), 0, 1)
     borda = cv2.GaussianBlur(borda, (0, 0), 4)[..., None]   # contraluz no contorno (o sol vem de trás)
     pessoa = fr.astype(np.float32) * quente
-    out = pessoa * al + ceu.astype(np.float32) * (1 - al) + luz * borda * 0.2
+    f = cv2.GaussianBlur(ceu, (0, 0), 22).astype(np.float32)      # fundo distante: bem desfocado
+    cinza = f.mean(axis=2, keepdims=True)
+    f = (f * 0.55 + cinza * 0.45) * 0.55                            # menos cor e mais escuro
+    f = f * VINHETA                                                 # bordas ainda mais escuras
+    out = pessoa * al + f * (1 - al) + luz * borda * 0.08
     enc.stdin.write(np.clip(out, 0, 255).astype(np.uint8).tobytes())
 enc.stdin.close(); enc.wait()
 os.replace(tmp, cort)
