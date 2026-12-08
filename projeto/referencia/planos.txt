@@ -1,0 +1,24 @@
+REFERÊNCIA: 54.5s, 22 planos, 1 troca a cada 2.5s, rosto na tela 94% do tempo, 3.3 palavras/s
+n | tempo | tipo | rosto (altura/onde) | fundo | fala
+1 | 0.0-6.4s (6.4s) | rosto grande (close) | 0.26 no meio | escuro | Eu gravei esse vídeo uma vez só. Errei, caguejei, repeti frase, e você não viu nada disso.
+2 | 6.4-7.7s (1.3s) | rosto grande (close) | 0.24 no meio | escuro | não foi eu. Foi
+3 | 7.7-8.4s (0.7s) | rosto grande (close) | 0.25 no meio | escuro | um eac rodar
+4 | 8.4-8.8s (0.4s) | rosto grande (close) | 0.26 no meio | escuro | rodar aqui
+5 | 8.8-9.8s (1.0s) | tela/grafico (sem rosto) | -  | escuro | no meu computador.
+6 | 9.8-11.1s (1.3s) | rosto | 0.11 em cima | escuro | E olha só o que ela fez.
+7 | 11.1-18.2s (7.1s) | rosto | 0.14 em cima | escuro | Primeiro, ela ouviu tudo o que eu falei. Palavra por palavra. Achou cada erro, cada pausa,
+8 | 18.2-22.3s (4.1s) | rosto grande (close) | 0.27 no meio | escuro | cortou. Quando eu gravei a mesma frase duas vezes, ela ficou com a melhor.
+9 | 22.3-26.5s (4.2s) | rosto grande (close) | 0.27 no meio | escuro | Depois ela colocou essa legenda que você está lendo, certinha com a minha boca. E
+10 | 26.5-27.9s (1.4s) | rosto grande (close) | 0.34 no meio | escuro | E esse zoom aqui foi ela.
+11 | 27.9-29.2s (1.3s) | rosto grande (close) | 0.25 no meio | escuro | E esse fundo atrás de mim,
+12 | 29.2-29.8s (0.6s) | rosto grande (close) | 0.25 no meio | escuro | ela recortou
+13 | 29.8-31.4s (1.6s) | rosto | 0.16 no meio | escuro | e trocou o cenário.
+14 | 31.4-32.9s (1.5s) | rosto grande (close) | 0.26 no meio | escuro | E cada texto e cada
+15 | 32.9-33.6s (0.7s) | rosto grande (close) | 0.27 no meio | escuro | cada animação que
+16 | 33.6-37.4s (3.8s) | rosto grande (close) | 0.26 no meio | escuro | aparece aqui na tela, ela escolheu pelo momento que eu estava falando.
+17 | 37.4-41.9s (4.5s) | rosto grande (close) | 0.26 no meio | escuro | O que levaria horas para editar na mão, ela entrega em poucos minutos.
+18 | 41.9-45.5s (3.6s) | rosto grande (close) | 0.26 no meio | escuro | E eu não abri programa nenhum de edição. Eu só disse o que eu queria e
+19 | 45.5-46.8s (1.3s) | rosto grande (close) | 0.27 no meio | escuro | ela fez tudo.
+20 | 46.8-52.5s (5.7s) | rosto grande (close) | 0.25 no meio | escuro | Agora, se você trava na hora de editar, comenta Edit Pro, que eu vou te mandar aqui com o 
+21 | 52.5-52.9s (0.4s) | tela/grafico (sem rosto) | -  | escuro | 
+22 | 52.9-54.5s (1.6s) | tela/grafico (sem rosto) | -  | escuro | 

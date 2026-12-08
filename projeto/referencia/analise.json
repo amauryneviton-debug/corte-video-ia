@@ -1,0 +1,1127 @@
+{
+ "duracao": 54.52,
+ "planos": [
+  {
+   "n": 1,
+   "de": 0.0,
+   "ate": 6.4,
+   "tipo": "rosto grande (close)",
+   "rosto_altura": 0.26,
+   "rosto_onde": "no meio",
+   "fundo": "escuro",
+   "fala": "Eu gravei esse vídeo uma vez só. Errei, caguejei, repeti frase, e você não viu nada disso. Porque quem editou esse vídeo"
+  },
+  {
+   "n": 2,
+   "de": 6.4,
+   "ate": 7.7,
+   "tipo": "rosto grande (close)",
+   "rosto_altura": 0.24,
+   "rosto_onde": "no meio",
+   "fundo": "escuro",
+   "fala": "não foi eu. Foi"
+  },
+  {
+   "n": 3,
+   "de": 7.7,
+   "ate": 8.4,
+   "tipo": "rosto grande (close)",
+   "rosto_altura": 0.25,
+   "rosto_onde": "no meio",
+   "fundo": "escuro",
+   "fala": "um eac rodar"
+  },
+  {
+   "n": 4,
+   "de": 8.4,
+   "ate": 8.8,
+   "tipo": "rosto grande (close)",
+   "rosto_altura": 0.26,
+   "rosto_onde": "no meio",
+   "fundo": "escuro",
+   "fala": "rodar aqui"
+  },
+  {
+   "n": 5,
+   "de": 8.8,
+   "ate": 9.8,
+   "tipo": "tela/grafico (sem rosto)",
+   "rosto_altura": 0,
+   "rosto_onde": "",
+   "fundo": "escuro",
+   "fala": "no meu computador."
+  },
+  {
+   "n": 6,
+   "de": 9.8,
+   "ate": 11.1,
+   "tipo": "rosto",
+   "rosto_altura": 0.11,
+   "rosto_onde": "em cima",
+   "fundo": "escuro",
+   "fala": "E olha só o que ela fez."
+  },
+  {
+   "n": 7,
+   "de": 11.1,
+   "ate": 18.2,
+   "tipo": "rosto",
+   "rosto_altura": 0.14,
+   "rosto_onde": "em cima",
+   "fundo": "escuro",
+   "fala": "Primeiro, ela ouviu tudo o que eu falei. Palavra por palavra. Achou cada erro, cada pausa, cada é, e cortou."
+  },
+  {
+   "n": 8,
+   "de": 18.2,
+   "ate": 22.3,
+   "tipo": "rosto grande (close)",
+   "rosto_altura": 0.27,
+   "rosto_onde": "no meio",
+   "fundo": "escuro",
+   "fala": "cortou. Quando eu gravei a mesma frase duas vezes, ela ficou com a melhor."
+  },
+  {
+   "n": 9,
+   "de": 22.3,
+   "ate": 26.5,
+   "tipo": "rosto grande (close)",
+   "rosto_altura": 0.27,
+   "rosto_onde": "no meio",
+   "fundo": "escuro",
+   "fala": "Depois ela colocou essa legenda que você está lendo, certinha com a minha boca. E"
+  },
+  {
+   "n": 10,
+   "de": 26.5,
+   "ate": 27.9,
+   "tipo": "rosto grande (close)",
+   "rosto_altura": 0.34,
+   "rosto_onde": "no meio",
+   "fundo": "escuro",
+   "fala": "E esse zoom aqui foi ela."
+  },
+  {
+   "n": 11,
+   "de": 27.9,
+   "ate": 29.2,
+   "tipo": "rosto grande (close)",
+   "rosto_altura": 0.25,
+   "rosto_onde": "no meio",
+   "fundo": "escuro",
+   "fala": "E esse fundo atrás de mim,"
+  },
+  {
+   "n": 12,
+   "de": 29.2,
+   "ate": 29.8,
+   "tipo": "rosto grande (close)",
+   "rosto_altura": 0.25,
+   "rosto_onde": "no meio",
+   "fundo": "escuro",
+   "fala": "ela recortou"
+  },
+  {
+   "n": 13,
+   "de": 29.8,
+   "ate": 31.4,
+   "tipo": "rosto",
+   "rosto_altura": 0.16,
+   "rosto_onde": "no meio",
+   "fundo": "escuro",
+   "fala": "e trocou o cenário."
+  },
+  {
+   "n": 14,
+   "de": 31.4,
+   "ate": 32.9,
+   "tipo": "rosto grande (close)",
+   "rosto_altura": 0.26,
+   "rosto_onde": "no meio",
+   "fundo": "escuro",
+   "fala": "E cada texto e cada"
+  },
+  {
+   "n": 15,
+   "de": 32.9,
+   "ate": 33.6,
+   "tipo": "rosto grande (close)",
+   "rosto_altura": 0.27,
+   "rosto_onde": "no meio",
+   "fundo": "escuro",
+   "fala": "cada animação que"
+  },
+  {
+   "n": 16,
+   "de": 33.6,
+   "ate": 37.4,
+   "tipo": "rosto grande (close)",
+   "rosto_altura": 0.26,
+   "rosto_onde": "no meio",
+   "fundo": "escuro",
+   "fala": "aparece aqui na tela, ela escolheu pelo momento que eu estava falando."
+  },
+  {
+   "n": 17,
+   "de": 37.4,
+   "ate": 41.9,
+   "tipo": "rosto grande (close)",
+   "rosto_altura": 0.26,
+   "rosto_onde": "no meio",
+   "fundo": "escuro",
+   "fala": "O que levaria horas para editar na mão, ela entrega em poucos minutos."
+  },
+  {
+   "n": 18,
+   "de": 41.9,
+   "ate": 45.5,
+   "tipo": "rosto grande (close)",
+   "rosto_altura": 0.26,
+   "rosto_onde": "no meio",
+   "fundo": "escuro",
+   "fala": "E eu não abri programa nenhum de edição. Eu só disse o que eu queria e"
+  },
+  {
+   "n": 19,
+   "de": 45.5,
+   "ate": 46.8,
+   "tipo": "rosto grande (close)",
+   "rosto_altura": 0.27,
+   "rosto_onde": "no meio",
+   "fundo": "escuro",
+   "fala": "ela fez tudo."
+  },
+  {
+   "n": 20,
+   "de": 46.8,
+   "ate": 52.5,
+   "tipo": "rosto grande (close)",
+   "rosto_altura": 0.25,
+   "rosto_onde": "no meio",
+   "fundo": "escuro",
+   "fala": "Agora, se você trava na hora de editar, comenta Edit Pro, que eu vou te mandar aqui com o que funciona no seu Direct."
+  },
+  {
+   "n": 21,
+   "de": 52.5,
+   "ate": 52.9,
+   "tipo": "tela/grafico (sem rosto)",
+   "rosto_altura": 0,
+   "rosto_onde": "",
+   "fundo": "escuro",
+   "fala": ""
+  },
+  {
+   "n": 22,
+   "de": 52.9,
+   "ate": 54.5,
+   "tipo": "tela/grafico (sem rosto)",
+   "rosto_altura": 0,
+   "rosto_onde": "",
+   "fundo": "escuro",
+   "fala": ""
+  }
+ ],
+ "palavras": [
+  [
+   "Eu",
+   0.0,
+   0.2
+  ],
+  [
+   "gravei",
+   0.2,
+   0.52
+  ],
+  [
+   "esse",
+   0.52,
+   0.64
+  ],
+  [
+   "vídeo",
+   0.64,
+   0.82
+  ],
+  [
+   "uma",
+   0.82,
+   0.96
+  ],
+  [
+   "vez",
+   0.96,
+   1.16
+  ],
+  [
+   "só.",
+   1.16,
+   1.42
+  ],
+  [
+   "Errei,",
+   1.54,
+   1.98
+  ],
+  [
+   "caguejei,",
+   2.2,
+   2.72
+  ],
+  [
+   "repeti",
+   2.76,
+   3.1
+  ],
+  [
+   "frase,",
+   3.1,
+   3.38
+  ],
+  [
+   "e",
+   3.56,
+   3.78
+  ],
+  [
+   "você",
+   3.78,
+   3.92
+  ],
+  [
+   "não",
+   3.92,
+   4.08
+  ],
+  [
+   "viu",
+   4.08,
+   4.22
+  ],
+  [
+   "nada",
+   4.22,
+   4.58
+  ],
+  [
+   "disso.",
+   4.58,
+   5.0
+  ],
+  [
+   "Porque",
+   5.24,
+   5.4
+  ],
+  [
+   "quem",
+   5.4,
+   5.6
+  ],
+  [
+   "editou",
+   5.6,
+   5.88
+  ],
+  [
+   "esse",
+   5.88,
+   6.04
+  ],
+  [
+   "vídeo",
+   6.04,
+   6.32
+  ],
+  [
+   "não",
+   6.32,
+   6.8
+  ],
+  [
+   "foi",
+   6.8,
+   7.04
+  ],
+  [
+   "eu.",
+   7.04,
+   7.2
+  ],
+  [
+   "Foi",
+   7.42,
+   7.62
+  ],
+  [
+   "um",
+   7.62,
+   7.92
+  ],
+  [
+   "eac",
+   7.92,
+   8.2
+  ],
+  [
+   "rodar",
+   8.2,
+   8.56
+  ],
+  [
+   "aqui",
+   8.56,
+   8.82
+  ],
+  [
+   "no",
+   8.82,
+   8.94
+  ],
+  [
+   "meu",
+   8.94,
+   9.14
+  ],
+  [
+   "computador.",
+   9.14,
+   9.66
+  ],
+  [
+   "E",
+   9.86,
+   9.96
+  ],
+  [
+   "olha",
+   9.96,
+   10.1
+  ],
+  [
+   "só",
+   10.1,
+   10.3
+  ],
+  [
+   "o",
+   10.3,
+   10.38
+  ],
+  [
+   "que",
+   10.38,
+   10.42
+  ],
+  [
+   "ela",
+   10.42,
+   10.52
+  ],
+  [
+   "fez.",
+   10.52,
+   10.74
+  ],
+  [
+   "Primeiro,",
+   11.02,
+   11.38
+  ],
+  [
+   "ela",
+   11.56,
+   11.64
+  ],
+  [
+   "ouviu",
+   11.64,
+   11.98
+  ],
+  [
+   "tudo",
+   11.98,
+   12.26
+  ],
+  [
+   "o",
+   12.26,
+   12.5
+  ],
+  [
+   "que",
+   12.5,
+   12.52
+  ],
+  [
+   "eu",
+   12.52,
+   12.62
+  ],
+  [
+   "falei.",
+   12.62,
+   12.82
+  ],
+  [
+   "Palavra",
+   13.24,
+   13.72
+  ],
+  [
+   "por",
+   13.72,
+   13.98
+  ],
+  [
+   "palavra.",
+   13.98,
+   14.36
+  ],
+  [
+   "Achou",
+   14.64,
+   14.96
+  ],
+  [
+   "cada",
+   14.96,
+   15.38
+  ],
+  [
+   "erro,",
+   15.38,
+   15.74
+  ],
+  [
+   "cada",
+   15.92,
+   16.08
+  ],
+  [
+   "pausa,",
+   16.08,
+   16.64
+  ],
+  [
+   "cada",
+   16.84,
+   17.04
+  ],
+  [
+   "é,",
+   17.04,
+   17.56
+  ],
+  [
+   "e",
+   17.84,
+   17.98
+  ],
+  [
+   "cortou.",
+   17.98,
+   18.34
+  ],
+  [
+   "Quando",
+   18.52,
+   18.68
+  ],
+  [
+   "eu",
+   18.68,
+   18.8
+  ],
+  [
+   "gravei",
+   18.8,
+   19.06
+  ],
+  [
+   "a",
+   19.06,
+   19.12
+  ],
+  [
+   "mesma",
+   19.12,
+   19.42
+  ],
+  [
+   "frase",
+   19.42,
+   19.82
+  ],
+  [
+   "duas",
+   19.82,
+   20.14
+  ],
+  [
+   "vezes,",
+   20.14,
+   20.58
+  ],
+  [
+   "ela",
+   20.82,
+   21.02
+  ],
+  [
+   "ficou",
+   21.02,
+   21.28
+  ],
+  [
+   "com",
+   21.28,
+   21.72
+  ],
+  [
+   "a",
+   21.72,
+   21.78
+  ],
+  [
+   "melhor.",
+   21.78,
+   22.0
+  ],
+  [
+   "Depois",
+   22.28,
+   22.54
+  ],
+  [
+   "ela",
+   22.54,
+   22.88
+  ],
+  [
+   "colocou",
+   22.88,
+   23.32
+  ],
+  [
+   "essa",
+   23.32,
+   23.68
+  ],
+  [
+   "legenda",
+   23.68,
+   24.02
+  ],
+  [
+   "que",
+   24.02,
+   24.2
+  ],
+  [
+   "você",
+   24.2,
+   24.38
+  ],
+  [
+   "está",
+   24.38,
+   24.62
+  ],
+  [
+   "lendo,",
+   24.62,
+   24.92
+  ],
+  [
+   "certinha",
+   25.16,
+   25.72
+  ],
+  [
+   "com",
+   25.72,
+   25.92
+  ],
+  [
+   "a",
+   25.92,
+   26.0
+  ],
+  [
+   "minha",
+   26.0,
+   26.04
+  ],
+  [
+   "boca.",
+   26.04,
+   26.3
+  ],
+  [
+   "E",
+   26.3,
+   26.64
+  ],
+  [
+   "esse",
+   26.64,
+   26.78
+  ],
+  [
+   "zoom",
+   26.78,
+   27.0
+  ],
+  [
+   "aqui",
+   27.0,
+   27.18
+  ],
+  [
+   "foi",
+   27.18,
+   27.52
+  ],
+  [
+   "ela.",
+   27.52,
+   27.82
+  ],
+  [
+   "E",
+   27.98,
+   28.04
+  ],
+  [
+   "esse",
+   28.04,
+   28.22
+  ],
+  [
+   "fundo",
+   28.22,
+   28.46
+  ],
+  [
+   "atrás",
+   28.46,
+   28.7
+  ],
+  [
+   "de",
+   28.7,
+   28.9
+  ],
+  [
+   "mim,",
+   28.9,
+   29.08
+  ],
+  [
+   "ela",
+   29.16,
+   29.42
+  ],
+  [
+   "recortou",
+   29.42,
+   30.02
+  ],
+  [
+   "e",
+   30.02,
+   30.34
+  ],
+  [
+   "trocou",
+   30.34,
+   30.74
+  ],
+  [
+   "o",
+   30.74,
+   31.0
+  ],
+  [
+   "cenário.",
+   31.0,
+   31.46
+  ],
+  [
+   "E",
+   31.68,
+   31.72
+  ],
+  [
+   "cada",
+   31.72,
+   31.92
+  ],
+  [
+   "texto",
+   31.92,
+   32.38
+  ],
+  [
+   "e",
+   32.38,
+   32.74
+  ],
+  [
+   "cada",
+   32.74,
+   33.04
+  ],
+  [
+   "animação",
+   33.04,
+   33.48
+  ],
+  [
+   "que",
+   33.48,
+   33.62
+  ],
+  [
+   "aparece",
+   33.62,
+   33.92
+  ],
+  [
+   "aqui",
+   33.92,
+   34.22
+  ],
+  [
+   "na",
+   34.22,
+   34.34
+  ],
+  [
+   "tela,",
+   34.34,
+   34.7
+  ],
+  [
+   "ela",
+   34.92,
+   35.1
+  ],
+  [
+   "escolheu",
+   35.1,
+   35.6
+  ],
+  [
+   "pelo",
+   35.6,
+   35.88
+  ],
+  [
+   "momento",
+   35.88,
+   36.2
+  ],
+  [
+   "que",
+   36.2,
+   36.42
+  ],
+  [
+   "eu",
+   36.42,
+   36.54
+  ],
+  [
+   "estava",
+   36.54,
+   36.76
+  ],
+  [
+   "falando.",
+   36.76,
+   37.26
+  ],
+  [
+   "O",
+   37.46,
+   37.56
+  ],
+  [
+   "que",
+   37.56,
+   37.68
+  ],
+  [
+   "levaria",
+   37.68,
+   38.12
+  ],
+  [
+   "horas",
+   38.12,
+   38.54
+  ],
+  [
+   "para",
+   38.54,
+   38.78
+  ],
+  [
+   "editar",
+   38.78,
+   39.06
+  ],
+  [
+   "na",
+   39.06,
+   39.46
+  ],
+  [
+   "mão,",
+   39.46,
+   39.8
+  ],
+  [
+   "ela",
+   39.94,
+   40.16
+  ],
+  [
+   "entrega",
+   40.16,
+   40.58
+  ],
+  [
+   "em",
+   40.58,
+   40.72
+  ],
+  [
+   "poucos",
+   40.72,
+   41.22
+  ],
+  [
+   "minutos.",
+   41.22,
+   41.6
+  ],
+  [
+   "E",
+   41.94,
+   42.04
+  ],
+  [
+   "eu",
+   42.04,
+   42.1
+  ],
+  [
+   "não",
+   42.1,
+   42.18
+  ],
+  [
+   "abri",
+   42.18,
+   42.44
+  ],
+  [
+   "programa",
+   42.44,
+   42.88
+  ],
+  [
+   "nenhum",
+   42.88,
+   43.3
+  ],
+  [
+   "de",
+   43.3,
+   43.5
+  ],
+  [
+   "edição.",
+   43.5,
+   43.8
+  ],
+  [
+   "Eu",
+   44.06,
+   44.16
+  ],
+  [
+   "só",
+   44.16,
+   44.26
+  ],
+  [
+   "disse",
+   44.26,
+   44.46
+  ],
+  [
+   "o",
+   44.46,
+   44.62
+  ],
+  [
+   "que",
+   44.62,
+   44.72
+  ],
+  [
+   "eu",
+   44.72,
+   44.82
+  ],
+  [
+   "queria",
+   44.82,
+   45.14
+  ],
+  [
+   "e",
+   45.14,
+   45.56
+  ],
+  [
+   "ela",
+   45.56,
+   45.74
+  ],
+  [
+   "fez",
+   45.74,
+   46.02
+  ],
+  [
+   "tudo.",
+   46.02,
+   46.48
+  ],
+  [
+   "Agora,",
+   46.78,
+   47.04
+  ],
+  [
+   "se",
+   47.16,
+   47.24
+  ],
+  [
+   "você",
+   47.24,
+   47.42
+  ],
+  [
+   "trava",
+   47.42,
+   47.82
+  ],
+  [
+   "na",
+   47.82,
+   47.98
+  ],
+  [
+   "hora",
+   47.98,
+   48.08
+  ],
+  [
+   "de",
+   48.08,
+   48.2
+  ],
+  [
+   "editar,",
+   48.2,
+   48.56
+  ],
+  [
+   "comenta",
+   48.86,
+   49.22
+  ],
+  [
+   "Edit",
+   49.22,
+   49.74
+  ],
+  [
+   "Pro,",
+   49.74,
+   50.24
+  ],
+  [
+   "que",
+   50.48,
+   50.68
+  ],
+  [
+   "eu",
+   50.68,
+   50.8
+  ],
+  [
+   "vou",
+   50.8,
+   50.84
+  ],
+  [
+   "te",
+   50.84,
+   50.86
+  ],
+  [
+   "mandar",
+   50.86,
+   51.06
+  ],
+  [
+   "aqui",
+   51.06,
+   51.34
+  ],
+  [
+   "com",
+   51.34,
+   51.5
+  ],
+  [
+   "o",
+   51.5,
+   51.7
+  ],
+  [
+   "que",
+   51.7,
+   51.84
+  ],
+  [
+   "funciona",
+   51.84,
+   51.84
+  ],
+  [
+   "no",
+   51.84,
+   52.02
+  ],
+  [
+   "seu",
+   52.02,
+   52.18
+  ],
+  [
+   "Direct.",
+   52.18,
+   52.44
+  ]
+ ]
+}
