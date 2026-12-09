@@ -9,24 +9,41 @@ pasta, manchete, sub, cta = sys.argv[1:5]
 engage = sys.argv[5] if len(sys.argv) > 5 else ''
 F = lambda s, b=True: ImageFont.truetype('/usr/share/fonts/opentype/inter/Inter-%s.otf' % ('Bold' if b else 'Regular'), s)
 b = Image.new('RGBA', (1080, 1920), (0, 0, 0, 0)); d = ImageDraw.Draw(b)
-# COBRE_TAG=1: faixa vermelha na largura toda, para tampar a etiqueta/manchete do vídeo original nos primeiros segundos
-if os.environ.get('COBRE_TAG'):
-    d.rectangle([40, 616, 1040, 704], fill=(200, 16, 30, 255)); d.text((60, 638), 'VIRALIZOU', font=F(40), fill='white')
+if os.environ.get('ESTILO') == 'cj2':
+    # estilo do conjunto 2 (doutor): painel azul-marinho com detalhe verde-água, mais clean e "clínico"
+    AZUL, VERDE = (14, 38, 66, 255), (24, 190, 175, 255)
+    d.rounded_rectangle([40, 650, 1040, 1040], 26, fill=AZUL)
+    d.rounded_rectangle([40, 650, 58, 1040], 9, fill=VERDE)
+    d.rounded_rectangle([84, 674, 372, 726], 26, fill=VERDE); d.text((228, 700), 'EM DESTAQUE', font=F(30), fill=(8, 28, 50, 255), anchor='mm')
+    def ajusta(txt, tam, maxw):
+        while tam > 30 and d.textlength(txt, font=F(tam)) > maxw: tam -= 2
+        return tam
+    linhas = manchete.split('|'); y = 752
+    for i, l in enumerate(linhas):
+        d.text((84, y), l, font=F(ajusta(l, 62, 900)), fill=VERDE if i == len(linhas) - 1 else (255, 255, 255, 255)); y += 70
+    d.text((84, 968), sub, font=F(36, False), fill=(190, 205, 220, 255))
 else:
-    d.rectangle([40, 640, 300, 704], fill=(200, 16, 30, 255)); d.text((60, 650), 'VIRALIZOU', font=F(40), fill='white')
-# COBRE_BAIXO=1: estende a caixa branca até o degradê para tampar a legenda do original nos primeiros segundos
-d.rectangle([40, 704, 1040, 1175 if os.environ.get('COBRE_BAIXO') else 1040], fill=(255, 255, 255, 255))
-def ajusta(txt, tam, maxw):
-    while tam > 30 and d.textlength(txt, font=F(tam)) > maxw: tam -= 2
-    return tam
-linhas = manchete.split('|'); y = 722
-for i, l in enumerate(linhas):
-    d.text((64, y), l, font=F(ajusta(l, 66, 920)), fill=(200, 16, 30, 255) if i == len(linhas) - 1 else (15, 15, 15, 255)); y += 74
-d.text((64, 960), sub, font=F(40, False), fill=(90, 90, 90, 255))
+    # COBRE_TAG=1: faixa vermelha na largura toda, para tampar a etiqueta/manchete do vídeo original nos primeiros segundos
+    if os.environ.get('COBRE_TAG'):
+        d.rectangle([40, 616, 1040, 704], fill=(200, 16, 30, 255)); d.text((60, 638), 'VIRALIZOU', font=F(40), fill='white')
+    else:
+        d.rectangle([40, 640, 300, 704], fill=(200, 16, 30, 255)); d.text((60, 650), 'VIRALIZOU', font=F(40), fill='white')
+    # COBRE_BAIXO=1: estende a caixa branca até o degradê para tampar a legenda do original nos primeiros segundos
+    d.rectangle([40, 704, 1040, 1175 if os.environ.get('COBRE_BAIXO') else 1040], fill=(255, 255, 255, 255))
+    def ajusta(txt, tam, maxw):
+        while tam > 30 and d.textlength(txt, font=F(tam)) > maxw: tam -= 2
+        return tam
+    linhas = manchete.split('|'); y = 722
+    for i, l in enumerate(linhas):
+        d.text((64, y), l, font=F(ajusta(l, 66, 920)), fill=(200, 16, 30, 255) if i == len(linhas) - 1 else (15, 15, 15, 255)); y += 74
+    d.text((64, 960), sub, font=F(40, False), fill=(90, 90, 90, 255))
 b.save(f'{pasta}/banner.png')
 c = Image.new('RGBA', (1080, 1920), (0, 0, 0, 0)); d = ImageDraw.Draw(c)
 l1, l2, rod = cta.split('|')
-d.rectangle([60, 1440, 1020, 1690], fill=(200, 16, 30, 235))
+if os.environ.get('ESTILO') == 'cj2':
+    d.rounded_rectangle([60, 1440, 1020, 1690], 26, fill=(14, 38, 66, 245)); d.rounded_rectangle([60, 1440, 78, 1690], 9, fill=(24, 190, 175, 255))
+else:
+    d.rectangle([60, 1440, 1020, 1690], fill=(200, 16, 30, 235))
 d.text((100, 1470), l1, font=F(ajusta(l1, 66, 880)), fill='white'); d.text((100, 1550), l2, font=F(ajusta(l2, 66, 880)), fill='white')
 d.text((100, 1630), rod, font=F(40, False), fill=(255, 230, 230))
 c.save(f'{pasta}/cta.png')

@@ -186,3 +186,8 @@ Fonte @<perfil original>
 - Se o vídeo reagido for em outro idioma, oferecer **versão com legenda em PT-BR**: `python3 scripts/legenda_pt.py <pasta> legendas_pt.txt 2.0 1196` (linhas `inicio|fim|texto`, tempos no vídeo reagido; gera `out/react_final_pt.mp4` a partir de `out/react_final.mp4`; caixa escura opaca tampa a legenda original, centralizada acima do degradê).
 - Para a tradução, **ler a legenda queimada do original** (recortes dos quadros) e traduzir fiel a ela; usar Whisper em inglês (`language='en'`) só para os tempos. Whisper em `pt` num vídeo em inglês gera lixo.
 - O título original em inglês no topo continua; não traduzir sem pedido.
+
+### Estilo da manchete por conjunto (pedido do usuário)
+
+- **Conjunto 1:** manchete atual (caixa branca, etiqueta vermelha "VIRALIZOU", última linha vermelha, CTA vermelho). Não mudar.
+- **Conjunto 2:** estilo próprio, `ESTILO=cj2` ao gerar (ex.: `ESTILO=cj2 python3 scripts/make_overlays.py <pasta> ...`): painel azul-marinho, detalhe verde-água, etiqueta "EM DESTAQUE", última linha verde-água, CTA no mesmo estilo. Pode combinar com `COBRE_TAG`/`COBRE_BAIXO` só se o painel precisar tampar algo do original (hoje esses flags só valem no estilo do conjunto 1).
