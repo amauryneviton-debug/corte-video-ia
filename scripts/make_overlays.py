@@ -14,7 +14,8 @@ if os.environ.get('COBRE_TAG'):
     d.rectangle([40, 616, 1040, 704], fill=(200, 16, 30, 255)); d.text((60, 638), 'VIRALIZOU', font=F(40), fill='white')
 else:
     d.rectangle([40, 640, 300, 704], fill=(200, 16, 30, 255)); d.text((60, 650), 'VIRALIZOU', font=F(40), fill='white')
-d.rectangle([40, 704, 1040, 1040], fill=(255, 255, 255, 255))
+# COBRE_BAIXO=1: estende a caixa branca até o degradê para tampar a legenda do original nos primeiros segundos
+d.rectangle([40, 704, 1040, 1175 if os.environ.get('COBRE_BAIXO') else 1040], fill=(255, 255, 255, 255))
 def ajusta(txt, tam, maxw):
     while tam > 30 and d.textlength(txt, font=F(tam)) > maxw: tam -= 2
     return tam
