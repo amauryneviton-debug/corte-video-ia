@@ -37,6 +37,12 @@ Padronizar o **formato** do react, não o conteúdo dos clipes. A cada pedido o 
 
 Referência de medidas (reel analisado, 70 s, 1080x1920): abertura 0 a ~1,7 s; reação ~1,7 a ~68,4 s; CTA ~68,4 a ~70,3 s. Divisão de cima para baixo em partes aproximadamente iguais, com degradê suave entre as metades e sem linha dura. Medir na referência de cada pedido, sem assumir estes números.
 
+### Decisões fixas do usuário
+
+- **Capa e gancho:** o agente extrai o tema do vídeo reagido e cria o gancho (manchete curta) no modelo estilo notícia. Aparece no quadro da capa e nos primeiros ~3 s do vídeo (decisão do agente, o que for mais viral). Mostrar a manchete ao usuário na prévia.
+- **Clipe B:** toca durante todo o vídeo reagido e só termina quando ele termina; então corta para o C. Se B for mais curto, estender em ida e volta (ping-pong), para não aparecer corte seco.
+- **Clipe C:** o agente escreve o texto da chamada para ação, pedindo para seguir para não perder os próximos vídeos, e coloca na tela do clipe C.
+
 ### Montagem da tela dividida
 
 - Layout padrão vertical 9:16 (1080x1920), a menos que a referência mostre outro. Copiar da referência: proporção da divisão, degradê, legenda, zoom.
