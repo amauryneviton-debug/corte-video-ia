@@ -70,6 +70,13 @@ A cada vídeo entregar também uma **descrição** pronta para colar:
 - Testado e descartado: `npl=203` ou conversão direta (estoura o branco); `npl=1000` (escuro demais); a curva antiga sem converter HDR.
 - Alvo de pele aproximado (RGB 8 bits, rosto do usuário): ~(120,105,90). Camisa branca ~(230,210,205). Conferir um quadro antes de renderizar.
 
+### Processo aprovado (react 1 aprovado pelo usuário)
+
+- Para cada novo link: baixar com `yt-dlp` para `trabalho/<nome>/reagido.mp4`, copiar A/B/C do conjunto escolhido, gerar manchete e CTA com `python3 scripts/make_overlays.py <pasta> "L1|L2|L3" "subtítulo" "CTA1|CTA2|rodapé"` e renderizar com `bash scripts/render_react.sh <pasta>` (~3 a 5 min). Resultado em `<pasta>/out/react_final.mp4`.
+- Layout aprovado: 1080x1920; em cima o vídeo reagido (recorte 1080x1250 a partir de y=470), embaixo o clipe do usuário (1080x740 a partir de y=1180) com degradê de 80 px; áudio do clipe B mudo, áudio do reagido normalizado.
+- O usuário pode enviar **vários conjuntos de A/B/C** (`trabalho/clipes/setN`). Alternar entre eles, avisar qual foi usado e catalogar cada conjunto aqui (o que A e C falam, enquadramento). Conjunto 1: A "você já viu esse vídeo que viralizou?", B olhando o celular (mudo), C pedindo para seguir; crops padrão do script.
+- Conferir quadros de cada trecho antes de enviar (legendas do original inteiras, rosto sem corte). Lembrar que `trabalho/` não vai para o git e some com o container.
+
 ## Papel
 
 - Receber o vídeo bruto e, quando houver, um vídeo de referência (reels, TikTok, Shorts).
