@@ -45,16 +45,17 @@ Referência de medidas (reel analisado, 70 s, 1080x1920): abertura 0 a ~1,7 s; r
 
 ### Descrição (legenda do post) — padrão simples (atualizado pelo usuário)
 
-Modelo do usuário (curto e direto, blocos separados por linha em branco; **a 1ª linha é um gancho curto** que prende o olhar no feed, decisão do usuário):
+Texto próprio do usuário (decisão: **não copiar o exemplo de outro perfil**; manter a redação autoral abaixo, em blocos separados por linha em branco; a 1ª linha é um gancho curto sobre o vídeo):
 
 ```
 <gancho curto sobre o vídeo, 1 linha>
 
-Siga @<perfil do usuário que posta> para mais
+Quer mais conteúdo assim? Segue @<perfil do usuário que posta>
 
-Fonte @<perfil original>
+📌 Fonte: @<perfil original>
+Esse conteúdo é do criador, e todos os créditos são dele. Eu só reajo e dou a minha opinião sobre o que ele mostrou. Se for do desejo do autor, retiro o vídeo do ar.
 
-⚠️ Aviso: os vídeos, imagens, áudios e falas aqui reproduzidos não são de minha autoria e pertencem aos seus respectivos autores, sendo utilizados apenas como base para comentário e reflexão. As opiniões expressas são pessoais e de caráter analítico. Dados eventualmente citados têm como base fontes públicas indicadas, e não constituem afirmação de fato de minha responsabilidade.
+⚠️ As opiniões aqui são minhas e servem para abrir conversa. Números ou informações citados vêm do vídeo original e não são verificados por mim.
 ```
 
 - O @ de quem posta depende do conjunto (perfil 1 = conjunto 1; perfil 2 = conjunto 2). **Perguntar ao usuário os dois @ e guardar aqui** (ainda não informados).
