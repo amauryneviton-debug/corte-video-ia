@@ -17,10 +17,13 @@ ENC="-c:v libx264 -preset medium -crf 18 -pix_fmt yuv420p -color_primaries bt709
 D=$(ffprobe -v error -show_entries format=duration -of csv=p=0 reagido.mp4)
 echo "duração reagido: $D"
 # B processado (1080x820, sem áudio) e ida e volta
+if [ -z "$ONLY_REACAO" ] || [ ! -f b_pp.mp4 ]; then
 ffmpeg -v error -y -i B.${EXT:-mov} -an -vf "$BCROP,$HDR,scale=1080:740,fps=30" -c:v libx264 -crf 14 -pix_fmt yuv420p b_proc.mp4
 ffmpeg -v error -y -i b_proc.mp4 -filter_complex "[0:v]split[a][b];[b]reverse[r];[a][r]concat=n=2:v=1:a=0" -c:v libx264 -crf 14 -pix_fmt yuv420p b_pp.mp4
+fi
 echo "B pronto"
 # 1) abertura
+if [ -z "$ONLY_REACAO" ]; then
 ffmpeg -v error -y -loop 1 -framerate 30 -i cover_src.png -ss $AS -t $AD -i A.${EXT:-mov} -loop 1 -framerate 30 -i banner.png -filter_complex \
 "[0:v]scale=1080:-2:flags=lanczos,crop=1080:1250:0:${TOPY:-470},format=yuv420p[top];\
 [1:v]$ACROP,$HDR,scale=1080:740,fps=30,$RAMP[bot];\
@@ -28,6 +31,7 @@ color=c=black:s=1080x1920:r=30[bg];[bg][top]overlay=0:0[t1];[t1][bot]overlay=0:1
 [1:a]loudnorm=I=-16:TP=-1.5:LRA=11,aresample=48000[a]" \
 -map "[v]" -map "[a]" -t $AD $ENC out/seg1.mp4
 echo "abertura pronta"
+fi
 if [ -n "$ONLY_INTRO" ]; then printf "file 'out/seg1.mp4'\nfile 'out/seg2.mp4'\nfile 'out/seg3.mp4'\n" > list.txt; ffmpeg -v error -y -f concat -safe 0 -i list.txt -c copy out/react_final.mp4; echo "FINAL OK"; exit 0; fi
 # 2) reação (com pedidos de comentário engage*.png, se existirem: 1 pedido em 40%, 2 pedidos em 35% e 70% da duração; ENG_PCT="35,70" muda)
 NE=$(ls engage*.png 2>/dev/null | wc -l)
@@ -39,13 +43,56 @@ for f in $(ls engage*.png 2>/dev/null | sort); do
   EXTRA_IN="$EXTRA_IN -i $f"; EXTRA_F="$EXTRA_F;[$LAST][$((i+1)):v]overlay=0:0:enable='between(t,$st,$en)'[o$i]"; LAST="o$i"
   echo "pedido de comentário $i: $f de ${st}s a ${en}s"
 done
+# lembretes de seguir animados + efeito sonoro (follow1..3.png; FOLLOW=0 desliga). Intervalo: <=45 s: 10 s; <=90 s: 12 s; mais longo: 15 s. Se cair em cima de um pedido de comentário, desloca para depois dele.
+NI=$((NE+2)); FOLLOW_F=""; FOLLOW_A=""; NS=0
+if [ "${FOLLOW:-1}" != "0" ] && [ -f follow1.png ]; then
+  [ -f sfx.wav ] || ffmpeg -v error -y -f lavfi -i "sine=f=1175:d=0.09" -f lavfi -i "sine=f=1760:d=0.25" -filter_complex "[0]afade=t=out:st=0.05:d=0.04[a];[1]afade=t=out:st=0.04:d=0.21[b];[a][b]concat=n=2:v=0:a=1,volume=2.5,aresample=48000" sfx.wav
+  NF=$(ls follow*.png | wc -l)
+  PLAN=$(python3 - "$D" "${PCTS:-}" "$NE" <<'PY'
+import sys
+D=float(sys.argv[1]); pcts=[float(x) for x in sys.argv[2].split(',') if x]; ne=int(sys.argv[3])
+iv=10 if D<=45 else 12 if D<=90 else 15
+eng=[(D*p/100-1.0,D*p/100+5.0) for p in pcts[:ne]]
+t=7.0; out=[]
+while True:
+    moved=True
+    while moved:
+        moved=False
+        for a,b in eng:
+            if a<t+3.6 and t<b: t=b+0.5; moved=True
+    if t+3.6>D-4: break
+    out.append(round(t,2)); t+=iv
+print(' '.join(map(str,out)))
+PY
+)
+  k=0
+  for st in $PLAN; do
+    k=$((k+1)); en=$(python3 -c "print(round($st+3.6,2))"); n=$(( (k-1) % NF + 1 ))
+    EXTRA_IN="$EXTRA_IN -i follow$n.png"
+    FOLLOW_F="$FOLLOW_F;[$LAST][$NI:v]overlay=x='if(lt(t-$st,0.4),1080-660*(1-pow(1-(t-$st)/0.4,3)),if(gt(t-$st,3.2),420+660*pow((t-$st-3.2)/0.4,2),420))':y=1192:enable='between(t,$st,$en)'[f$k]"; LAST="f$k"; NI=$((NI+1))
+    echo "lembrete de seguir $k: follow$n.png de ${st}s a ${en}s"
+  done
+  NS=$k
+  for j in $(seq 1 $NS); do
+    st=$(echo $PLAN | cut -d' ' -f$j); ms=$(python3 -c "print(int($st*1000))")
+    EXTRA_IN="$EXTRA_IN -i sfx.wav"
+    FOLLOW_A="$FOLLOW_A;[$NI:a]adelay=${ms}:all=1,volume=1.0[s$j]"; NI=$((NI+1))
+  done
+fi
+if [ "$NS" -gt 0 ]; then
+  MIXIN="[a0]"; for j in $(seq 1 $NS); do MIXIN="$MIXIN[s$j]"; done
+  AUD="[0:a]loudnorm=I=-16:TP=-1.5:LRA=11,aresample=48000[a0]$FOLLOW_A;${MIXIN}amix=inputs=$((NS+1)):normalize=0:duration=first[a]"
+else
+  AUD="[0:a]loudnorm=I=-16:TP=-1.5:LRA=11,aresample=48000[a]"
+fi
 ffmpeg -v error -y -i reagido.mp4 -stream_loop -1 -i b_pp.mp4 $EXTRA_IN -filter_complex \
 "[0:v]scale=1080:-2:flags=lanczos,crop=1080:1250:0:${TOPY:-470},fps=30,format=yuv420p[top];\
 [1:v]$RAMP[bot];\
-color=c=black:s=1080x1920:r=30[bg];[bg][top]overlay=0:0:shortest=0[t1];[t1][bot]overlay=0:1180:shortest=0[t2]$EXTRA_F;[$LAST]format=yuv420p[v];\
-[0:a]loudnorm=I=-16:TP=-1.5:LRA=11,aresample=48000[a]" \
+color=c=black:s=1080x1920:r=30[bg];[bg][top]overlay=0:0:shortest=0[t1];[t1][bot]overlay=0:1180:shortest=0[t2]$EXTRA_F$FOLLOW_F;[$LAST]format=yuv420p[v];\
+$AUD" \
 -map "[v]" -map "[a]" -t $D $ENC out/seg2.mp4
 echo "reação pronta"
+if [ -n "$ONLY_REACAO" ]; then printf "file 'out/seg1.mp4'\nfile 'out/seg2.mp4'\nfile 'out/seg3.mp4'\n" > list.txt; ffmpeg -v error -y -f concat -safe 0 -i list.txt -c copy out/react_final.mp4; echo "FINAL OK"; exit 0; fi
 # 3) chamada para seguir
 ffmpeg -v error -y -ss $CS -t $CD -i C.${EXT:-mov} -loop 1 -framerate 30 -i cta.png -filter_complex \
 "[0:v]$HDR,scale=1080:1920,fps=30[v0];[v0][1:v]overlay=0:0,format=yuv420p[v];\

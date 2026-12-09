@@ -37,6 +37,20 @@ else:
     for i, l in enumerate(linhas):
         d.text((64, y), l, font=F(ajusta(l, 66, 920)), fill=(200, 16, 30, 255) if i == len(linhas) - 1 else (15, 15, 15, 255)); y += 74
     d.text((64, 960), sub, font=F(40, False), fill=(90, 90, 90, 255))
+# lembretes de seguir (follow1..3.png): pílula pequena, animada no render; texto neutro de plataforma (mesmo vídeo vai pro Instagram e pro Facebook)
+cj2 = os.environ.get('ESTILO') == 'cj2'
+ACC = (24, 190, 175, 255) if cj2 else (200, 16, 30, 255)
+FUNDO = (14, 38, 66, 255) if cj2 else (20, 20, 20, 255)
+msgs = os.environ.get('FOLLOW_MSGS', 'SEGUE O PERFIL|NÃO PERCA OS PRÓXIMOS|GOSTOU? SEGUE').split('|')
+for k, m in enumerate(msgs, 1):
+    f = Image.new('RGBA', (560, 84), (0, 0, 0, 0)); g = ImageDraw.Draw(f)
+    g.rounded_rectangle([0, 0, 559, 83], 42, fill=FUNDO)
+    g.ellipse([10, 10, 74, 74], fill=ACC)
+    g.rectangle([32, 40, 52, 44], fill='white'); g.rectangle([40, 32, 44, 52], fill='white')
+    tam = 34
+    while tam > 20 and g.textlength(m, font=F(tam)) > 450: tam -= 2
+    g.text((92, 42), m, font=F(tam), fill='white', anchor='lm')
+    f.save(f'{pasta}/follow{k}.png')
 b.save(f'{pasta}/banner.png')
 c = Image.new('RGBA', (1080, 1920), (0, 0, 0, 0)); d = ImageDraw.Draw(c)
 l1, l2, rod = cta.split('|')
