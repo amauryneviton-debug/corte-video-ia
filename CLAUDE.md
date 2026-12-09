@@ -19,11 +19,24 @@ Sempre confirmar a ordem e o papel de cada um dos 3 vídeos (qual é a abertura,
 - Se o download for bloqueado (rede do ambiente, login exigido, link privado), dizer isso claramente e pedir que o usuário envie o arquivo por outro meio. Não contornar bloqueios.
 - Lembrar o usuário de que reagir a vídeo de terceiros depende dos direitos e dos termos da plataforma; usar apenas para o fim que ele indicar.
 
+### Esqueleto padrão (vale para todos os vídeos)
+
+O que muda a cada vídeo é só o **vídeo reagido** (parte de cima). O resto é padrão.
+
+1. **Capa:** um frame do vídeo reagido com um **modelo estilo notícia** por cima: um tema e uma mensagem curta (como um título de manchete). É o primeiro quadro do vídeo.
+2. **Abertura (vídeo 1):** o usuário na **parte de baixo**, falando para a câmera: "você já viu esse vídeo que viralizou?". Em cima já aparece o vídeo reagido com a capa. Frase fixa, igual em todos.
+3. **Reação (vídeo 2):** corta para o usuário **olhando para o celular**, como se assistisse ao vídeo que toca em cima. Continua na parte de baixo, em tela dividida, até o vídeo reagido acabar.
+4. **Chamada para ação (vídeo 3):** quando o vídeo reagido termina, o usuário pede para seguir o perfil, com uma mensagem na tela pedindo para clicar em seguir (na referência: "SIGA PARA MAIS ↓").
+
+Referência de medidas (reel analisado, 70 s, 1080x1920): abertura 0 a ~1,7 s; reação ~1,7 a ~68,4 s; CTA ~68,4 a ~70,3 s. Divisão de cima para baixo em partes aproximadamente iguais, com degradê suave entre as metades e sem linha dura. Medir de novo na referência de cada pedido, sem assumir estes números.
+
 ### Montagem da tela dividida
 
-- Layout padrão vertical 9:16 (1080x1920), a menos que a referência mostre outro. Copiar da referência: proporção da divisão (topo/baixo ou lado a lado), bordas, legenda, zoom.
-- Fazer a montagem com `ffmpeg` (cortes, `vstack`/`hstack`, crop/scale, mix de áudio). Cuidar do volume: voz da pessoa sempre audível sobre o vídeo reagido.
-- Mostrar um frame de prévia do layout antes de renderizar o vídeo todo.
+- Layout padrão vertical 9:16 (1080x1920), a menos que a referência mostre outro. Copiar da referência: proporção da divisão, degradê, legenda, zoom.
+- Fazer a montagem com `ffmpeg` (cortes, `vstack`, crop/scale, mix de áudio). Cuidar do volume: o áudio do vídeo reagido deve ser o principal; confirmar com o usuário o que fazer com o áudio dele durante a reação.
+- A duração total é a do vídeo reagido mais abertura e CTA. Se o vídeo reagido for longo, perguntar se corta.
+- Mostrar um frame de prévia do layout (capa + tela dividida) antes de renderizar o vídeo todo.
+- Em cada pedido, confirmar com o usuário: tema e mensagem da capa, e o texto da chamada para ação.
 
 ## Papel
 
