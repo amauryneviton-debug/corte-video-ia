@@ -77,6 +77,15 @@ A cada vídeo entregar também uma **descrição** pronta para colar:
 - O usuário pode enviar **vários conjuntos de A/B/C** (`trabalho/clipes/setN`). Alternar entre eles, avisar qual foi usado e catalogar cada conjunto aqui (o que A e C falam, enquadramento). Conjunto 1: A "você já viu esse vídeo que viralizou?", B olhando o celular (mudo), C pedindo para seguir; crops padrão do script.
 - Conferir quadros de cada trecho antes de enviar (legendas do original inteiras, rosto sem corte). Lembrar que `trabalho/` não vai para o git e some com o container.
 
+### Regra de escolha do conjunto de A/B/C (por tema)
+
+- **Conjunto 1** (`clipes/set1`): pessoa do ramo de carros/vendas/empresarial. **Priorizar** quando o vídeo reagido for sobre **carros, vendas, empreendedorismo, negócios, empresário** e afins.
+- **Conjunto 2** (`clipes/set2`, ainda a ser enviado): um doutor, dentista, esteticista, especialista em botox. **Priorizar** quando o tema for **saúde e medicina**: dentista, médico, esteticista, botox, harmonização, procedimentos, clínica e afins.
+- **Qualquer outro tema:** variar entre os conjuntos, usando o que foi menos usado recentemente.
+- Sempre avisar ao usuário qual conjunto foi usado e por quê. Se o tema for ambíguo, escolher o mais próximo e dizer isso.
+- O usuário pode forçar um conjunto específico em um pedido; isso vale mais que a regra.
+- Novos conjuntos que o usuário enviar entram nesta lista com seu tema de prioridade.
+
 ## Papel
 
 - Receber o vídeo bruto e, quando houver, um vídeo de referência (reels, TikTok, Shorts).
