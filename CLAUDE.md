@@ -159,3 +159,10 @@ A cada vídeo entregar também uma **descrição** pronta para colar:
 - Hosts liberados no ambiente: Hugging Face, Instagram e CDN, YouTube (só metadados). Novos CDNs podem exigir nova aprovação.
 - Pendente: banco de reações (usuário vai gravar e avisar); confirmar @ do perfil quando não for legível; nunca publicar sem pedido e confirmação do conteúdo final.
 - **Roteiro futuro (decisão do usuário):** primeiro refinar a máquina aqui (funções úteis, praticidade); só depois definir site/app (servidor com ffmpeg, API do Claude, upload como alternativa ao link). Manter scripts organizados e reutilizáveis para essa migração.
+
+### Viralidade, gancho e retenção (pedido do usuário)
+
+- O usuário escolhe o vídeo pelos números; **eu cuido da edição para gancho forte nos 3 primeiros segundos e retenção máxima até o fim**.
+- Antes de montar, entregar uma **nota de potencial** com base em dados reais (curtidas, comentários, idade do post, tema) e, quando autorizado, no `virality_predictor` do Higgsfield (gasta créditos e exige upload: avisar antes). Dizer sempre que é **estimativa**, não porcentagem garantida; nunca inventar número.
+- Checklist de gancho/retenção a aplicar em cada react: manchete legível em 1 s; abertura (A) já na primeira palavra; promessa que o vídeo cumpre; pedido de comentário no meio (35-40%); nada parado por mais de ~3 s (zoom leve ou troca de enquadramento do clipe B); CTA curto no fim sem queda de ritmo; legenda queimada na fala do usuário.
+- Depois de postado, comparar retenção/alcance (Zernio ou números que o usuário trouxer) e registrar o que funcionou.
