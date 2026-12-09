@@ -45,9 +45,10 @@ for f in $(ls engage*.png 2>/dev/null | sort); do
 done
 # lembretes de seguir animados + efeito sonoro (follow1..3.png; FOLLOW=0 desliga). Intervalo: <=45 s: 10 s; <=90 s: 12 s; mais longo: 15 s. Se cair em cima de um pedido de comentário, desloca para depois dele.
 NI=$((NE+2)); FOLLOW_F=""; FOLLOW_A=""; NS=0
-if [ "${FOLLOW:-1}" != "0" ] && [ -f follow1.png ]; then
+SEG=0; [ -f seguir_1.mov ] && [ -f seguir_sfx.wav ] && SEG=1   # botão Seguir->Seguindo com dedinho (scripts/gera_seguir.py); sem ele cai na pílula simples
+if [ "${FOLLOW:-1}" != "0" ] && { [ "$SEG" = 1 ] || [ -f follow1.png ]; }; then
   [ -f sfx.wav ] || ffmpeg -v error -y -f lavfi -i "sine=f=1175:d=0.09" -f lavfi -i "sine=f=1760:d=0.25" -filter_complex "[0]afade=t=out:st=0.05:d=0.04[a];[1]afade=t=out:st=0.04:d=0.21[b];[a][b]concat=n=2:v=0:a=1,volume=2.5,aresample=48000" sfx.wav
-  NF=$(ls follow*.png | wc -l)
+  if [ "$SEG" = 1 ]; then NF=$(ls seguir_[0-9].mov | wc -l); else NF=$(ls follow*.png | wc -l); fi
   PLAN=$(python3 - "$D" "${PCTS:-}" "$NE" <<'PY'
 import sys
 D=float(sys.argv[1]); pcts=[float(x) for x in sys.argv[2].split(',') if x]; ne=int(sys.argv[3])
@@ -68,14 +69,19 @@ PY
   k=0
   for st in $PLAN; do
     k=$((k+1)); en=$(python3 -c "print(round($st+3.6,2))"); n=$(( (k-1) % NF + 1 ))
+    if [ "$SEG" = 1 ]; then
+    EXTRA_IN="$EXTRA_IN -i seguir_$n.mov"
+    FOLLOW_F="$FOLLOW_F;[$NI:v]setpts=PTS+$st/TB[sg$k];[$LAST][sg$k]overlay=380:1092:eof_action=pass[f$k]"; LAST="f$k"; NI=$((NI+1))
+    else
     EXTRA_IN="$EXTRA_IN -i follow$n.png"
     FOLLOW_F="$FOLLOW_F;[$LAST][$NI:v]overlay=x='if(lt(t-$st,0.4),1080-660*(1-pow(1-(t-$st)/0.4,3)),if(gt(t-$st,3.2),420+660*pow((t-$st-3.2)/0.4,2),420))':y=1192:enable='between(t,$st,$en)'[f$k]"; LAST="f$k"; NI=$((NI+1))
+    fi
     echo "lembrete de seguir $k: follow$n.png de ${st}s a ${en}s"
   done
   NS=$k
   for j in $(seq 1 $NS); do
     st=$(echo $PLAN | cut -d' ' -f$j); ms=$(python3 -c "print(int($st*1000))")
-    EXTRA_IN="$EXTRA_IN -i sfx.wav"
+    if [ "$SEG" = 1 ]; then EXTRA_IN="$EXTRA_IN -i seguir_sfx.wav"; else EXTRA_IN="$EXTRA_IN -i sfx.wav"; fi
     FOLLOW_A="$FOLLOW_A;[$NI:a]adelay=${ms}:all=1,volume=1.0[s$j]"; NI=$((NI+1))
   done
 fi
