@@ -180,3 +180,9 @@ Fonte @<perfil original>
 - Checklist de gancho/retenção a aplicar em cada react: manchete legível em 1 s; abertura (A) já na primeira palavra; promessa que o vídeo cumpre; pedido de comentário no meio (35-40%); nada parado por mais de ~3 s (zoom leve ou troca de enquadramento do clipe B); CTA curto no fim sem queda de ritmo; legenda queimada na fala do usuário.
 - Depois de postado, comparar retenção/alcance (Zernio ou números que o usuário trouxer) e registrar o que funcionou.
 - **Higgsfield só em caso de extrema necessidade** (decisão do usuário: gasta muito crédito e acaba rápido). Não depender dele; usar ffmpeg e scripts locais. A nota de potencial usa dados do original e minha análise; não rodar `virality_predictor` nem gerar nada sem pedido explícito.
+
+### Legenda em português sobre vídeo em inglês (pedido do usuário)
+
+- Se o vídeo reagido for em outro idioma, oferecer **versão com legenda em PT-BR**: `python3 scripts/legenda_pt.py <pasta> legendas_pt.txt 2.0 1196` (linhas `inicio|fim|texto`, tempos no vídeo reagido; gera `out/react_final_pt.mp4` a partir de `out/react_final.mp4`; caixa escura opaca tampa a legenda original, centralizada acima do degradê).
+- Para a tradução, **ler a legenda queimada do original** (recortes dos quadros) e traduzir fiel a ela; usar Whisper em inglês (`language='en'`) só para os tempos. Whisper em `pt` num vídeo em inglês gera lixo.
+- O título original em inglês no topo continua; não traduzir sem pedido.
