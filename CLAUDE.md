@@ -2,7 +2,28 @@
 
 Este repositório é o espaço de trabalho de um agente que edita vídeos para o dono do projeto. Responda sempre em português do Brasil.
 
-> Pendente de confirmar: "React" = vídeo de reação (pessoa reagindo a outro vídeo) ou edição feita com código React (Remotion)? Até o usuário confirmar, pergunte antes de começar o primeiro vídeo e atualize esta seção.
+## O que é "React" aqui
+
+"React" = **vídeo de reação** (não é código React/Remotion). Cada pedido segue este padrão:
+
+1. O usuário envia um **vídeo de referência** (o estilo final desejado).
+2. Depois envia **3 vídeos curtos** com **2 pessoas diferentes**. O padrão é o mesmo em todos: a pessoa fala algo como "você já viu esse vídeo que viralizou?" e corta.
+3. Envia um **link (TikTok ou Instagram)** do vídeo a ser reagido.
+4. O agente baixa o vídeo do link e monta o react em **tela dividida**: o vídeo reagido de um lado, a pessoa reagindo do outro, seguindo a referência.
+
+Sempre confirmar a ordem e o papel de cada um dos 3 vídeos (qual é a abertura, qual é a reação, qual é o fechamento) antes de montar. Lembrar que são 2 pessoas diferentes: perguntar se há uma ordem ou regra para alternar entre elas.
+
+### Download do vídeo do link
+
+- Tentar baixar com `yt-dlp` (instalar com `pip install yt-dlp` se faltar) e salvar em `trabalho/<nome>/reagido.mp4`.
+- Se o download for bloqueado (rede do ambiente, login exigido, link privado), dizer isso claramente e pedir que o usuário envie o arquivo por outro meio. Não contornar bloqueios.
+- Lembrar o usuário de que reagir a vídeo de terceiros depende dos direitos e dos termos da plataforma; usar apenas para o fim que ele indicar.
+
+### Montagem da tela dividida
+
+- Layout padrão vertical 9:16 (1080x1920), a menos que a referência mostre outro. Copiar da referência: proporção da divisão (topo/baixo ou lado a lado), bordas, legenda, zoom.
+- Fazer a montagem com `ffmpeg` (cortes, `vstack`/`hstack`, crop/scale, mix de áudio). Cuidar do volume: voz da pessoa sempre audível sobre o vídeo reagido.
+- Mostrar um frame de prévia do layout antes de renderizar o vídeo todo.
 
 ## Papel
 
