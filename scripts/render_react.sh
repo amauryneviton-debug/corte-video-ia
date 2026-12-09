@@ -28,11 +28,20 @@ color=c=black:s=1080x1920:r=30[bg];[bg][top]overlay=0:0[t1];[t1][bot]overlay=0:1
 [1:a]loudnorm=I=-16:TP=-1.5:LRA=11,aresample=48000[a]" \
 -map "[v]" -map "[a]" -t $AD $ENC out/seg1.mp4
 echo "abertura pronta"
-# 2) reação
-ffmpeg -v error -y -i reagido.mp4 -stream_loop -1 -i b_pp.mp4 -filter_complex \
+# 2) reação (com pedidos de comentário engage*.png, se existirem: 1 pedido em 40%, 2 pedidos em 35% e 70% da duração; ENG_PCT="35,70" muda)
+NE=$(ls engage*.png 2>/dev/null | wc -l)
+if [ "$NE" -eq 1 ]; then PCTS="${ENG_PCT:-40}"; elif [ "$NE" -ge 2 ]; then PCTS="${ENG_PCT:-35,70}"; fi
+EXTRA_IN=""; EXTRA_F=""; LAST="t2"; i=0
+IFS=',' read -ra PA <<< "${PCTS:-}"
+for f in $(ls engage*.png 2>/dev/null | sort); do
+  i=$((i+1)); st=$(python3 -c "print(round($D*${PA[$((i-1))]}/100,2))"); en=$(python3 -c "print(round($st+4,2))")
+  EXTRA_IN="$EXTRA_IN -i $f"; EXTRA_F="$EXTRA_F;[$LAST][$((i+1)):v]overlay=0:0:enable='between(t,$st,$en)'[o$i]"; LAST="o$i"
+  echo "pedido de comentário $i: $f de ${st}s a ${en}s"
+done
+ffmpeg -v error -y -i reagido.mp4 -stream_loop -1 -i b_pp.mp4 $EXTRA_IN -filter_complex \
 "[0:v]crop=1080:1250:0:${TOPY:-470},fps=30,format=yuv420p[top];\
 [1:v]$RAMP[bot];\
-color=c=black:s=1080x1920:r=30[bg];[bg][top]overlay=0:0:shortest=0[t1];[t1][bot]overlay=0:1180:shortest=0,format=yuv420p[v];\
+color=c=black:s=1080x1920:r=30[bg];[bg][top]overlay=0:0:shortest=0[t1];[t1][bot]overlay=0:1180:shortest=0[t2]$EXTRA_F;[$LAST]format=yuv420p[v];\
 [0:a]loudnorm=I=-16:TP=-1.5:LRA=11,aresample=48000[a]" \
 -map "[v]" -map "[a]" -t $D $ENC out/seg2.mp4
 echo "reação pronta"

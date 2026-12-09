@@ -93,6 +93,14 @@ A cada vídeo entregar também uma **descrição** pronta para colar:
 - **Conjunto 1** (`clipes/set1`): carros/vendas/empresarial. A: "Você viu esse vídeo aqui que viralizou?" (a fala só começa em ~1,65 s no original); B: olhando o celular, mudo, 8,5 s; C: "Lembra de me seguir aqui para receber mais vídeos."
 - **Conjunto 2** (`clipes/set2`): doutor (dentista/esteticista/botox), camisa branca, janela com prédio ao fundo. A: "Tá todo mundo falando desse vídeo, assiste aí!"; B: olhando o celular à esquerda, mudo, 10,4 s; C: "Já clica aqui para me seguir e para não perder nenhum conteúdo." Cor própria em `params.env` (`COLOR`, sem aquecer a pele). Prioridade para temas de saúde e medicina.
 
+### Pedidos de interação (aprovado pelo usuário)
+
+- **No meio do vídeo:** faixa curta (4 s) no alto da tela com a etiqueta "COMENTA AQUI" e uma **pergunta de opinião ligada ao tema** (não "comente SIM"). Vídeo reagido até ~90 s: 1 pedido em 40% da duração. Vídeo mais longo: 2 pedidos, em 35% e 70% (`ENG_PCT="35,70"` muda). Posição no alto da tela, longe das legendas do original, do rosto embaixo e dos botões do Instagram. No máximo 2 pedidos: mais que isso parece isca.
+- **Na chamada final (C):** além de seguir, pedir para comentar e mandar para alguém. Texto padrão do rodapé do CTA: "Comenta e manda pra quem precisa". A fala do clipe C não muda.
+- **Na descrição:** terminar com uma pergunta aberta e entregar um **comentário para o usuário fixar**, escrito para puxar a discussão (opinião ou pergunta).
+- Como gerar: 5º argumento de `make_overlays.py`: `"P1 linha1|linha2||P2 linha1|linha2"` cria `engage1.png`, `engage2.png`. `render_react.sh` aplica sozinho se os arquivos existirem na pasta.
+- Não temos dados de alcance dos perfis do usuário; não prometer resultado, só dizer que costuma ajudar.
+
 ## Papel
 
 - Receber o vídeo bruto e, quando houver, um vídeo de referência (reels, TikTok, Shorts).

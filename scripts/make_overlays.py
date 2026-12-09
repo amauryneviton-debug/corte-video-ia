@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
 """Gera banner.png (manchete estilo notícia) e cta.png (chamada para seguir) em <pasta>.
-Uso: make_overlays.py <pasta> "LINHA1|LINHA2|LINHA3(vermelha)" "subtítulo da manchete" "CTA1|CTA2|rodapé CTA"
+Uso: make_overlays.py <pasta> "LINHA1|LINHA2|LINHA3(vermelha)" "subtítulo da manchete" "CTA1|CTA2|rodapé CTA" ["PERGUNTA1 L1|L2||PERGUNTA2 L1|L2"]
+A 5ª entrada (opcional) gera engage1.png, engage2.png... (pedidos de comentário no meio do vídeo).
 """
 import sys
 from PIL import Image, ImageDraw, ImageFont
 pasta, manchete, sub, cta = sys.argv[1:5]
+engage = sys.argv[5] if len(sys.argv) > 5 else ''
 F = lambda s, b=True: ImageFont.truetype('/usr/share/fonts/opentype/inter/Inter-%s.otf' % ('Bold' if b else 'Regular'), s)
 b = Image.new('RGBA', (1080, 1920), (0, 0, 0, 0)); d = ImageDraw.Draw(b)
 d.rectangle([40, 640, 300, 704], fill=(200, 16, 30, 255)); d.text((60, 650), 'VIRALIZOU', font=F(40), fill='white')
@@ -23,3 +25,14 @@ d.rectangle([60, 1440, 1020, 1690], fill=(200, 16, 30, 235))
 d.text((100, 1470), l1, font=F(ajusta(l1, 66, 880)), fill='white'); d.text((100, 1550), l2, font=F(ajusta(l2, 66, 880)), fill='white')
 d.text((100, 1630), rod, font=F(40, False), fill=(255, 230, 230))
 c.save(f'{pasta}/cta.png')
+
+# pedidos de interação: pílula escura no alto da tela (longe das legendas do original e dos botões do Instagram)
+for k, pergunta in enumerate([x for x in engage.split('||') if x.strip()], 1):
+    e = Image.new('RGBA', (1080, 1920), (0, 0, 0, 0)); d = ImageDraw.Draw(e)
+    ls = pergunta.split('|'); h = 110 + 66 * len(ls)
+    d.rounded_rectangle([40, 110, 900, 110 + h], radius=34, fill=(15, 15, 15, 215))
+    d.rounded_rectangle([64, 134, 392, 190], radius=18, fill=(200, 16, 30, 255)); d.text((84, 140), 'COMENTA AQUI', font=F(34), fill='white')
+    y = 214
+    for l in ls:
+        d.text((68, y), l, font=F(ajusta(l, 56, 800)), fill='white'); y += 66
+    e.save(f'{pasta}/engage{k}.png')
