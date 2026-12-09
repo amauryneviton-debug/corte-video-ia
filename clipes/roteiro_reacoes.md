@@ -22,42 +22,42 @@ R09 Isso aqui é forte.
 R10 Gente...
 
 **Concordância**
-R11 Exatamente isso.
-R12 É bem por aí.
-R13 Esse ponto é importante.
-R14 Faz sentido.
+R11 Concordo 100%.
+R12 Exatamente isso.
+R13 É bem por aí.
+R14 Esse ponto é importante.
+R15 Faz sentido.
 
 **Ressalva**
-R15 Aqui eu tenho uma ressalva.
-R16 Calma, não é tão simples assim.
-R17 Depende do caso.
-R18 Eu faria diferente.
+R16 Aqui eu tenho uma ressalva.
+R17 Calma, não é tão simples assim.
+R18 Depende do caso.
+R19 Eu faria diferente.
 
 **Valor e salvamento**
-R19 Anota isso.
-R20 Salva esse vídeo.
-R21 Isso muda o jeito de ver.
-R22 Guarda essa dica.
+R20 Anota isso.
+R21 Salva esse vídeo.
+R22 Isso muda o jeito de ver.
+R23 Guarda essa dica.
 
 **Pergunta ao público**
-R23 E você, o que acha?
-R24 Já viu isso acontecer?
-R25 Conta aqui nos comentários.
-R26 Manda para quem precisa ver.
+R24 E você, o que acha?
+R25 Já viu isso acontecer?
+R26 Conta aqui nos comentários.
+R27 Manda para quem precisa ver.
 
 **Leveza**
-R27 Eita.
-R28 Brincadeira, né?
-R29 Só eu que achei isso?
+R28 Eita.
+R29 Brincadeira, né?
+R30 Só eu que achei isso?
 
 **Autoridade (grave só se for verdade na sua rotina)**
-R30 Eu vejo isso o tempo todo.
-R31 Na venda, esse detalhe faz diferença.
+R31 Eu vejo isso o tempo todo.
+R32 Na venda, esse detalhe faz diferença.
 
 ## Pessoa 2 (conjunto 2: saúde / dentista / esteticista / botox)
 
-Nesse nicho, **evite concordar totalmente** (nada de "concordo 100%"): pode parecer que você endossa uma informação que talvez esteja errada.
-Use atenção, ressalva, pergunta e os avisos de saúde abaixo.
+Você posta só o que concorda, então este banco também tem concordância. Eu aviso antes de usar quando o vídeo trouxer uma afirmação absoluta ou duvidosa.
 
 **Atenção**
 R01 Presta atenção nessa parte.
@@ -71,28 +71,34 @@ R06 Olha isso.
 R07 Essa eu não esperava.
 R08 Gente...
 
+**Concordância**
+R09 Concordo 100%.
+R10 Exatamente isso.
+R11 É bem por aí.
+R12 Esse ponto é importante.
+
 **Ressalva**
-R09 Aqui eu tenho uma ressalva.
-R10 Calma, não é tão simples assim.
-R11 Depende do caso.
-R12 Cada caso é um caso.
-R13 Isso não substitui uma consulta.
-R14 Procure um profissional de confiança.
+R13 Aqui eu tenho uma ressalva.
+R14 Calma, não é tão simples assim.
+R15 Depende do caso.
+R16 Cada caso é um caso.
+R17 Isso não substitui uma consulta.
+R18 Procure um profissional de confiança.
 
 **Valor e salvamento**
-R15 Anota isso.
-R16 Salva esse vídeo.
-R17 Guarda essa dica.
+R19 Anota isso.
+R20 Salva esse vídeo.
+R21 Guarda essa dica.
 
 **Pergunta ao público**
-R18 E você, o que acha?
-R19 Já passou por isso?
-R20 Conta aqui nos comentários.
-R21 Manda para quem precisa ver.
+R22 E você, o que acha?
+R23 Já passou por isso?
+R24 Conta aqui nos comentários.
+R25 Manda para quem precisa ver.
 
 **Leveza**
-R22 Eita.
-R23 Só eu que achei isso?
+R26 Eita.
+R27 Só eu que achei isso?
 
 **Autoridade (grave só se for verdade na sua rotina)**
-R24 Eu vejo isso no consultório.
+R28 Eu vejo isso no consultório.
