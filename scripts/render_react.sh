@@ -1,22 +1,23 @@
 set -e
-# Uso: render_react.sh <pasta>  (a pasta tem A.mov B.mov C.mov reagido.mp4 banner.png cta.png)
+# Uso: render_react.sh <pasta>  (a pasta tem A.${EXT:-mov} B.${EXT:-mov} C.${EXT:-mov} reagido.mp4 banner.png cta.png)
 # Opcional por variável: ACROP BCROP (padrão do set1, clipes horizontais 4K).
 cd "$1"; mkdir -p out
+[ -f params.env ] && . ./params.env
 ACROP=${ACROP:-"crop=2700:1850:570:0"}; BCROP=${BCROP:-"crop=3070:2104:770:0"}
 [ -f cover_src.png ] || ffmpeg -v error -ss 0.2 -i reagido.mp4 -frames:v 1 -y cover_src.png
-DA=$(ffprobe -v error -show_entries format=duration -of csv=p=0 A.mov)
-DC=$(ffprobe -v error -show_entries format=duration -of csv=p=0 C.mov)
+DA=$(ffprobe -v error -show_entries format=duration -of csv=p=0 A.${EXT:-mov})
+DC=$(ffprobe -v error -show_entries format=duration -of csv=p=0 C.${EXT:-mov})
 HDR="zscale=tin=arib-std-b67:pin=bt2020:min=bt2020nc:rin=tv:t=linear:npl=300,format=gbrpf32le,tonemap=tonemap=mobius:param=0.4:desat=0,zscale=p=bt709:t=bt709:m=bt709:r=tv,format=yuv420p,selectivecolor=cyans='-0.4 0 0 0':whites='-0.12 0 0 0',curves=m='0/0 0.3/0.31 0.5/0.55 0.8/0.82 1/1',colorbalance=rm=0.015:bm=-0.01,eq=saturation=1.08"
 RAMP="format=yuva420p,geq=lum='p(X,Y)':cb='p(X,Y)':cr='p(X,Y)':a='255*clip(Y/80,0,1)'"
 ENC="-c:v libx264 -preset medium -crf 18 -pix_fmt yuv420p -color_primaries bt709 -color_trc bt709 -colorspace bt709 -r 30 -c:a aac -b:a 192k -ar 48000 -ac 2"
 D=$(ffprobe -v error -show_entries format=duration -of csv=p=0 reagido.mp4)
 echo "duração reagido: $D"
 # B processado (1080x820, sem áudio) e ida e volta
-ffmpeg -v error -y -i B.mov -an -vf "$BCROP,$HDR,scale=1080:740,fps=30" -c:v libx264 -crf 14 -pix_fmt yuv420p b_proc.mp4
+ffmpeg -v error -y -i B.${EXT:-mov} -an -vf "$BCROP,$HDR,scale=1080:740,fps=30" -c:v libx264 -crf 14 -pix_fmt yuv420p b_proc.mp4
 ffmpeg -v error -y -i b_proc.mp4 -filter_complex "[0:v]split[a][b];[b]reverse[r];[a][r]concat=n=2:v=1:a=0" -c:v libx264 -crf 14 -pix_fmt yuv420p b_pp.mp4
 echo "B pronto"
 # 1) abertura
-ffmpeg -v error -y -loop 1 -framerate 30 -i cover_src.png -i A.mov -loop 1 -framerate 30 -i banner.png -filter_complex \
+ffmpeg -v error -y -loop 1 -framerate 30 -i cover_src.png -i A.${EXT:-mov} -loop 1 -framerate 30 -i banner.png -filter_complex \
 "[0:v]crop=1080:1250:0:470,format=yuv420p[top];\
 [1:v]$ACROP,$HDR,scale=1080:740,fps=30,$RAMP[bot];\
 color=c=black:s=1080x1920:r=30[bg];[bg][top]overlay=0:0[t1];[t1][bot]overlay=0:1180[t2];[t2][2:v]overlay=0:0,format=yuv420p[v];\
@@ -32,7 +33,7 @@ color=c=black:s=1080x1920:r=30[bg];[bg][top]overlay=0:0:shortest=0[t1];[t1][bot]
 -map "[v]" -map "[a]" -t $D $ENC out/seg2.mp4
 echo "reação pronta"
 # 3) chamada para seguir
-ffmpeg -v error -y -i C.mov -loop 1 -framerate 30 -i cta.png -filter_complex \
+ffmpeg -v error -y -i C.${EXT:-mov} -loop 1 -framerate 30 -i cta.png -filter_complex \
 "[0:v]$HDR,scale=1080:1920,fps=30[v0];[v0][1:v]overlay=0:0,format=yuv420p[v];\
 [0:a]loudnorm=I=-16:TP=-1.5:LRA=11,aresample=48000[a]" \
 -map "[v]" -map "[a]" -t $DC $ENC out/seg3.mp4
