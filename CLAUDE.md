@@ -45,18 +45,19 @@ Referência de medidas (reel analisado, 70 s, 1080x1920): abertura 0 a ~1,7 s; r
 
 ### Descrição (legenda do post) — padrão simples (atualizado pelo usuário)
 
-Texto próprio do usuário (decisão: **não copiar o exemplo de outro perfil**; manter a redação autoral abaixo, em blocos separados por linha em branco; a 1ª linha é um gancho curto sobre o vídeo):
+Formato curto (decisão do usuário: o anterior ficou grande e "mecânico"; **não** incluir parágrafo dando direito de remoção, nem "Quer mais conteúdo assim?"):
 
 ```
-<gancho curto sobre o vídeo, 1 linha>
+<gancho: 1 frase com um insight tirado do próprio vídeo>
 
-Quer mais conteúdo assim? Segue @<perfil do usuário que posta>
+Siga @<perfil do usuário que posta> para mais
+Fonte @<perfil original>
 
-📌 Fonte: @<perfil original>
-Esse conteúdo é do criador, e todos os créditos são dele. Eu só reajo e dou a minha opinião sobre o que ele mostrou. Se for do desejo do autor, retiro o vídeo do ar.
-
-⚠️ As opiniões aqui são minhas e servem para abrir conversa. Números ou informações citados vêm do vídeo original e não são verificados por mim.
+⚠️ Vídeo de terceiros: os créditos são do criador. As opiniões são minhas, só para abrir conversa.
 ```
+
+- **Gancho natural:** uma frase curta que o usuário diria falando, tirada de algo que o vídeo realmente mostra (uma tirada, um dado, uma cena). Evitar tom de IA: nada de "vai te fazer rir", "descubra", "você não vai acreditar", nem emoji em excesso (no máximo um). Ex.: "A parte da catinga me quebrou." / "Quem vive de rolo não perde o sono com a IA."
+- Redação do aviso é própria do usuário; manter curta e sem copiar o exemplo de outro perfil.
 
 - O @ de quem posta depende do conjunto (perfil 1 = conjunto 1; perfil 2 = conjunto 2). **Perguntar ao usuário os dois @ e guardar aqui** (ainda não informados).
 - Fonte: o @ do criador do vídeo reagido (metadados do link; confirmar com o usuário se não estiver legível).
