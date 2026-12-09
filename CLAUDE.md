@@ -43,6 +43,15 @@ Referência de medidas (reel analisado, 70 s, 1080x1920): abertura 0 a ~1,7 s; r
 - **Clipe B:** toca durante todo o vídeo reagido e só termina quando ele termina; então corta para o C. Se B for mais curto, estender em ida e volta (ping-pong), para não aparecer corte seco.
 - **Clipe C:** o agente escreve o texto da chamada para ação, pedindo para seguir para não perder os próximos vídeos, e coloca na tela do clipe C.
 
+### Descrição (legenda do post)
+
+A cada vídeo entregar também uma **descrição** pronta para colar:
+- Um resumo curto do vídeo reagido, com um gancho no começo.
+- **Créditos:** o @ do perfil de onde veio o vídeo (pegar do link/metadados baixados, confirmar com o usuário) em destaque. Ex.: "Vídeo original: @perfil".
+- **Nota de rodapé:** avisar que é uma reação e que os direitos e créditos do vídeo original são do criador. Ex.: "Este vídeo é uma reação. Todos os créditos do conteúdo original são de @perfil."
+- Chamada para seguir e hashtags relevantes (poucas).
+- Dar crédito é boa prática, mas **não garante** autorização de uso. Se o criador pedir remoção, remover.
+
 ### Montagem da tela dividida
 
 - Layout padrão vertical 9:16 (1080x1920), a menos que a referência mostre outro. Copiar da referência: proporção da divisão, degradê, legenda, zoom.
