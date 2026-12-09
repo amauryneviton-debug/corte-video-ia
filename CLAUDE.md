@@ -110,6 +110,12 @@ A cada vídeo entregar também uma **descrição** pronta para colar:
 - Frases genéricas dão ritmo, mas não contam como valor agregado: pelo menos uma opinião sobre o assunto por vídeo (comentário curto com roteiro do agente).
 - Objetivo do usuário: crescer audiência e seguidores qualificados, não monetização agora.
 
+### Estilo dos textos na tela (feedback do usuário)
+
+- **Manchete:** pode ser um pouco **sensacionalista, porém inteligente**, sempre **baseada no conteúdo real do vídeo** (curiosidade ou promessa que o vídeo cumpre; ex.: "POR QUE O HOMEM SEMPRE PROCURA PRIMEIRO? A RESPOSTA DO PASTOR"). Puxar para o lado bom/atraente do tema, sem afirmar o que o vídeo não diz e sem usar a frase mais ofensiva.
+- **Pedidos de comentário:** **menos engessados**, como uma **expressão de opinião** do usuário seguida do pedido para comentar (ex.: "Concordo em parte com ele. E você, o que acha?"), mantendo a etiqueta "COMENTA AQUI". Escrever em 1ª pessoa de forma moderada e avisar o usuário que a opinião é uma sugestão dele editar, principalmente em temas sensíveis.
+- Os textos devem combinar com o momento do vídeo em que aparecem (ler a transcrição ao escolher o que dizer).
+
 ## Papel
 
 - Receber o vídeo bruto e, quando houver, um vídeo de referência (reels, TikTok, Shorts).
