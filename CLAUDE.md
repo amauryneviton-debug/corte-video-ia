@@ -43,14 +43,23 @@ Referência de medidas (reel analisado, 70 s, 1080x1920): abertura 0 a ~1,7 s; r
 - **Clipe B:** toca durante todo o vídeo reagido e só termina quando ele termina; então corta para o C. Se B for mais curto, estender em ida e volta (ping-pong), para não aparecer corte seco.
 - **Clipe C:** o agente escreve o texto da chamada para ação, pedindo para seguir para não perder os próximos vídeos, e coloca na tela do clipe C.
 
-### Descrição (legenda do post)
+### Descrição (legenda do post) — padrão simples (atualizado pelo usuário)
 
-A cada vídeo entregar também uma **descrição** pronta para colar:
-- Um resumo curto do vídeo reagido, com um gancho no começo.
-- **Créditos:** o @ do perfil de onde veio o vídeo (pegar do link/metadados baixados, confirmar com o usuário) em destaque. Ex.: "Vídeo original: @perfil".
-- **Nota de rodapé:** avisar que é uma reação e que os direitos e créditos do vídeo original são do criador. Ex.: "Este vídeo é uma reação. Todos os créditos do conteúdo original são de @perfil."
-- Chamada para seguir e hashtags relevantes (poucas).
-- Dar crédito é boa prática, mas **não garante** autorização de uso. Se o criador pedir remoção, remover.
+Modelo do usuário (curto e direto, 3 blocos separados por linha em branco):
+
+```
+Siga @<perfil do usuário que posta> para mais
+
+Fonte @<perfil original>
+
+⚠️ Aviso: os vídeos, imagens, áudios e falas aqui reproduzidos não são de minha autoria e pertencem aos seus respectivos autores, sendo utilizados apenas como base para comentário e reflexão. As opiniões expressas são pessoais e de caráter analítico. Dados eventualmente citados têm como base fontes públicas indicadas, e não constituem afirmação de fato de minha responsabilidade.
+```
+
+- O @ de quem posta depende do conjunto (perfil 1 = conjunto 1; perfil 2 = conjunto 2). **Perguntar ao usuário os dois @ e guardar aqui** (ainda não informados).
+- Fonte: o @ do criador do vídeo reagido (metadados do link; confirmar com o usuário se não estiver legível).
+- Sem resumo longo, sem hashtags, sem pergunta final na descrição, a menos que o usuário peça. A **pergunta/opinião para puxar comentários vai no comentário para fixar**, entregue à parte.
+- Se o vídeo trouxer dados ou afirmações duvidosas (saúde, números), avisar o usuário; o aviso do modelo só cobre dados de fontes públicas.
+- Dar crédito e aviso **não garante** autorização de uso nem originalidade. Se o criador pedir remoção, remover.
 
 ### Montagem da tela dividida
 
