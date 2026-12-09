@@ -19,16 +19,23 @@ Sempre confirmar a ordem e o papel de cada um dos 3 vídeos (qual é a abertura,
 - Se o download for bloqueado (rede do ambiente, login exigido, link privado), dizer isso claramente e pedir que o usuário envie o arquivo por outro meio. Não contornar bloqueios.
 - Lembrar o usuário de que reagir a vídeo de terceiros depende dos direitos e dos termos da plataforma; usar apenas para o fim que ele indicar.
 
-### Esqueleto padrão (vale para todos os vídeos)
+### Esqueleto padrão (o formato é fixo; os clipes são entradas)
 
-O que muda a cada vídeo é só o **vídeo reagido** (parte de cima). O resto é padrão.
+Padronizar o **formato** do react, não o conteúdo dos clipes. A cada pedido o usuário envia 3 clipes curtos, que **podem mudar** (outra pessoa, outra fala, outro texto). Não assumir frases fixas: usar o que vier nos arquivos.
 
-1. **Capa:** um frame do vídeo reagido com um **modelo estilo notícia** por cima: um tema e uma mensagem curta (como um título de manchete). É o primeiro quadro do vídeo.
-2. **Abertura (vídeo 1):** o usuário na **parte de baixo**, falando para a câmera: "você já viu esse vídeo que viralizou?". Em cima já aparece o vídeo reagido com a capa. Frase fixa, igual em todos.
-3. **Reação (vídeo 2):** corta para o usuário **olhando para o celular**, como se assistisse ao vídeo que toca em cima. Continua na parte de baixo, em tela dividida, até o vídeo reagido acabar.
-4. **Chamada para ação (vídeo 3):** quando o vídeo reagido termina, o usuário pede para seguir o perfil, com uma mensagem na tela pedindo para clicar em seguir (na referência: "SIGA PARA MAIS ↓").
+**Entradas de cada pedido**
+- **Clipe A, abertura:** o usuário falando para a câmera (normalmente algo como "você já viu esse vídeo que viralizou?", mas pode mudar).
+- **Clipe B, reação:** o usuário olhando para o celular, como se assistisse ao vídeo de cima.
+- **Clipe C, chamada para ação:** o usuário pedindo para seguir o perfil.
+- **Link (TikTok/Instagram):** o vídeo a ser reagido. Eu baixo e separo para a parte de cima.
 
-Referência de medidas (reel analisado, 70 s, 1080x1920): abertura 0 a ~1,7 s; reação ~1,7 a ~68,4 s; CTA ~68,4 a ~70,3 s. Divisão de cima para baixo em partes aproximadamente iguais, com degradê suave entre as metades e sem linha dura. Medir de novo na referência de cada pedido, sem assumir estes números.
+**Formato da montagem**
+1. **Capa:** um frame do vídeo reagido com um modelo estilo notícia por cima: tema e mensagem curta (manchete). É o primeiro quadro.
+2. **Abertura:** clipe A na parte de baixo; em cima o vídeo reagido já aparece com a capa.
+3. **Reação:** corta para o clipe B embaixo, em tela dividida, até o vídeo reagido acabar. Se o clipe B for mais curto que o vídeo reagido, perguntar como estender (repetir em loop, ida e volta ou outro clipe) antes de montar.
+4. **Chamada para ação:** quando o vídeo reagido termina, entra o clipe C, com a mensagem na tela pedindo para clicar em seguir (na referência: "SIGA PARA MAIS ↓").
+
+Referência de medidas (reel analisado, 70 s, 1080x1920): abertura 0 a ~1,7 s; reação ~1,7 a ~68,4 s; CTA ~68,4 a ~70,3 s. Divisão de cima para baixo em partes aproximadamente iguais, com degradê suave entre as metades e sem linha dura. Medir na referência de cada pedido, sem assumir estes números.
 
 ### Montagem da tela dividida
 
