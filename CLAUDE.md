@@ -65,7 +65,10 @@ A cada vídeo entregar também uma **descrição** pronta para colar:
 - Os clipes A e B chegam **horizontais em 4K (3840x2160)**. Para a metade de baixo (1080x960, proporção 9:8) recortar em altura total: `crop=2430:2160:X:0` e escalar para 1080x960. A ordem de grandeza de X: ~920 para o rosto falando (A, pode recortar menor e mais perto, ex. `crop=1920:1707:920:100`); ~1150 para B, para o celular caber no quadro. Conferir um quadro antes de renderizar.
 - O clipe C pode vir **vertical com rotação nos metadados** (2160x3840, rotação -90): o ffmpeg já aplica a rotação; só escalar para 1080x1920.
 - O clipe B costuma vir **sem áudio útil** (mudo). A e C têm voz.
-- Correção de cor para rosto/camisa estourados (testado): `curves=m='0/0 0.25/0.23 0.6/0.57 0.85/0.78 1/0.92',eq=contrast=1.06:saturation=1.12:gamma=0.97`. Ajustar por clipe, comparando antes/depois.
+- **Os clipes do iPhone são HDR (HLG, BT.2020, 10 bits).** Tratar como vídeo comum deixa tudo pálido, esbranquiçado e estourado. **Sempre converter para SDR (BT.709)** antes de qualquer outro ajuste, em resolução cheia (depois escalar).
+- Filtro de conversão e cor validado (A e B; conferir C): `zscale=tin=arib-std-b67:pin=bt2020:min=bt2020nc:rin=tv:t=linear:npl=300,format=gbrpf32le,tonemap=tonemap=mobius:param=0.4:desat=0,zscale=p=bt709:t=bt709:m=bt709:r=tv,format=yuv420p,selectivecolor=cyans='-0.4 0 0 0':whites='-0.12 0 0 0',curves=m='0/0 0.3/0.31 0.5/0.55 0.8/0.82 1/1',colorbalance=rm=0.015:bm=-0.01,eq=saturation=1.08`. Resultado: pele morena com cor, camisa branca sem estourar, parede sem tom ciano.
+- Testado e descartado: `npl=203` ou conversão direta (estoura o branco); `npl=1000` (escuro demais); a curva antiga sem converter HDR.
+- Alvo de pele aproximado (RGB 8 bits, rosto do usuário): ~(120,105,90). Camisa branca ~(230,210,205). Conferir um quadro antes de renderizar.
 
 ## Papel
 
