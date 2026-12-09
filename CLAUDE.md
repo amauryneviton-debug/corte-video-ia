@@ -59,7 +59,7 @@ Fonte @<perfil original>
 - **Gancho natural:** uma frase curta que o usuário diria falando, tirada de algo que o vídeo realmente mostra (uma tirada, um dado, uma cena). Evitar tom de IA: nada de "vai te fazer rir", "descubra", "você não vai acreditar", nem emoji em excesso (no máximo um). Ex.: "A parte da catinga me quebrou." / "Quem vive de rolo não perde o sono com a IA."
 - O aviso é uma **reescrita do exemplo do usuário** (decisão dele): sem a frase "as opiniões são minhas", sem "responsabilidade de quem publicou" (quem republica também responde) e sem parágrafo de remoção. Não mudar sem pedido.
 
-- O @ de quem posta depende do conjunto (perfil 1 = conjunto 1; perfil 2 = conjunto 2). **Perguntar ao usuário os dois @ e guardar aqui** (ainda não informados).
+- O @ de quem posta depende do conjunto: **conjunto 1 (perfil 1) = @alexandro.autoastral** (informado pelo usuário; a fala do clipe de fundo mostra "Auto Astral"). **Conjunto 2 (perfil 2): @ ainda não informado; perguntar e guardar aqui.**
 - Fonte: o @ do criador do vídeo reagido (metadados do link; confirmar com o usuário se não estiver legível).
 - Sem resumo longo, sem hashtags, sem pergunta final na descrição, a menos que o usuário peça. A **pergunta/opinião para puxar comentários vai no comentário para fixar**, entregue à parte.
 - Se o vídeo trouxer dados ou afirmações duvidosas (saúde, números), avisar o usuário; o aviso do modelo só cobre dados de fontes públicas.
