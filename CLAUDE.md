@@ -86,6 +86,13 @@ A cada vídeo entregar também uma **descrição** pronta para colar:
 - O usuário pode forçar um conjunto específico em um pedido; isso vale mais que a regra.
 - Novos conjuntos que o usuário enviar entram nesta lista com seu tema de prioridade.
 
+### Catálogo de conjuntos e regra de corte de A/C
+
+- **Regra do usuário (vale para todos os próximos vídeos):** os clipes **A e C começam exatamente na primeira palavra da fala**, sem silêncio antes. O fim também é cortado logo após a última palavra (folga de 0,25 s). Feito automaticamente por `scripts/fala_trim.py` (detecta pelo nível de áudio: pico menos 22 dB) dentro de `scripts/render_react.sh`. Detectores de voz/whisper erram o início; não usar. Conferir sempre transcrevendo o trecho cortado (primeira e última palavra inteiras).
+- Os clipes A e C do iPhone podem ter **duas faixas de áudio** (uma "unknown" não decodificável e uma aac). Ao comprimir, mapear a aac explicitamente (`-map 0:a:1`).
+- **Conjunto 1** (`clipes/set1`): carros/vendas/empresarial. A: "Você viu esse vídeo aqui que viralizou?" (a fala só começa em ~1,65 s no original); B: olhando o celular, mudo, 8,5 s; C: "Lembra de me seguir aqui para receber mais vídeos."
+- **Conjunto 2** (`clipes/set2`): doutor (dentista/esteticista/botox), camisa branca, janela com prédio ao fundo. A: "Tá todo mundo falando desse vídeo, assiste aí!"; B: olhando o celular à esquerda, mudo, 10,4 s; C: "Já clica aqui para me seguir e para não perder nenhum conteúdo." Cor própria em `params.env` (`COLOR`, sem aquecer a pele). Prioridade para temas de saúde e medicina.
+
 ## Papel
 
 - Receber o vídeo bruto e, quando houver, um vídeo de referência (reels, TikTok, Shorts).
