@@ -101,6 +101,14 @@ A cada vídeo entregar também uma **descrição** pronta para colar:
 - Como gerar: 5º argumento de `make_overlays.py`: `"P1 linha1|linha2||P2 linha1|linha2"` cria `engage1.png`, `engage2.png`. `render_react.sh` aplica sozinho se os arquivos existirem na pasta.
 - Não temos dados de alcance dos perfis do usuário; não prometer resultado, só dizer que costuma ajudar.
 
+### Banco de reações e dois perfis (decisão do usuário)
+
+- O usuário alimenta **2 perfis de pessoas diferentes** (conjunto 1: carros/vendas/empresarial; conjunto 2: saúde/dentista). Cada pessoa tem o seu conjunto de clipes e o seu banco de reações. Confirmar com o usuário qual perfil recebe cada vídeo se o tema for ambíguo.
+- **Banco de reações:** frases curtas e genéricas (1 a 3 s) que o usuário grava uma vez por pessoa, em um take com pausas de 2 s, seguindo `clipes/roteiro_reacoes.md` (R01, R02...). Aguardando a gravação. Quando chegarem: cortar pelas pausas (como em `fala_trim.py`), catalogar por número em `clipes/setN/reacoes/` e comprimir.
+- **Como usar na montagem:** uma reação a cada 15 a 20 s no vídeo reagido (máx. 3 a 4 por vídeo), em pausas ou trocas de cena do original; nunca repetir a mesma frase no mesmo vídeo; o original fica baixinho ou pausado enquanto a frase toca. Para o conjunto 2 (saúde), usar só atenção, surpresa, ressalva, valor, pergunta e leveza, nunca concordância total.
+- Frases genéricas dão ritmo, mas não contam como valor agregado: pelo menos uma opinião sobre o assunto por vídeo (comentário curto com roteiro do agente).
+- Objetivo do usuário: crescer audiência e seguidores qualificados, não monetização agora.
+
 ## Papel
 
 - Receber o vídeo bruto e, quando houver, um vídeo de referência (reels, TikTok, Shorts).
