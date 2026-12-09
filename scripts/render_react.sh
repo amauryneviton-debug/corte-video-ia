@@ -28,6 +28,7 @@ color=c=black:s=1080x1920:r=30[bg];[bg][top]overlay=0:0[t1];[t1][bot]overlay=0:1
 [1:a]loudnorm=I=-16:TP=-1.5:LRA=11,aresample=48000[a]" \
 -map "[v]" -map "[a]" -t $AD $ENC out/seg1.mp4
 echo "abertura pronta"
+if [ -n "$ONLY_INTRO" ]; then printf "file 'out/seg1.mp4'\nfile 'out/seg2.mp4'\nfile 'out/seg3.mp4'\n" > list.txt; ffmpeg -v error -y -f concat -safe 0 -i list.txt -c copy out/react_final.mp4; echo "FINAL OK"; exit 0; fi
 # 2) reação (com pedidos de comentário engage*.png, se existirem: 1 pedido em 40%, 2 pedidos em 35% e 70% da duração; ENG_PCT="35,70" muda)
 NE=$(ls engage*.png 2>/dev/null | wc -l)
 if [ "$NE" -eq 1 ]; then PCTS="${ENG_PCT:-40}"; elif [ "$NE" -ge 2 ]; then PCTS="${ENG_PCT:-35,70}"; fi

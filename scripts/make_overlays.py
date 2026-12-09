@@ -3,13 +3,17 @@
 Uso: make_overlays.py <pasta> "LINHA1|LINHA2|LINHA3(vermelha)" "subtítulo da manchete" "CTA1|CTA2|rodapé CTA" ["PERGUNTA1 L1|L2||PERGUNTA2 L1|L2"]
 A 5ª entrada (opcional) gera engage1.png, engage2.png... (pedidos de comentário no meio do vídeo).
 """
-import sys
+import sys, os
 from PIL import Image, ImageDraw, ImageFont
 pasta, manchete, sub, cta = sys.argv[1:5]
 engage = sys.argv[5] if len(sys.argv) > 5 else ''
 F = lambda s, b=True: ImageFont.truetype('/usr/share/fonts/opentype/inter/Inter-%s.otf' % ('Bold' if b else 'Regular'), s)
 b = Image.new('RGBA', (1080, 1920), (0, 0, 0, 0)); d = ImageDraw.Draw(b)
-d.rectangle([40, 640, 300, 704], fill=(200, 16, 30, 255)); d.text((60, 650), 'VIRALIZOU', font=F(40), fill='white')
+# COBRE_TAG=1: faixa vermelha na largura toda, para tampar a etiqueta/manchete do vídeo original nos primeiros segundos
+if os.environ.get('COBRE_TAG'):
+    d.rectangle([40, 616, 1040, 704], fill=(200, 16, 30, 255)); d.text((60, 638), 'VIRALIZOU', font=F(40), fill='white')
+else:
+    d.rectangle([40, 640, 300, 704], fill=(200, 16, 30, 255)); d.text((60, 650), 'VIRALIZOU', font=F(40), fill='white')
 d.rectangle([40, 704, 1040, 1040], fill=(255, 255, 255, 255))
 def ajusta(txt, tam, maxw):
     while tam > 30 and d.textlength(txt, font=F(tam)) > maxw: tam -= 2
