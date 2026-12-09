@@ -191,3 +191,9 @@ Fonte @<perfil original>
 
 - **Conjunto 1:** manchete atual (caixa branca, etiqueta vermelha "VIRALIZOU", última linha vermelha, CTA vermelho). Não mudar.
 - **Conjunto 2:** estilo próprio, `ESTILO=cj2` ao gerar (ex.: `ESTILO=cj2 python3 scripts/make_overlays.py <pasta> ...`): painel azul-marinho, detalhe verde-água, etiqueta "EM DESTAQUE", última linha verde-água, CTA no mesmo estilo. Pode combinar com `COBRE_TAG`/`COBRE_BAIXO` só se o painel precisar tampar algo do original (hoje esses flags só valem no estilo do conjunto 1).
+
+### Métricas reais observadas (usuário, react do pastor Elo Conference, 92 s)
+
+- 92.969 visualizações: **92.317 no Facebook (post cruzado) e só 652 no Instagram**; 507 visualizadores; **1 seguidor ganho**. As "90 mil" vieram quase todas do Facebook, onde "seguir @perfil do Instagram" não converte.
+- Tempo médio assistido 34 s de 92 s; retenção cai de 100% para ~50% nos primeiros ~5 s e depois desce devagar (~25% no fim). Reels pulados 31,4% (bom). Compartilhamentos 2,4%, curtidas 6,2%, salvamentos 0,6%, comentários 0,4%. Origem (Instagram): aba Reels 67%, Feed 23%, Explorar 8%, Perfil 0,6%. A curva do Instagram ficou abaixo do "reel típico" do usuário.
+- Hipóteses (não provadas): CTA só no fim alcança ~25% dos espectadores; falta promessa clara do perfil; cross-post leva público que não segue o Instagram. Testar: reels sem cross-post (ou CTA para a página do Facebook), lembrete de seguir aos ~70% e chamada com promessa específica; comparar seguidores por 1.000 visualizações.
