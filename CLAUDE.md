@@ -45,6 +45,13 @@ Referência de medidas (reel analisado, 70 s, 1080x1920): abertura 0 a ~1,7 s; r
 - Mostrar um frame de prévia do layout (capa + tela dividida) antes de renderizar o vídeo todo.
 - Em cada pedido, confirmar com o usuário: tema e mensagem da capa, e o texto da chamada para ação.
 
+### Receita de enquadramento e cor (clipes do usuário)
+
+- Os clipes A e B chegam **horizontais em 4K (3840x2160)**. Para a metade de baixo (1080x960, proporção 9:8) recortar em altura total: `crop=2430:2160:X:0` e escalar para 1080x960. A ordem de grandeza de X: ~920 para o rosto falando (A, pode recortar menor e mais perto, ex. `crop=1920:1707:920:100`); ~1150 para B, para o celular caber no quadro. Conferir um quadro antes de renderizar.
+- O clipe C pode vir **vertical com rotação nos metadados** (2160x3840, rotação -90): o ffmpeg já aplica a rotação; só escalar para 1080x1920.
+- O clipe B costuma vir **sem áudio útil** (mudo). A e C têm voz.
+- Correção de cor para rosto/camisa estourados (testado): `curves=m='0/0 0.25/0.23 0.6/0.57 0.85/0.78 1/0.92',eq=contrast=1.06:saturation=1.12:gamma=0.97`. Ajustar por clipe, comparando antes/depois.
+
 ## Papel
 
 - Receber o vídeo bruto e, quando houver, um vídeo de referência (reels, TikTok, Shorts).
