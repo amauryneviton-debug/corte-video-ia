@@ -150,3 +150,11 @@ A cada vídeo entregar também uma **descrição** pronta para colar:
 - Estilo de legenda: _a definir_
 - Duração alvo: _a definir_
 - Trilha/sons preferidos: _a definir_
+
+## Máquina de React (nome da sessão) e foco
+
+- O usuário chama este trabalho de **"Máquina de React"**. Tudo acima é a configuração dela. Conversas paralelas (política do Instagram, ferramentas, ideias) servem para refinar a máquina; sempre voltar ao fluxo: **usuário manda links (2 por vez, com o conjunto ao lado) → baixar, transcrever, manchete e pedidos de comentário no novo estilo → renderizar no padrão aprovado → entregar vídeo + descrição (créditos, rodapé, hashtags, pergunta) + comentário para fixar**.
+- Conteúdo a reagir: de **alto valor agregado**, viralizado ou viralizando, de qualquer tema; escolher o conjunto pela regra de tema. Ao receber um link, não perguntar o que já está definido aqui.
+- **Descoberta de virais (decisão do usuário):** o usuário envia os links. Não perder tempo com busca automática: YouTube exige login anti-bot (cookies de conta; não contornar, não pedir cookies da conta principal), Zernio é só das contas dele (postar/métricas, sem busca de terceiros) e estava sem contas conectadas, Higgsfield sem TikTok conectado. Instagram baixa com `yt-dlp` (reels com restrição de idade não baixam: pedir o arquivo).
+- Hosts liberados no ambiente: Hugging Face, Instagram e CDN, YouTube (só metadados). Novos CDNs podem exigir nova aprovação.
+- Pendente: banco de reações (usuário vai gravar e avisar); confirmar @ do perfil quando não for legível; nunca publicar sem pedido e confirmação do conteúdo final.
