@@ -53,11 +53,11 @@ Formato curto (decisão do usuário: o anterior ficou grande e "mecânico"; **n�
 Siga @<perfil do usuário que posta> para mais
 Fonte @<perfil original>
 
-⚠️ Vídeo de terceiros: os créditos são do criador. As opiniões são minhas, só para abrir conversa.
+⚠️ Aviso: o vídeo, as imagens e o áudio reproduzidos aqui são do criador e pertencem a ele. Uso só como base para comentar e refletir. O que for citado no vídeo é responsabilidade de quem o publicou.
 ```
 
 - **Gancho natural:** uma frase curta que o usuário diria falando, tirada de algo que o vídeo realmente mostra (uma tirada, um dado, uma cena). Evitar tom de IA: nada de "vai te fazer rir", "descubra", "você não vai acreditar", nem emoji em excesso (no máximo um). Ex.: "A parte da catinga me quebrou." / "Quem vive de rolo não perde o sono com a IA."
-- Redação do aviso é própria do usuário; manter curta e sem copiar o exemplo de outro perfil.
+- O aviso é uma **reescrita do exemplo do usuário** (decisão dele): sem a frase "as opiniões são minhas" e sem parágrafo de remoção. Não mudar sem pedido.
 
 - O @ de quem posta depende do conjunto (perfil 1 = conjunto 1; perfil 2 = conjunto 2). **Perguntar ao usuário os dois @ e guardar aqui** (ainda não informados).
 - Fonte: o @ do criador do vídeo reagido (metadados do link; confirmar com o usuário se não estiver legível).
