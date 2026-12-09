@@ -22,7 +22,7 @@ ffmpeg -v error -y -i b_proc.mp4 -filter_complex "[0:v]split[a][b];[b]reverse[r]
 echo "B pronto"
 # 1) abertura
 ffmpeg -v error -y -loop 1 -framerate 30 -i cover_src.png -ss $AS -t $AD -i A.${EXT:-mov} -loop 1 -framerate 30 -i banner.png -filter_complex \
-"[0:v]crop=1080:1250:0:${TOPY:-470},format=yuv420p[top];\
+"[0:v]scale=1080:-2:flags=lanczos,crop=1080:1250:0:${TOPY:-470},format=yuv420p[top];\
 [1:v]$ACROP,$HDR,scale=1080:740,fps=30,$RAMP[bot];\
 color=c=black:s=1080x1920:r=30[bg];[bg][top]overlay=0:0[t1];[t1][bot]overlay=0:1180[t2];[t2][2:v]overlay=0:0,format=yuv420p[v];\
 [1:a]loudnorm=I=-16:TP=-1.5:LRA=11,aresample=48000[a]" \
@@ -39,7 +39,7 @@ for f in $(ls engage*.png 2>/dev/null | sort); do
   echo "pedido de comentário $i: $f de ${st}s a ${en}s"
 done
 ffmpeg -v error -y -i reagido.mp4 -stream_loop -1 -i b_pp.mp4 $EXTRA_IN -filter_complex \
-"[0:v]crop=1080:1250:0:${TOPY:-470},fps=30,format=yuv420p[top];\
+"[0:v]scale=1080:-2:flags=lanczos,crop=1080:1250:0:${TOPY:-470},fps=30,format=yuv420p[top];\
 [1:v]$RAMP[bot];\
 color=c=black:s=1080x1920:r=30[bg];[bg][top]overlay=0:0:shortest=0[t1];[t1][bot]overlay=0:1180:shortest=0[t2]$EXTRA_F;[$LAST]format=yuv420p[v];\
 [0:a]loudnorm=I=-16:TP=-1.5:LRA=11,aresample=48000[a]" \
