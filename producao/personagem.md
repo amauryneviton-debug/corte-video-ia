@@ -19,3 +19,11 @@ Criado no Higgsfield em 10/12/2026 como Element de categoria personagem, com fot
 - Logo "Auto Show" aparece na camisa e nas placas das fotos 1 e 2; evitar no enquadramento final.
 - Escolher o penteado oficial (as fotos variam).
 - Nada foi gerado ainda com o personagem: a semelhança não foi avaliada.
+
+## Atualização — Soul (clone de rosto) em treino
+- Os testes com Element e com fotos de referência (nano_banana) NÃO ficaram parecidos: nota 2 do Amaury (sem barba, pele com marcas, sorriso diferente).
+- Treino de Soul iniciado em 10/12/2026: soul_id `7a98ff00-7730-4af7-a382-1d7af447955d` (tipo soul_2, ~10 min).
+- 11 imagens: 5 fotos + 6 quadros extraídos do vídeo de 9 s (todos de frente, barba cheia, expressão triste/séria).
+- Custo: 25 créditos (saldo 120 -> 95).
+- Uso depois de pronto: generate_image com model `soul_2` e este soul_id.
+- Limitação conhecida: poucos sorrisos no treino (3 fotos). Se o sorriso não ficar fiel, reforçar com fotos novas sorrindo.
