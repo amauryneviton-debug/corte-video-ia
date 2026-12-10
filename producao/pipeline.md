@@ -1,31 +1,20 @@
-# Produção realista
+# Pipeline de produção (versão operacional)
 
-## O que você grava uma única vez
-**Voz (ElevenLabs, clone com seu consentimento):**
-- 3 a 5 minutos de fala natural, sem eco nem música, microfone próximo
-- Leitura de textos variados: opinião, pergunta, ênfase, risada leve
+Cada vídeo percorre estas etapas. Ferramentas e IDs reais estão em `CLAUDE.md`.
 
-**Rosto e corpo (Higgsfield, personagem treinado):**
-- Vídeo de 1–2 min falando para a câmera, luz frontal suave, fundo neutro
-- 20+ fotos: frontal, 3/4, perfil, sorrindo, sério, mãos gesticulando, meio corpo e corpo inteiro
-- Duas ou três roupas e dois cenários que combinem com a marca
-
-## Como cada vídeo é feito
-1. Roteiro (Claude) a partir do calendário, com gancho nos 3 primeiros segundos
-2. Áudio com sua voz clonada (ElevenLabs)
-3. Vídeo com seu personagem (Higgsfield) + b-roll e legendas
-4. Capa e carrosséis na identidade visual (Canva)
-5. Revisão sua (ver "Aprovação")
-6. Agendamento (Zernio) com horário e legenda
+1. **Roteiro** (Claude) a partir do calendário. Conteúdo de valor, gancho nos 3 primeiros segundos, frases curtas, números por extenso. Aprovação do Amaury.
+2. **Voz** (clone no Higgsfield): Seed Audio (principal), ElevenLabs e MiniMax em rodízio. Uma voz por vídeo.
+3. **Imagem** (Soul v2): cena de frente, fundo de estúdio aprovado, cabelo liso para trás.
+4. **Animação**: movimento de corpo e gestos (Genjutsu, em teste) + sincronia labial com a voz clonada (`sync_so`). Cotar antes e conferir rosto e voz.
+5. **Edição** (ffmpeg + HTML/Playwright em `tools/edicao/`, ou as skills do Amaury no desktop): legenda palavra por palavra, zooms de ênfase, cartelas numeradas, efeitos sonoros (catálogo Epidemic Sound do Higgsfield), música baixa, formato 9:16 1080p.
+6. **Revisão do Amaury** (as primeiras 2 semanas, tudo).
+7. **Agendamento** no Zernio (Instagram @amaurygomez_, TikTok @_amaurygomez) com legenda e rótulo de conteúdo gerado por IA.
+8. **Métricas** semanais (Zernio) alimentam o próximo calendário.
 
 ## Realismo sem enganar
-- Realismo vem de: roteiro com opinião, sotaque e ritmo seus, imperfeições leves, b-roll real, legenda dinâmica.
-- Conteúdo realista gerado por IA recebe o rótulo da plataforma. É regra do Instagram/TikTok e protege a conta.
-- Vídeos com prova real (números, telas, clientes) são gravados por você, 1x por semana, em lote (30 min).
+Realismo vem de roteiro com opinião, ritmo natural, gestos e edição. O rótulo de IA das plataformas fica ligado. Só o rosto e a voz do Amaury, com consentimento dele.
 
-## Aprovação
-Primeiras 2 semanas: tudo passa por você antes de agendar. Depois: só os vídeos de risco
-(caso de cliente, números, opinião polêmica). O resto vai direto.
-
-## Consentimento e privacidade
-Só treinar voz e rosto que sejam seus. Nada de clientes ou terceiros sem autorização por escrito.
+## Controle de custo
+- Voz: grátis até 12/12/2026 (ilimitado). Depois, cerca de 1,4 crédito por fala de 15 s. Gerar em lote antes do prazo.
+- Imagem Soul: 0,12 por imagem. Vídeo: o gasto principal; cotar sempre antes (ver `video-animacao.md`).
+- Edição por ffmpeg e HTML não gasta crédito.

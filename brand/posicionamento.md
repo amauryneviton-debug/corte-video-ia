@@ -25,3 +25,8 @@ Evitar promessas de resultado garantido, números inventados e "fórmula mágica
 - Caso de cliente só com autorização por escrito. Conteúdo de clientes fica fora desta conta.
 - Conteúdo realista gerado por IA é rotulado conforme a regra de cada plataforma.
 - Um vídeo = uma ideia = um CTA.
+
+## Regra de conteúdo (definida pelo Amaury em 10/12/2026)
+Tudo que for publicado precisa ser relevante para quem assiste: conhecimento, dica, método ou erro comum explicado.
+Informação sobre o perfil, números próprios e "bastidores" servem para o planejamento interno e não viram post,
+a menos que o Amaury decida montar um desafio público com metas e regras. O pilar P4 só entra com prova real e autorizada (ex.: caso de cliente).
