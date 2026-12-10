@@ -5,7 +5,7 @@ Regra: onde houver número, usar dado real antes de publicar.
 
 | Dia | Data | Formato | Pilar | Gancho | CTA |
 |---|---|---|---|---|---|
-| 1 | 11/12 | Reel | P4 | "Apaguei todos os meus posts com 31 mil seguidores. Aqui está o porquê." | Seguir para acompanhar |
+| 1 | 11/12 | Reel | P1 | "Você sabe muito, mas ninguém te enxerga como autoridade. O problema não é conhecimento." | Salvar e seguir |
 | 2 | 12/12 | Reel | P2 | "3 motivos de ter 0 visualização, e nenhum deles é o algoritmo." | Seguir |
 | 3 | 13/12 | Carrossel | P1 | "Posicionamento em uma frase: a fórmula." | Salvar |
 | 4 | 14/12 | Reel | P3 | "As formas de ganhar dinheiro com conteúdo que ninguém te explica." | Seguir |

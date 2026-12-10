@@ -1,26 +1,27 @@
-# Dia 1 — 11/12/2026 — Reel (P4 Prova e bastidores)
+# Dia 1 — 11/12/2026 — Reel (P1 Posicionamento)
 
-**Hook:** "Apaguei todos os meus posts com trinta e um mil seguidores. Aqui está o porquê."
-**CTA:** Seguir para acompanhar.
-**Duração alvo:** ~35 s (≈ 95 palavras)
-**Status:** rascunho — o usuário precisa confirmar que o motivo é verdadeiro antes de gerar a voz.
+**Regra nova (definida pelo usuário):** todo conteúdo publicado tem de entregar valor ao espectador: conhecimento, dica ou método aplicável. Bastidores do próprio perfil só entram se forem montados como desafio público, de forma deliberada, e não é o caso aqui.
+
+**Hook:** "Você sabe muito, mas ninguém te enxerga como autoridade. E o problema não é conhecimento."
+**CTA:** Seguir para o próximo vídeo (como escolher o seu foco em três perguntas) e salvar.
+**Duração alvo:** ~35 s
+**Status:** rascunho para aprovação do usuário.
 
 ## Texto para a voz (com pausas)
 
-Apaguei todos os meus posts... com trinta e um mil seguidores. Todos.
+Você sabe muito... mas ninguém te enxerga como autoridade. E o problema não é conhecimento, né?
 
-Parece loucura, né? Mas olha:
+Olha: são três coisas que travam quase todo especialista.
 
-Eu tinha audiência... e não tinha direção. Postava de tudo, para todo mundo, e no fim ninguém sabia o que eu fazia.
+Primeira: você fala de tudo. Quando o seu perfil serve para todo mundo, ele não é a primeira escolha de ninguém. Escolha um problema, de um público, e repita.
 
-Seguidor sem posicionamento não vira cliente. Não vira autoridade. E não vira renda.
+Segunda: você ensina, mas não toma posição. Autoridade tem opinião. Diga o que você discorda do seu mercado, e por quê.
 
-Então eu zerei. Recomecei do jeito certo: uma promessa clara, um método, e conteúdo que leva a uma decisão.
+Terceira: o seu método não tem nome. O que tem nome fica na cabeça... e dá para vender.
 
-Se você quer ver esse recomeço de dentro... bastidores, erros e números reais... segue o perfil. Começa hoje.
+Salva esse vídeo. E segue, que no próximo eu mostro como escolher o seu foco em três perguntas.
 
-## Notas de gravação/geração
-- Motor de voz sugerido: Seed Audio (principal). Gerar também ElevenLabs para comparar.
-- Tom: começo firme e direto, "Mas olha:" mais calmo e próximo, final com sorriso na voz.
-- Legenda do post: curta, repete o hook e o CTA.
-- Disclosure de conteúdo gerado por IA ativado ao publicar (Instagram).
+## Notas
+- Sem números, resultados ou promessas que não possam ser comprovados.
+- Motor de voz sugerido: Seed Audio (principal); ElevenLabs para comparar.
+- Disclosure de conteúdo gerado por IA ao publicar.
