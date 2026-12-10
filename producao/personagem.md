@@ -27,3 +27,20 @@ Criado no Higgsfield em 10/12/2026 como Element de categoria personagem, com fot
 - Custo: 25 créditos (saldo 120 -> 95).
 - Uso depois de pronto: generate_image com model `soul_2` e este soul_id.
 - Limitação conhecida: poucos sorrisos no treino (3 fotos). Se o sorriso não ficar fiel, reforçar com fotos novas sorrindo.
+
+## Atualização: Soul v2 aprovado (10/12/2026)
+
+- **Soul v2 (aprovado):** `b182556a-c553-41c1-a619-c1169c53060c` ("Amaury Gomez v2"), treinado com 19 imagens: as 11 do primeiro Soul mais 8 quadros de 7 vídeos curtos (sorriso com dentes, boca aberta, perfis e 3/4).
+- O Soul v1 (`7a98ff00-7730-4af7-a382-1d7af447955d`) fica como reserva.
+- **Resultado:** o usuário aprovou rosto, corpo, barba e sorriso ("o rosto ficou excelente", "o corpo tá bom"). Único ajuste pedido: cabelo penteado para trás, liso e assentado (estilo old money), sem fios soltos.
+- **Custo:** treino 25 créditos; cada imagem de teste 0,12.
+- **Modelo:** `soul_2` com `soul_id` acima, 9:16, 2k.
+
+### Prompt-base aprovado (meio corpo)
+
+> Medium shot, waist-up, of a Brazilian man with a full dark beard, hair neatly slicked back in a clean old money style, smooth combed back with a sharp tidy finish, no part, no flyaways, no messy strands, wearing a plain black t-shirt, standing a step back from the camera, looking at camera with a wide natural smile showing his teeth, relaxed confident expression, soft indoor light, shot on iPhone, realistic skin with natural texture, blue textured wall in the background
+
+### Regras
+- Usar sempre o Soul v2 (não Element nem fotos como referência: ficaram parecidos 2/10).
+- Manter o cabelo liso para trás em todo prompt.
+- Próximo passo: animar as imagens aprovadas com a voz clonada e revisar com o usuário antes de qualquer publicação.
