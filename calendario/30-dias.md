@@ -6,12 +6,12 @@ Regra: todo post entrega valor ao espectador (conhecimento, dica ou método). Na
 | Dia | Data | Formato | Pilar | Gancho | CTA |
 |---|---|---|---|---|---|
 | 1 | 11/12 | Reel | P1 | "Você sabe muito, mas ninguém te enxerga como autoridade. O problema não é conhecimento." | Salvar e seguir |
-| 2 | 12/12 | Reel | P2 | "3 motivos de ter 0 visualização, e nenhum deles é o algoritmo." | Seguir |
+| 2 | 12/12 | Reel | P2 | "3 motivos de ter 0 visualização, e quase nenhum deles é o algoritmo." | Seguir |
 | 3 | 13/12 | Carrossel | P1 | "Posicionamento em uma frase: a fórmula." | Salvar |
 | 4 | 14/12 | Reel | P3 | "As formas de ganhar dinheiro com conteúdo que ninguém te explica." | Seguir |
 | 5 | 15/12 | Reel | P1 | "3 erros no seu 'sobre mim' que afastam clientes." | Salvar |
 | 6 | 16/12 | Carrossel | P2 | "10 formas de começar um vídeo." | Salvar |
-| 7 | 17/12 | Reel | P5 | "Eu uso IA para criar conteúdo. Veja como." | Compartilhar |
+| 7 | 17/12 | Reel | P5 | "Como usar IA no conteúdo sem perder a sua voz: 3 regras." | Compartilhar |
 | 8 | 18/12 | Reel | P1 | "Especialista não é autoridade. A diferença é esta." | Salvar |
 | 9 | 19/12 | Reel | P2 | "Testei os 3 primeiros segundos de 5 vídeos. Veja o resultado." | Seguir |
 | 10 | 20/12 | Carrossel | P3 | "Escada de monetização: do anúncio ao produto próprio." | Salvar |
