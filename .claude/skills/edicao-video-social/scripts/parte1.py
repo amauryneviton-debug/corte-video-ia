@@ -129,6 +129,7 @@ ScaledBorderAndShadow: yes
 Format: Name,Fontname,Fontsize,PrimaryColour,SecondaryColour,OutlineColour,BackColour,Bold,Italic,Underline,StrikeOut,ScaleX,ScaleY,Spacing,Angle,BorderStyle,Outline,Shadow,Alignment,MarginL,MarginR,MarginV,Encoding
 Style: Leg,Inter SemiBold,66,{WHITE},{WHITE},&H00101010&,&H80000000&,0,0,0,0,100,100,0,0,1,5,2,2,{SAFE_R},{SAFE_R},{MV},1
 Style: LegAlta,Inter SemiBold,66,{WHITE},{WHITE},&H00101010&,&H80000000&,0,0,0,0,100,100,0,0,1,5,2,2,{SAFE_R},{SAFE_R},{MV + 300},1
+Style: LegMarcas,Inter SemiBold,66,{WHITE},{WHITE},&H00101010&,&H80000000&,0,0,0,0,100,100,0,0,1,5,2,2,{SAFE_R},{SAFE_R},820,1
 Style: Nome,Inter ExtraBold,56,{WHITE},{WHITE},&H00000000&,&H00000000&,0,0,0,0,100,100,1,0,1,0,0,7,0,0,0,1
 Style: Cargo,Inter Medium,40,&H00F0F0F0&,&H00F0F0F0&,&H00000000&,&H00000000&,0,0,0,0,100,100,0,0,1,0,0,7,0,0,0,1
 Style: Dest,Inter SemiBold,38,{GOLD},{GOLD},&H00000000&,&H00000000&,0,0,0,0,100,100,1,0,1,0,0,7,0,0,0,1
@@ -154,7 +155,7 @@ for ch in chunks(cws):
 chs = chunks(cws)
 for k, ch in enumerate(chs):
     lim = chs[k + 1][0][0] if k + 1 < len(chs) else ch[-1][1] + 0.25
-    style = "Leg" if ch[0][3] < 190 else "LegAlta"
+    style = "Leg" if ch[0][3] < 190 else ("LegMarcas" if 191.3 <= ch[0][3] < 200.5 else "LegAlta")
     for i, (s_, e_, t_, _) in enumerate(ch):
         end = min(ch[i + 1][0] if i + 1 < len(ch) else e_ + 0.25, lim)
         txt = " ".join((f"{{\\c{GOLD}}}{x[2]}{{\\c{WHITE}}}" if j == i else x[2]) for j, x in enumerate(ch))
@@ -186,7 +187,6 @@ card(47.0, 55.0, "OLHAR CANSADO", ["Foco do tratamento no homem"])
 card(78.0, 89.5, "BLEFAROPLASTIA", ["Cirurgia das pálpebras", "(retira o excesso de pele)"])
 card(127.0, 145.0, "TOXINA BOTULÍNICA", ["Proteína sensível ao calor:", "precisa ficar refrigerada"])
 card(179.8, 191.0, "ASSEPSIA", ["Limpeza da pele antes das agulhas"])
-card(191.6, 200.4, "ÁREAS TRATADAS", ["Testa · Glabela", "Canto dos olhos · Nariz"])
 card(316.0, 326.5, "HOMEM CUIDANDO DE HOMEM", ["Quebrando um paradigma"])
 card(357.3, 358.95, "PONTOS DE APLICAÇÃO", ["Testa · Pés de galinha"])
 
@@ -198,8 +198,12 @@ fc = [f"[0:v]split={n}" + "".join(f"[v{i}]" for i in range(n)) + ";",
       f"[0:a]asplit={n}" + "".join(f"[a{i}]" for i in range(n)) + ";"]
 cat = ""
 for i, (a, b, sp, mudo) in enumerate(EDL):
-    vf = f"trim={a}:{b},setpts=(PTS-STARTPTS)/{sp},fps={FPS},scale={W}:{H},setsar=1,format=yuv420p"
-    fc.append(f"[v{i}]{vf}[vv{i}];")
+    if a == 191.3:
+        fc.append(f"[v{i}]nullsink;[1:v]fps={FPS},scale={W}:{H},setsar=1,format=yuv420p[vv{i}];")
+        vf = None
+    else:
+        vf = f"trim={a}:{b},setpts=(PTS-STARTPTS)/{sp},fps={FPS},scale={W}:{H},setsar=1,format=yuv420p"
+    if vf: fc.append(f"[v{i}]{vf}[vv{i}];")
     dur = (b - a) / sp
     if sp == 1:
         af = f"atrim={a}:{b},asetpts=PTS-STARTPTS,aresample=48000,aformat=channel_layouts=stereo,afade=t=in:d=0.03,afade=t=out:st={max(dur-0.03,0):.3f}:d=0.03"
@@ -222,11 +226,12 @@ for k, (t, nm) in enumerate(MEN):
 fc.append(f"[v]ass={OUT}/parte1.ass:fontsdir={FONTS}[vs];")
 last = "vs"
 for k, (oa, d, nm) in enumerate(ov):
-    fc.append(f"[{k+1}:v]format=rgba,fade=t=in:st=0:d=0.25:alpha=1,fade=t=out:st={d-0.3:.2f}:d=0.3:alpha=1,setpts=PTS+{oa:.3f}/TB[pf{k}];")
+    fc.append(f"[{k+2}:v]format=rgba,fade=t=in:st=0:d=0.25:alpha=1,fade=t=out:st={d-0.3:.2f}:d=0.3:alpha=1,setpts=PTS+{oa:.3f}/TB[pf{k}];")
     fc.append(f"[{last}][pf{k}]overlay=x={SAFE_L}:y={SAFE_TOP+10}:eof_action=pass:enable='between(t,{oa:.3f},{oa+d:.3f})'[vp{k}];")
     last = f"vp{k}"
 fc.append(f"[{last}]null[vo];[a]loudnorm=I=-16:TP=-1.5:LRA=11[ao]")
-INS = []
+ANIM = os.environ.get("ANIM_ROSTO", "anim_marcas.mp4")
+INS = ["-i", ANIM]
 for oa, d, nm in ov: INS += ["-loop", "1", "-framerate", "30", "-t", f"{d:.2f}", "-i", f"{PERF}/{nm}_badge.png"]
 filt = "".join(fc)
 open(f"{OUT}/filtro.txt", "w").write(filt)

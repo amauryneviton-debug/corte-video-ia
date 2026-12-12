@@ -18,10 +18,7 @@ EDL = [
     (698.8, 724.9, 4, True),     # aplicacao em silencio, acelerada
     (724.9, 740.0, 1, False),    # teste: cara de espantado
     (740.0, 758.3, 4, True),     # aplicacao em silencio
-    (758.3, 766.0, 1, False),    # relaxa + cara de bravo
-    (766.0, 773.3, 4, True),
-    (773.3, 776.0, 1, False),    # pergunta da frequencia
-    (776.0, 799.5, 4, True),     # aplicacao em silencio
+    (758.3, 766.0, 1, False),    # relaxa + cara de bravo (pergunta sem resposta 766-799.5 cortada)
     (799.5, 863.3, 1, False),    # assimetria, Brad Pitt, linha sagital
     (919.3, 938.9, 1, False),    # fechamento
 ]
