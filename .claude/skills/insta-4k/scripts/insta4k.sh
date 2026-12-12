@@ -1,17 +1,20 @@
 #!/usr/bin/env bash
 # insta4k.sh - prepara um video para o Instagram com nitidez + grao + bitrate alto.
-# Uso: ./insta4k.sh entrada.mov [saida.mp4] [--4k] [--sharp 0.8] [--grain 6] [--bitrate 35]
+# Uso: insta4k.sh entrada.mov [saida.mp4] [--4k] [--restore] [--sharp 0.8] [--grain 6] [--bitrate 35] [--fps 30]
+# --restore: recupera qualidade de video ja editado/comprimido (deblock + reducao de ruido + nitidez maior)
 set -euo pipefail
 
-IN="${1:-}"; [[ -z "$IN" || ! -f "$IN" ]] && { echo "Uso: $0 entrada.mov [saida.mp4] [--4k] [--sharp N] [--grain N] [--bitrate Mbps]"; exit 1; }
+IN="${1:-}"; [[ -z "$IN" || ! -f "$IN" ]] && { echo "Uso: $0 entrada.mov [saida.mp4] [--4k] [--restore] [--sharp N] [--grain N] [--bitrate Mbps] [--fps N]"; exit 1; }
 shift
 OUT=""; [[ "${1:-}" != --* && -n "${1:-}" ]] && { OUT="$1"; shift; }
 OUT="${OUT:-${IN%.*}_insta4k.mp4}"
 
-W=1080; H=1920; SHARP=0.8; GRAIN=6; BR=35
+W=1080; H=1920; SHARP=0.8; GRAIN=6; BR=35; FPS=30; RESTORE=0
 while [[ $# -gt 0 ]]; do
   case "$1" in
     --4k) W=2160; H=3840; BR=60 ;;
+    --restore) RESTORE=1; SHARP=1.2; GRAIN=8 ;;
+    --fps) FPS="$2"; shift ;;
     --sharp) SHARP="$2"; shift ;;
     --grain) GRAIN="$2"; shift ;;
     --bitrate) BR="$2"; shift ;;
@@ -31,8 +34,12 @@ if [[ "$TRC" == "arib-std-b67" || "$TRC" == "smpte2084" ]]; then
   fi
 fi
 
+# Restauracao: remove blocos de compressao e ruido ANTES de afiar (afiar sem limpar realca os artefatos)
+RES=""
+[[ "$RESTORE" == 1 ]] && RES="pp=ha/va/dr,hqdn3d=2:1.5:3:3,"
+
 # Ordem: escala (lanczos) -> nitidez leve (unsharp) -> grao sutil (noise)
-VF="${PRE}scale=${W}:${H}:force_original_aspect_ratio=decrease:flags=lanczos,pad=${W}:${H}:(ow-iw)/2:(oh-ih)/2,\
+VF="${PRE}${RES}scale=${W}:${H}:force_original_aspect_ratio=decrease:flags=lanczos,pad=${W}:${H}:(ow-iw)/2:(oh-ih)/2,\
 unsharp=5:5:${SHARP}:5:5:0.0,\
 noise=alls=${GRAIN}:allf=t,\
 format=yuv420p"
@@ -40,6 +47,6 @@ format=yuv420p"
 echo ">> ${IN} -> ${OUT}  (${W}x${H}, ${BR} Mbps, nitidez ${SHARP}, grao ${GRAIN})"
 ffmpeg -hide_banner -y -i "$IN" -vf "$VF" \
   -c:v libx264 -preset slow -profile:v high -b:v "${BR}M" -maxrate "$((BR*3/2))M" -bufsize "$((BR*2))M" \
-  -r 30 -colorspace bt709 -color_primaries bt709 -color_trc bt709 \
+  -r "$FPS" -colorspace bt709 -color_primaries bt709 -color_trc bt709 \
   -c:a aac -b:a 320k -ar 48000 -movflags +faststart "$OUT"
 echo ">> Pronto: ${OUT}"
