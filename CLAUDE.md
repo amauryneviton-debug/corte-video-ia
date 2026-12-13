@@ -187,10 +187,12 @@ Fonte @<perfil original>
 - Para a tradução, **ler a legenda queimada do original** (recortes dos quadros) e traduzir fiel a ela; usar Whisper em inglês (`language='en'`) só para os tempos. Whisper em `pt` num vídeo em inglês gera lixo.
 - O título original em inglês no topo continua; não traduzir sem pedido.
 
-### Estilo da manchete por conjunto (pedido do usuário)
+### Estilo da manchete por conjunto (pedido do usuário; revezamento)
 
-- **Conjunto 1:** manchete atual (caixa branca, etiqueta vermelha "VIRALIZOU", última linha vermelha, CTA vermelho). Não mudar.
-- **Conjunto 2:** estilo próprio, `ESTILO=cj2` ao gerar (ex.: `ESTILO=cj2 python3 scripts/make_overlays.py <pasta> ...`): painel azul-marinho, detalhe verde-água, etiqueta "EM DESTAQUE", última linha verde-água, CTA no mesmo estilo. Pode combinar com `COBRE_TAG`/`COBRE_BAIXO` só se o painel precisar tampar algo do original (hoje esses flags só valem no estilo do conjunto 1).
+- Estilos em `scripts/estilos.py`; cada pasta guarda o usado em `<pasta>/estilo.txt` (manchete, CTA, lembretes e botão Seguir combinam). `ESTILO=cj1` ou `ESTILO=cj2` ao gerar (`make_overlays.py`) **reveza sozinho** entre os dois do conjunto (estado em `trabalho/.ultimo_estilo_cjN`); `ESTILO=cj1a|cj1b|cj2a|cj2c` força; sem ESTILO = cj1a. Pasta que já tem `estilo.txt` mantém o estilo (`NOVO_ESTILO=1` troca). Rodar `gera_seguir.py` depois de `make_overlays.py`.
+- **Conjunto 1:** `cj1a` caixa branca, etiqueta vermelha "VIRALIZOU", última linha vermelha (o clássico, não mudar) e `cj1b` caixa preta com barra e etiqueta vermelhas (proposta minha, **ainda sem aprovação do usuário**; ele disse que não quer "preto com vermelho" no conjunto 2; confirmar se cj1b serve).
+- **Conjunto 2 (escolha do usuário, 2 opções):** `cj2a` caixa branca com etiqueta "SAÚDE" e última linha verde; `cj2c` sem caixa: degradê escuro, texto grande com contorno e última linha em marca-texto amarelo. O azul-marinho antigo foi descartado ("não convenceu"). Sem preto/vermelho no conjunto 2.
+- `COBRE_TAG`/`COBRE_BAIXO` valem nos estilos com caixa; no cj2c `COBRE_BAIXO` escurece a parte de baixo.
 
 ### Métricas reais observadas (usuário, react do pastor Elo Conference, 92 s)
 

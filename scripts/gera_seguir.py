@@ -1,14 +1,15 @@
 #!/usr/bin/env python3
 """Gera a animação do botão Seguir -> Seguindo com dedinho clicando e os sons (entrada, clique, saída).
-Uso: gera_seguir.py <pasta>   (ESTILO=cj2 muda a cor do cartão; FOLLOW_MSGS="a|b|c" troca os textos)
+Uso: gera_seguir.py <pasta>   (a cor do cartão segue <pasta>/estilo.txt, criado por make_overlays.py; FOLLOW_MSGS="a|b|c" troca os textos)
 Saída: <pasta>/seguir_1..3.mov (RGBA, 3,6 s, 30 fps, tela 700x240) e <pasta>/seguir_sfx.wav (3,6 s)."""
 import os, sys, math, shutil, subprocess
 from PIL import Image, ImageDraw, ImageFont
 pasta = sys.argv[1]
 S = 2; W, H = 700, 330; FPS = 30; DUR = 3.6
 FT = lambda s: ImageFont.truetype('/usr/share/fonts/opentype/inter/Inter-Bold.otf', int(s * S))
-cj2 = os.environ.get('ESTILO') == 'cj2'
-CARD = (14, 38, 66, 255) if cj2 else (22, 22, 24, 255)
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from estilos import resolve, PAL
+CARD = PAL[resolve(pasta, os.environ.get('ESTILO', ''))]['card']   # cor do cartão segue o estilo da pasta (estilo.txt)
 AZUL = (0, 149, 246, 255); CINZA = (72, 72, 78, 255)
 msgs = os.environ.get('FOLLOW_MSGS', 'SEGUE O PERFIL|NÃO PERCA OS PRÓXIMOS|GOSTOU? SEGUE').split('|')
 ease_out = lambda u: 1 - (1 - max(0, min(1, u))) ** 3
