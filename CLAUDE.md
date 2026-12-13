@@ -9,3 +9,9 @@
 - Confira um quadro do resultado antes de entregar e avise se a fonte e ruim demais para recuperar.
 - Nao versione videos no Git (arquivos grandes): entregue por link (ex.: Google Drive) ou upload.
 - Idioma: responder em portugues.
+
+## Videos de Botox (memoria do processo)
+- Todo bruto de Botox do Dr. Bocalletti segue a skill `edicao-video-social` do inicio ao fim (Drive -> transcricao -> cortes -> legenda/cartoes/selos/animacao -> divisao em partes -> `insta-4k` em 4K -> entrega -> descricao curta). Nao perguntar o processo de novo.
+- O usuario grava em 4K, sobe no Drive e quer textura e qualidade maxima.
+- Perguntas sem resposta, conversa de terceiros e assuntos delicados (ex.: esposa do paciente) sao cortados.
+- Aperfeicoar a skill a cada video: registrar o que funcionou e remover o que falhou.

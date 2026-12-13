@@ -1,42 +1,56 @@
 ---
 name: edicao-video-social
-description: Edita vídeo bruto vertical (9:16) para TikTok/Instagram Reels/Facebook com cortes, legendas Inter palavra a palavra, cartões explicativos nas margens seguras do Instagram, selos de pessoas (foto + nome), animação de marcações no rosto e exportação 4K com recuperação de qualidade. Use quando pedirem para editar, cortar em partes, legendar, explicar visualmente ou exportar em 4K um vídeo (procedimentos de clínica, entrevistas, bastidores).
+description: Processo padrao, do inicio ao fim, para editar videos de Botox (e similares) gravados pelo Dr. Rodrigo Bocalletti para Instagram/TikTok/Facebook em 9:16: baixa do Drive, transcreve, corta, legenda em Inter, cartoes explicativos, selos de pessoas, animacao de marcacoes no rosto, divide em partes, passa pela skill insta-4k, entrega e escreve a descricao. Use sempre que o usuario enviar um video bruto (Drive ou upload) para editar.
 ---
 
-# Edição de vídeo para redes sociais (fluxo validado: Botox, Dr. Bocalletti)
+# Edicao de video de Botox: processo padrao (so o que funcionou)
 
-Responda sempre em português do Brasil. Traga amostras e peça aprovação a cada etapa; dúvidas de fala/nome voltam para o usuário.
+Responder SEMPRE em portugues. O usuario grava em 4K, sobe no Drive e espera qualidade maxima com textura. Ao receber um bruto, siga este processo sem pedir que ele o repita.
 
-## Regras do usuário (não negociáveis)
-- Vídeo autoexplicativo: cartões e animações ilustram o que é dito; termos técnicos ganham explicação.
-- Manter TODA a fala do paciente e do doutor; cortar só conversa de terceiros irrelevante e assuntos que possam ser mal interpretados (ex.: esposa do paciente).
-- Nenhum texto fixo na tela: tudo entra e sai no tempo necessário.
-- Linhas/marcações no rosto só quando o rosto do paciente está visível; com rosto em foco, animação em alta qualidade e realismo.
-- Legenda com fonte profissional (Inter), nada com cara de IA.
-- Margens seguras do Instagram: topo 290 px, legenda acima de y1500, direita 130 px, esquerda 64 px (1080x1920).
-- Só usar fatos verificados em apresentações de pessoas; pedir autorização/confirmação de nomes e grafias.
+## 0. Regras fixas do usuario
+- Autoexplicativo: cartoes e animacoes ilustram o que e dito; termo tecnico ganha explicacao (full face, protero = "prócero", corrugador, glabela, ptose, blefaroplastia, toxina botulinica).
+- Manter TODA a fala do paciente e do doutor; priorizar o que o doutor explica do procedimento.
+- Cortar: conversa de terceiros irrelevante, assuntos que possam ser mal interpretados (ex.: esposa do paciente), e **perguntas sem resposta** (cortar a pergunta e o silencio apos ela).
+- Nada de texto fixo na tela: tudo entra e sai no tempo necessario.
+- Linhas/marcacoes no rosto so com o rosto do paciente visivel; com rosto em foco, animacao realista e de alta qualidade. Se o rosto estiver pequeno/de costas, usar so cartoes.
+- Legenda Inter (SemiBold), destaque dourado palavra a palavra. Nada com cara de IA.
+- Margens seguras Instagram (1080x1920): topo 290, legenda acima de y1500, direita 130, esquerda 64. Cartoes estreitos, sem cobrir o rosto do doutor.
+- Pessoas citadas pelo doutor: selo com foto redonda + nome + selo verificado (sem @, salvo pedido). Pedir fotos inteiras e enquadrar a cabeca completa. So fatos verificados em apresentacao do paciente; pedir autorizacao de nome/imagem.
+- Perguntar ao usuario so o que nao da para decidir sozinho (grafia de nomes, termos ouvidos duvidosos). Mostrar amostras e esperar aprovacao antes do render final.
 
-## Pipeline
-1. **Baixar o bruto** (Drive: `https://drive.usercontent.google.com/download?id=ID&export=download&confirm=t`; pode exigir liberar hosts do Drive no ambiente). Extrair áudio 16 kHz mono.
-2. **Transcrever** com `scripts/transc_fast.py` (faster-whisper large-v3, beam 1, `initial_prompt` com os termos da área). Decodifique o áudio com ffmpeg para numpy float32 (bug do PyAV). large-v3 roda ~5× mais lento que o tempo real em 4 CPUs: transcreva só os trechos mantidos. Compare com um modelo menor nos trechos duvidosos.
-3. **Plano de cortes** (EDL) em segundos do bruto; trechos sem fala (aplicação) em 3–4× sem áudio. Dividir em partes que fecham sozinhas.
-4. **Revisar o texto**: dicionário `CORR` (chave = início do segmento com 1 casa decimal; `""` = sem legenda), ver `scripts/corr_p1.py`/`corr_p2.py`. Termos da área: full face, prócero, corrugador, ptose, glabela, blefaroplastia, toxina botulínica.
-5. **Montar** com `scripts/parte1.py` / `parte2.py` (mesma estrutura): `parte.py bruto.mov transcricao.json saida [rascunho|final]`. Rascunho = `veryfast crf21`; final = `slow crf16`. Gera ASS com destaque dourado palavra a palavra, cartões vetoriais com barra dourada, loudnorm -16 LUFS.
-6. **Selos de pessoas** (foto redonda + nome + selo verificado) quando o doutor cita alguém: `scripts/perfis_lib.py` (`faz(foto, nome, saida)`), lista `MEN` em `parte1.py`, pasta via `PERFIS_DIR`. Peça fotos inteiras e enquadre a cabeça completa; só foto e nome (sem @), salvo pedido.
-7. **Animação no rosto**: `scripts/anim_rosto.py` — pontos anatômicos marcados à mão num quadro de referência, rastreamento de pele (Lucas-Kanade, transformação de similaridade em cadeia), brilho dourado "screen" aplicado só sobre pixels de pele (luvas e gaze ficam por cima). Detectores automáticos de landmarks falham em perfil/deitado: não usar.
-8. **Exportar 4K**: `scripts/export_4k.sh entrada.mp4 saida_4k.mp4 [leve|medio|forte]` (2160x3840, H.264 High, CRF 14, AAC 320k, bt709). Veja abaixo.
-9. Conferir quadros-chave (cartões, legenda, selos) antes de enviar; enviar prévia 540p com `SendUserFile`.
+## 1. Obter o bruto
+Drive: `https://drive.usercontent.google.com/download?id=ID&export=download&confirm=t` (hosts `drive.google.com` e `drive.usercontent.google.com` precisam estar liberados no ambiente; se bloqueados, pedir aprovacao de `update_environment`). Baixar para pasta nova; extrair audio 16 kHz mono.
 
-## Recuperar qualidade / 4K
-- O bruto é 1080x1920 (HEVC). Subir para 4K **não cria detalhe**: o script faz redução de ruído/blocos (`hqdn3d`), upscale Lanczos, nitidez controlada (`unsharp`) e grão leve que evita aspecto plástico. Em 4K o Instagram preserva mais qualidade após o recompress.
-- Níveis: `leve` (bruto bom), `medio` (padrão), `forte` (bruto ruidoso/comprimido). Não exagerar na nitidez em pele.
-- Custo: ~16× o tempo do vídeo em 4 CPUs com `slow` (6 min ≈ 100 min). Para rascunhos use `PRESET=veryfast`. Rode em segundo plano (`nohup`) e processe cada parte separadamente.
-- Para ganho real de detalhe, upscale por IA (Higgsfield `upscale_video`) exige créditos; verificar `balance` antes (a conta testada tinha 0).
-- Render 4K a partir do **vídeo já legendado em 1080** deixa o texto levemente suave; para texto mais nítido, renderize o ASS direto em 2160x3840 (PlayRes dobrado) a partir do bruto.
-- Instagram: 9:16, 30 fps, até ~60 Mbps é aceito; manter áudio -16 LUFS.
+## 2. Transcrever
+`scripts/transc_fast.py` (faster-whisper large-v3, beam 1, `initial_prompt` com os termos). Decodificar o audio com ffmpeg para numpy float32. large-v3 e ~5x mais lento que o tempo real em 4 CPUs: transcreva so os trechos mantidos; use modelo menor so para comparar trechos duvidosos. Medir RMS do audio para achar silencios (aplicacao sem fala).
 
-## Armadilhas já resolvidas
-- Dois ffmpeg gravando o mesmo arquivo corrompem o MP4: `pkill ffmpeg` (não só o python) antes de re-renderizar.
-- Duas legendas simultâneas: limitar o fim de cada bloco ao início do próximo.
-- Cartões cobrindo o rosto do doutor: manter estreitos e dentro da margem.
-- Em cenas de marcação no rosto, usar estilo de legenda `LegMarcas` (mais alto) para não colidir com rótulos.
+## 3. Plano de cortes e divisao em partes
+- EDL em segundos do bruto; trechos sem fala em 3-4x e sem audio (so os que nao tem pergunta/resposta).
+- Dividir o conteudo em partes que fecham sozinhas; dividir cada parte em duas (~2:30-3:15) no ponto em que o assunto muda, abrindo em frase completa. Ordem de postagem: 1A, 1B, 2A, 2B.
+- Mostrar o plano ao usuario e esperar aprovacao.
+
+## 4. Montar
+`scripts/parte1.py` / `parte2.py`: `parte.py bruto.mov transcricao.json saida [rascunho|final]`. Dicionario `CORR` (chave = inicio do segmento com 1 casa decimal) corrige o texto; `""` = sem legenda. Rascunho `veryfast crf21`, final `slow crf16`. Selos: `perfis_lib.py` + lista `MEN` (variavel `PERFIS_DIR`). Animacao do rosto: `anim_rosto.py` (variavel `ANIM_ROSTO`), com pontos anatomicos marcados a mao num quadro de referencia + rastreamento de pele Lucas-Kanade + brilho dourado so sobre pixels de pele; cena de marcacao usa legenda `LegMarcas` (mais alta).
+- **Fonte 4K:** montar e legendar direto em 2160x3840 a partir do bruto 4K (dobrar PlayRes do ASS, margens seguras e tamanhos x2; ajustar `W,H` e `SAFE_*`). Nao reduzir para 1080 para depois subir. Testar com uma amostra curta antes do render completo.
+
+## 5. Qualidade/textura (obrigatorio, automatico)
+Passar CADA parte final, separadamente, pela skill `insta-4k` (`.claude/skills/insta-4k/scripts/insta4k.sh arquivo.mp4 saida_insta4k.mp4 [--4k]`), modo automatico. Com bruto em 4K o usuario quer 4K real e textura maxima: usar `--4k`.
+- Custo: ~15x o tempo do video em 4 CPUs. Rodar em segundo plano com `setsid nohup ... &` (nohup sozinho morre).
+- **Renders longos em pedacos retomaveis**: dividir o arquivo em ~60 s (`-f segment -c copy`), converter cada pedaco e pular os ja prontos (arquivo `.ok`), juntar com `concat -c copy`.
+- Nunca deixar dois ffmpeg gravando o mesmo arquivo; `pkill ffmpeg` (nao so o python) antes de refazer.
+
+## 6. Entrega
+- O chat aceita arquivo de ate 400 MiB. Para caber: comprimir o `_insta4k` a ~12 Mbps (`-b:v 12M -maxrate 16M -bufsize 24M`, `-c:a copy`) e enviar com `SendUserFile` (cada arquivo individual).
+- Para ser rapido: enviar primeiro o 1080p final e depois o tratado, deixando claro qual e qual. Conferir duracao e um quadro antes de enviar. Se precisar de link, Zernio (`media_get_media_presigned_url`) gera link publico (avisar que qualquer um com o link baixa). Drive nao aceita upload de video grande por aqui.
+- Orientar postagem: usar o arquivo `_insta4k`, passar sem WhatsApp, nao reeditar no app, "Enviar na mais alta qualidade", Wi-Fi. Postar so com confirmacao do usuario (Zernio).
+
+## 7. Descricao (legenda do post)
+Curta e resumida. Comeca apresentando o paciente do zero (nome, cargo, ex.: "Anderson Santos, CEO do Ceara SC e CFO do Botafogo, +32 anos em financas") e acompanha o que e dito na parte (1-2 frases) + 3-4 hashtags. So fatos ditos no video ou verificados; nunca inventar @, preco ou promessa.
+
+## 8. O que NAO funciona (descartar)
+- Landmarks automaticos (MediaPipe) no rosto: falham com paciente deitado/de perfil/touca.
+- Higgsfield para animar anatomia (sem creditos); "Edit IA Pro"/"Motion Pro" nao existem aqui.
+- Pausar render com SIGSTOP: o ambiente mata os processos.
+- Subir um 1080p para 4K: nao cria detalhe.
+- Enviar arquivo > 400 MiB no chat; subir video no Drive pelo conector.
+- Agrupar legendas sobrepostas, cartoes largos que cobrem o doutor, legendas baixas sobre rotulos de marcacao.
