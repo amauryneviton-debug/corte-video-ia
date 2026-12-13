@@ -7,6 +7,14 @@ description: Processo padrao, do inicio ao fim, para editar videos de Botox (e s
 
 Responder SEMPRE em portugues. O usuario grava em 4K, sobe no Drive e espera qualidade maxima com textura. Ao receber um bruto, siga este processo sem pedir que ele o repita.
 
+## Gatilho: "edita pra mim"
+Quando o usuario disser so "edita pra mim" (com o video no Drive ou em upload), execute TUDO sozinho, sem ele lembrar de nada: este processo, a adaptacao para fonte 4K (item abaixo), `insta-4k` em 4K e as descricoes. Pare apenas nos pontos de aprovacao (plano de cortes, amostra, duvidas de grafia/nomes) e na entrega.
+
+### Checagem obrigatoria no inicio de todo video
+1. `ffprobe` do bruto: se for 4K (2160x3840), ajustar ANTES de editar: `W,H = 2160,3840`; `SAFE_*` e tamanhos de fonte/cartoes x2; `PlayResX/Y` do ASS igual a `W,H`; selos e animacao do rosto em escala x2 (coordenadas de referencia x2). Se for 1080x1920, usar os valores padrao.
+2. Testar o ajuste numa amostra de ~10 s (legenda, cartao, selo) e conferir um quadro, so entao renderizar tudo.
+3. Rodar `insta-4k` com `--4k`. Se o bruto ja for 4K, nao reduzir para 1080 em nenhuma etapa.
+
 ## 0. Regras fixas do usuario
 - Autoexplicativo: cartoes e animacoes ilustram o que e dito; termo tecnico ganha explicacao (full face, protero = "prócero", corrugador, glabela, ptose, blefaroplastia, toxina botulinica).
 - Manter TODA a fala do paciente e do doutor; priorizar o que o doutor explica do procedimento.

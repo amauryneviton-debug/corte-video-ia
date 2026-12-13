@@ -15,3 +15,4 @@
 - O usuario grava em 4K, sobe no Drive e quer textura e qualidade maxima.
 - Perguntas sem resposta, conversa de terceiros e assuntos delicados (ex.: esposa do paciente) sao cortados.
 - Aperfeicoar a skill a cada video: registrar o que funcionou e remover o que falhou.
+- Gatilho "edita pra mim": rodar o processo completo da skill `edicao-video-social` sem pedir nada, incluindo a adaptacao para fonte 4K (W,H=2160x3840, margens/fontes x2, amostra de teste antes do render) e `insta-4k --4k`.
