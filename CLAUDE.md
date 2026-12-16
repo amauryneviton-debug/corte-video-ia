@@ -187,12 +187,15 @@ Fonte @<perfil original>
 - Para a tradução, **ler a legenda queimada do original** (recortes dos quadros) e traduzir fiel a ela; usar Whisper em inglês (`language='en'`) só para os tempos. Whisper em `pt` num vídeo em inglês gera lixo.
 - O título original em inglês no topo continua; não traduzir sem pedido.
 
-### Estilo da manchete por conjunto (pedido do usuário; revezamento)
+### Estilo da manchete (DECISÃO ATUAL DO USUÁRIO: voltar ao clássico para os dois conjuntos)
 
-- Estilos em `scripts/estilos.py`; cada pasta guarda o usado em `<pasta>/estilo.txt` (manchete, CTA, lembretes e botão Seguir combinam). `ESTILO=cj1` ou `ESTILO=cj2` ao gerar (`make_overlays.py`) **reveza sozinho** entre os dois do conjunto (estado em `trabalho/.ultimo_estilo_cjN`); `ESTILO=cj1a|cj1b|cj2a|cj2c` força; sem ESTILO = cj1a. Pasta que já tem `estilo.txt` mantém o estilo (`NOVO_ESTILO=1` troca). Rodar `gera_seguir.py` depois de `make_overlays.py`.
-- **Conjunto 1:** `cj1a` caixa branca, etiqueta vermelha "VIRALIZOU", última linha vermelha (o clássico, não mudar) e `cj1b` caixa preta com barra e etiqueta vermelhas (proposta minha, **ainda sem aprovação do usuário**; ele disse que não quer "preto com vermelho" no conjunto 2; confirmar se cj1b serve).
-- **Conjunto 2 (escolha do usuário, 2 opções):** `cj2a` caixa branca com etiqueta "SAÚDE" e última linha verde; `cj2c` sem caixa: degradê escuro, texto grande com contorno e última linha em marca-texto amarelo. O azul-marinho antigo foi descartado ("não convenceu"). Sem preto/vermelho no conjunto 2.
-- `COBRE_TAG`/`COBRE_BAIXO` valem nos estilos com caixa; no cj2c `COBRE_BAIXO` escurece a parte de baixo.
+- Nos testes do usuário os estilos novos (cj2a branco/verde, cj2c amarelo, azul-marinho antigo) **não entregaram** como o modelo do conjunto 1. **Usar o padrão clássico (caixa branca, etiqueta vermelha "VIRALIZOU", última linha vermelha, CTA vermelho) em TODOS os conjuntos**, inclusive o conjunto 2 (doutor). Gerar com `ESTILO=cj1a python3 scripts/make_overlays.py ...` (ou sem ESTILO) e depois `gera_seguir.py`.
+- O código de estilos alternativos continua em `scripts/estilos.py` (cj1b, cj2a, cj2c) só como arquivo; **não usar sem o usuário pedir**. Não usar `ESTILO=cj1`/`cj2` (revezam sozinhos).
+- `COBRE_TAG`/`COBRE_BAIXO` valem no estilo clássico.
+
+### Cortar introdução de vídeo reagido (pedido do usuário)
+
+- Se o vídeo reagido tiver introdução longa (pedido para seguir/curtir, enrolação antes do conteúdo), **cortar e resumir**: manter o gancho e pular para perto do conteúdo/resultado. Pegar tempos por palavra (faster-whisper com `word_timestamps=True`), cortar em fim de frase e juntar com `trim`/`atrim` + `concat` (fade de áudio curto) em `reagido.mp4`, guardando o original em `reagido_full.mp4`. Avisar o usuário o que foi cortado.
 
 ### Métricas reais observadas (usuário, react do pastor Elo Conference, 92 s)
 
