@@ -191,6 +191,7 @@ Fonte @<perfil original>
 
 - Nos testes do usuário os estilos novos (cj2a branco/verde, cj2c amarelo, azul-marinho antigo) **não entregaram** como o modelo do conjunto 1. **Usar o padrão clássico (caixa branca, etiqueta vermelha "VIRALIZOU", última linha vermelha, CTA vermelho) em TODOS os conjuntos**, inclusive o conjunto 2 (doutor). Gerar com `ESTILO=cj1a python3 scripts/make_overlays.py ...` (ou sem ESTILO) e depois `gera_seguir.py`.
 - O código de estilos alternativos continua em `scripts/estilos.py` (cj1b, cj2a, cj2c) só como arquivo; **não usar sem o usuário pedir**. Não usar `ESTILO=cj1`/`cj2` (revezam sozinhos).
+- **Manchete grande e enquadrada (pedido do usuário):** na grade do perfil a manchete pequena não chama atenção, e com o vídeo aberto ela não pode parecer cortada. O gerador usa letra até 92 px, caixa x 40..1040 com 36 px de margem interna, base fixa em y=1060 (a caixa cresce para cima). **Escrever 2 a 3 linhas CURTAS (até ~18 caracteres cada)** para a letra sair grande, e subtítulo curto de curiosidade/desafio (ex.: "Água, bicarbonato, limão e sal ↓"). Conferir sempre a prévia cheia e o recorte 3:4 da grade.
 - `COBRE_TAG`/`COBRE_BAIXO` valem no estilo clássico. **A caixa branca agora se ajusta ao texto** (linhas do mesmo tamanho, espaçamento entre letras de 3%, sem sobra de branco). **Não usar `COBRE_BAIXO` por hábito**: só se o quadro da capa tiver legenda do original para tampar (ele estica a caixa até 1175 e deixa um branco grande).
 
 ### Cortar introdução de vídeo reagido (pedido do usuário)

@@ -42,23 +42,29 @@ else:
         for i, ch in enumerate(t):
             d.text((x + d.textlength(t[:i], font=F(sz)) + TRK * sz * i, y), ch, font=F(sz), fill=cor)
     barra = 10 if P.get('barra') else 0
-    maxw = 920 - barra
-    sz = 66
-    while sz > 34 and max(tw(l, sz) for l in linhas) > maxw: sz -= 2
-    esp = int(sz * 1.2)
-    y0 = 704 + 24
-    sub_y = y0 + esp * len(linhas) + 8
-    fim = sub_y + 40 + 28
-    if os.environ.get('COBRE_BAIXO'): fim = 1175
+    # LETRA GRANDE (legível na grade do perfil) e MARGENS (nada encostando na borda): caixa x 40..1040, texto a 36 px da borda.
+    # Escreva linhas CURTAS (até ~18 caracteres) para a letra sair grande; a letra encolhe sozinha se a linha maior não couber.
+    X0, X1, PAD = 40, 1040, 36
+    maxw = (X1 - X0) - 2 * PAD - barra
+    sz = 92
+    while sz > 40 and max(tw(l, sz) for l in linhas) > maxw: sz -= 2
+    esp = int(sz * 1.14)
+    ssz = 44
+    while ssz > 28 and d.textlength(sub, font=F(ssz, False)) > maxw: ssz -= 2
+    alt = 26 + esp * len(linhas) + 10 + int(ssz * 1.3) + 26
+    base = 1060                      # base fixa acima do degradê/botões; a caixa cresce para cima
+    topo = base - alt
+    fim = 1175 if os.environ.get('COBRE_BAIXO') else base
     tag_w = int(d.textlength(tag, font=F(40))) + 40
-    if os.environ.get('COBRE_TAG'): d.rectangle([40, 616, 1040, 704], fill=P['acc'])
-    else: d.rectangle([40, 640, 40 + tag_w, 704], fill=P['acc'])
-    d.text((60, 650 if not os.environ.get('COBRE_TAG') else 638), tag, font=F(40), fill=P['tagtxt'])
-    d.rectangle([40, 704, 1040, fim], fill=P['painel'])
-    if barra: d.rectangle([40, 704, 54, fim], fill=P['acc'])
+    if os.environ.get('COBRE_TAG'): d.rectangle([X0, topo - 88, X1, topo], fill=P['acc'])
+    else: d.rectangle([X0, topo - 64, X0 + tag_w, topo], fill=P['acc'])
+    d.text((X0 + 20, topo - (50 if os.environ.get('COBRE_TAG') else 54)), tag, font=F(40), fill=P['tagtxt'])
+    d.rectangle([X0, topo, X1, fim], fill=P['painel'])
+    if barra: d.rectangle([X0, topo, X0 + 14, fim], fill=P['acc'])
+    y0 = topo + 26
     for i, l in enumerate(linhas):
-        desenha(64 + barra, y0 + esp * i, l, sz, P['ult'] if i == len(linhas) - 1 else P['txt'])
-    desenha(64 + barra, sub_y, sub, 38, P['sub']) if False else d.text((64 + barra, sub_y), sub, font=F(38, False), fill=P['sub'])
+        desenha(X0 + PAD + barra, y0 + esp * i, l, sz, P['ult'] if i == len(linhas) - 1 else P['txt'])
+    d.text((X0 + PAD + barra, y0 + esp * len(linhas) + 10), sub, font=F(ssz, False), fill=P['sub'])
 # lembretes de seguir (follow1..3.png): pílula pequena, animada no render; texto neutro de plataforma (mesmo vídeo vai pro Instagram e pro Facebook)
 ACC = P['acc']; FUNDO = P['pilula']
 msgs = os.environ.get('FOLLOW_MSGS', 'SEGUE O PERFIL|NÃO PERCA OS PRÓXIMOS|GOSTOU? SEGUE').split('|')
