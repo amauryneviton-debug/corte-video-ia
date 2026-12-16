@@ -204,6 +204,12 @@ Fonte @<perfil original>
 - Hipóteses (não provadas): CTA só no fim alcança ~25% dos espectadores; falta promessa clara do perfil; cross-post leva público que não segue o Instagram. Testar: reels sem cross-post (ou CTA para a página do Facebook), lembrete de seguir aos ~70% e chamada com promessa específica; comparar seguidores por 1.000 visualizações.
 - **Decisão do usuário sobre publicação:** os posts são **cruzados Instagram + Facebook** (monetização e pouco trabalho; sem disparador individual). Facebook tem ~16 mil seguidores, Instagram só 5; a vitrine principal que o usuário quer crescer é o **Instagram** (seguidores e views). Como o mesmo vídeo vai para as duas redes, **textos de seguir devem ser neutros de plataforma** ("SEGUE O PERFIL", sem dizer "no Instagram"), pois o botão de seguir de cada rede está na própria tela. Ideia a avaliar: publicar por plataforma com o Zernio (contas ainda não conectadas), só com confirmação do usuário.
 
+### Resultado real do conjunto 2 no TikTok (@dr.boccaletti, prints do usuário)
+
+- React "Dentista ensina como usar fio dental e escovar os dentes" (manchete clássica, fixado no perfil, postado há ~6 dias): **232,3 mil visualizações, 10,7 mil curtidas, 629 comentários, 3.630 salvamentos**. Perfil: 929 seguidores, 11,5 mil curtidas no total (a maior parte das curtidas veio desse vídeo).
+- Esse vídeo usava a manchete clássica com **3 linhas curtas em letra grande** ("DENTISTA ENSINA / COMO USAR FIO DENTAL / E ESCOVAR OS DENTES") e subtítulo-desafio ("Duvido você não aprender ↓"). Depois dele, os estilos novos foram testados e **descartados** pelo usuário. **Priorizar linhas curtas (letra grande) e subtítulo em tom de desafio/curiosidade.** Não afirmar que a manchete foi a causa do alcance (há tema, algoritmo e horário).
+- Dado que falta: seguidores ganhos por esse vídeo e a retenção; pedir ao usuário para comparar quando tiver.
+
 ### Lembretes de seguir animados + som (pedido do usuário)
 
 - Todo react leva **lembretes de seguir durante o vídeo**: pílula animada ("SEGUE O PERFIL", "NÃO PERCA OS PRÓXIMOS", "GOSTOU? SEGUE", textos neutros de plataforma) que desliza da direita, fica ~3,6 s e sai, com **efeito sonoro curto** (ding gerado no ffmpeg, sem Higgsfield). Posição: logo abaixo do degradê, à direita, fora do rosto e dos botões do Instagram.
