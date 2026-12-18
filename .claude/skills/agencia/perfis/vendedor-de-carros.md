@@ -90,3 +90,7 @@ Se algum campo estiver vazio, o agente deve **perguntar uma vez** ao usuário e 
 ## Confirmado pelo usuário (18/12/2026): laudo e financeiras
 - **Todo carro da loja tem laudo cautelar**, e quem faz o laudo é a própria loja. Pendente: saber se é feito por empresa de vistoria especializada ou internamente, e a validade do laudo (afeta o quanto se pode afirmar em conteúdo).
 - **Financeiras com as quais a loja trabalha:** Santander, Bradesco, Itaú, Banco Pan, Carbank, Safra, BV e Creditas. Em conteúdo, dizer "trabalho com as principais financeiras" e não listar os bancos como parceria sem confirmar a autorização de uso dos nomes. Continua proibido prometer aprovação ou "melhor taxa".
+
+## Correção (18/12/2026): quem faz o laudo
+- O laudo cautelar dos carros é feito pela **Terceira Visão (3V)**, rede de perícias e vistorias cautelares com mais de 200 unidades (empresa especializada, independente da loja). Isso **substitui** a nota acima de que seria "a própria loja".
+- Em conteúdo: dizer "laudo feito por empresa especializada". **Não citar nem mostrar o nome/logo 3V** até confirmar com eles que pode (marca de franquia). Não copiar frases do site da 3V ("segurança absoluta", "garantia"). Validade do laudo cautelar: conferir com a unidade e informar no vídeo.

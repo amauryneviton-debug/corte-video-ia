@@ -6,7 +6,7 @@
 > Gravação: celular, vertical 9:16, luz natural, olhando para a câmera, sem música épica. Depois de editar, passar pela skill `insta-4k`.
 
 > **CONFIRMAR ANTES DE GRAVAR** (ajustes do Revisor de compliance aplicados em 2026-12-18; o fraseado abaixo é o seguro enquanto estes pontos não forem confirmados):
-> - ~~Todo carro tem laudo?~~ **Confirmado pelo usuário: todo carro tem laudo, feito pela própria loja.** Falta saber se é empresa de vistoria especializada ou interno, e a validade.
+> - ~~Todo carro tem laudo?~~ **Confirmado pelo usuário: todo carro tem laudo, feito pela Terceira Visão (3V), empresa especializada.** Falta: validade do laudo cautelar e autorização da 3V para citar a marca (até lá, marca coberta).
 > - Quem faz o laudo, qual a validade, e pode aparecer a marca da empresa de vistoria? (Por padrão, cobrir a marca.)
 > - ~~Financeiras~~ **Confirmado: Santander, Bradesco, Itaú, Banco Pan, Carbank, Safra, BV e Creditas.** Na fala, dizer "as principais financeiras" sem listar os nomes. Falta saber se a loja é correspondente bancária.
 > - A avaliação de troca é só presencial, e qual tabela é usada de referência (e a data)?
@@ -62,7 +62,7 @@ Ajustes do Revisor aplicados: "Todos com laudo cautelar" virou "Laudo cautelar p
 **Dor:** desconfiança, medo de carro batido ou com problema escondido.
 - Gancho: "Medo de comprar um carro batido sem saber? Olha o que eu mostro antes de fechar."
 - Mostrar o laudo de um carro e dizer, em fala ou texto, que é um **"exemplo de laudo"**. **Aviso de gravação: cobrir placa, chassi, RENAVAM, nome e CPF do dono (e qualquer assinatura) e também a marca/logo da empresa de vistoria.** Gravar o laudo já coberto; não deixar para cobrir só na edição, para o arquivo bruto não vazar.
-- Explicar em linguagem simples: "O laudo cautelar é uma vistoria que aponta indícios de batida estrutural, remarcação e problema de procedência. Não substitui olhar o carro e conversar."
+- Explicar em linguagem simples: "O laudo cautelar é uma vistoria que aponta indícios de batida estrutural, remarcação e problema de procedência. O laudo é feito por uma empresa especializada, não por mim. Não substitui olhar o carro e conversar."
 - Virada: "Eu não escondo. Se está no laudo, eu te conto antes de você perguntar."
 - Convite: "Quer ver o laudo do carro que você está olhando? Me chama."
 **Texto na tela:** "Exemplo de laudo" (fica visível enquanto o laudo aparece).
