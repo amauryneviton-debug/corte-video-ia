@@ -5,11 +5,18 @@
 > Regras: falar como gente, sem cara de IA nem de institucional; sem prometer aprovação de crédito; sem "melhor taxa"; sem número de WhatsApp, preço ou dado de cliente neste arquivo (repositório público).
 > Gravação: celular, vertical 9:16, luz natural, olhando para a câmera, sem música épica. Depois de editar, passar pela skill `insta-4k`.
 
+> **CONFIRMAR ANTES DE GRAVAR** (ajustes do Revisor de compliance aplicados em 2026-12-18; o fraseado abaixo é o seguro enquanto estes pontos não forem confirmados):
+> - Todo carro anunciado tem laudo cautelar? (Enquanto não confirmado, a fala é "eu mostro o laudo do carro que você quiser olhar".)
+> - Quem faz o laudo, qual a validade, e pode aparecer a marca da empresa de vistoria? (Por padrão, cobrir a marca.)
+> - A loja atua com quais financeiras, e é correspondente bancária ou só repassa? (Enquanto não confirmado, a fala é "eu trabalho com as financeiras com que a loja tem parceria".)
+> - A avaliação de troca é só presencial, e qual tabela é usada de referência (e a data)?
+> - Confirmado pelo usuário: o cliente pode levar o mecânico para avaliar o carro (vale para o V6).
+
 ## Bio (estrutura de 4 linhas, 1 pergunta por linha)
 ```
-Te ajudo a comprar o carro certo sem dor de cabeça 🚗
-1º carro, troca, parcela que cabe.
-Todos com laudo cautelar · Itaboraí, RJ
+Te ajudo a comprar carro entendendo tudo 🚗
+1º carro, troca, financiamento explicado.
+Laudo cautelar pra você ver · Itaboraí, RJ
 Chama no WhatsApp 👇
 ```
 | Linha | Pergunta de quem chega |
@@ -18,7 +25,9 @@ Chama no WhatsApp 👇
 | 2 | O que eu ganho? |
 | 3 | Posso confiar? |
 | 4 | E agora, o que eu faço? |
-Conferir o limite de 150 caracteres no campo. "Todos com laudo cautelar" só enquanto for verdade em todo carro anunciado.
+Total: 147 caracteres contando as quebras de linha (42 + 41 + 42 + 19 + 3 quebras); 149 se o Instagram contar cada emoji como 2. Dentro do limite de 150, mas conferir no campo.
+Ajustes do Revisor aplicados: "Todos com laudo cautelar" virou "Laudo cautelar pra você ver" (sem absoluto); "parcela que cabe" virou "financiamento explicado" (sem promessa); "sem dor de cabeça" saiu da linha 1 (promessa subjetiva) e a linha foi encurtada para caber nos 150.
+**Pendente do usuário:** a identificação do fornecedor (razão social e CNPJ) deve ir na página do link da bio. O perfil é pessoal, mas a venda é por uma loja.
 
 ## Ordem de publicação sugerida
 1 post por dia útil, no máximo, nas primeiras 2 semanas. Primeiro o vídeo de apresentação, depois as dores. Horário: testar manhã (7h–9h) e noite (19h–21h) e comparar o alcance.
@@ -30,8 +39,8 @@ Conferir o limite de 150 caracteres no campo. "Todos com laudo cautelar" só enq
 **Roteiro (fale com suas palavras, é só guia):**
 - Gancho: "Se você já teve medo de ser enganado na hora de comprar um carro, esse perfil é pra você."
 - Situação: "Eu sou o Amaury, vendo carro aqui em Itaboraí."
-- Virada: "Eu faço de um jeito simples: você entende o que está comprando, do laudo ao financiamento."
-- Prova: "Os carros que eu vendo têm laudo cautelar aprovado. Eu te mostro."
+- Virada: "Eu faço de um jeito simples: eu te explico cada etapa, do laudo ao financiamento, antes de você assinar."
+- Prova: "Eu mostro o laudo cautelar do carro que você quiser olhar."
 - Convite: "Me conta qual carro você procura, que eu te ajudo a achar o certo."
 **Legenda:** Oi, eu sou o Amaury. Vendo carro em Itaboraí e quero que você compre sem dor de cabeça. Me conta nos comentários: o que mais te dá medo na hora de comprar um carro?
 **Texto na tela (curto):** "Comprar carro sem medo"
@@ -52,28 +61,34 @@ Conferir o limite de 150 caracteres no campo. "Todos com laudo cautelar" só enq
 ## Vídeo 3: Medo de golpe e o laudo cautelar (35–45 s)
 **Dor:** desconfiança, medo de carro batido ou com problema escondido.
 - Gancho: "Medo de comprar um carro batido sem saber? Olha o que eu mostro antes de fechar."
-- Mostrar o laudo de um carro (**cobrir dados pessoais do antigo dono e a placa**).
-- Explicar em linguagem simples: "O laudo cautelar é uma vistoria que mostra se o carro teve batida estrutural, se é remarcado, se tem problema de procedência."
+- Mostrar o laudo de um carro e dizer, em fala ou texto, que é um **"exemplo de laudo"**. **Aviso de gravação: cobrir placa, chassi, RENAVAM, nome e CPF do dono (e qualquer assinatura) e também a marca/logo da empresa de vistoria.** Gravar o laudo já coberto; não deixar para cobrir só na edição, para o arquivo bruto não vazar.
+- Explicar em linguagem simples: "O laudo cautelar é uma vistoria que aponta indícios de batida estrutural, remarcação e problema de procedência. Não substitui olhar o carro e conversar."
 - Virada: "Eu não escondo. Se está no laudo, eu te conto antes de você perguntar."
 - Convite: "Quer ver o laudo do carro que você está olhando? Me chama."
-**Cuidado:** só gravar com laudo real, de carro real do estoque.
-**Legenda:** Laudo cautelar não é papel bonito, é o que protege o seu dinheiro. Já te explicaram como ler um?
+**Texto na tela:** "Exemplo de laudo" (fica visível enquanto o laudo aparece).
+**Cuidado:** só gravar com laudo real e conferir a data/validade do laudo exibido; como o carro pode ser vendido e o vídeo continua no ar, tratar sempre como exemplo.
+**Legenda:** Laudo cautelar não é papel bonito, ele ajuda a proteger o seu dinheiro. Já te explicaram como ler um?
 
-## Vídeo 4: Nome sujo ou score baixo, dá para ser analisado? (35–45 s)
+## Vídeo 4: Como funciona a análise de crédito (35–45 s)
 **Dor:** vergonha, já ouviu "não" e acha que não tem chance.
-- Gancho: "Nome sujo ou score baixo? Antes de desistir de comprar um carro, escuta isso."
-- Corpo: "Cada financeira analisa de um jeito. Eu comparo as condições em várias delas. Eu não prometo aprovação, porque quem aprova é a financeira. Mas já vi caso em que o cliente achava que não tinha chance e a análise saiu."
-  - **Atenção:** só dizer "já vi caso" se for verdade. Se não for, trocar por "vale tentar uma análise, sem compromisso".
-- Convite: "Me chama e me conta sua situação, sem vergonha, que eu te explico o caminho."
-**Proibido neste vídeo:** "aprovação garantida", "limpa nome", "melhor taxa do mercado".
-**Legenda:** Não existe constrangimento em pedir análise. Quem aprova é a financeira, e eu te ajudo a chegar com a melhor apresentação possível.
+- Gancho (3 opções neutras, mesmo corpo; não citar nome sujo, score nem a situação financeira de quem vê):
+  - **G1:** "Dá para pedir análise de crédito para financiar um carro? Vou explicar como funciona." Tela: "Como funciona a análise de crédito".
+  - **G2:** "Muita gente acha que financiamento é só para quem tem tudo em dia. Não é bem assim." Tela: "Como a financeira analisa".
+  - **G3:** "Score e análise de crédito: o que muda de uma financeira para outra." Tela: "Como a análise funciona".
+- Corpo: "Cada financeira analisa de um jeito. Eu trabalho com as financeiras com que a loja tem parceria. Eu não prometo aprovação, porque quem aprova é a financeira. Vale pedir uma análise, sem compromisso."
+  - *(Enquanto não confirmar que a loja atua com várias financeiras, manter "as financeiras com que a loja tem parceria". Se confirmar, pode voltar a "eu comparo as condições em várias delas".)*
+  - Removido: "já vi caso..." (insinua aprovação para quem tem restrição).
+- Convite: "Me chama e me conta o que você procura, que eu te explico o caminho. A consulta de crédito só é feita com a sua autorização."
+- **Atendimento (fora do vídeo):** não pedir CPF, RG nem foto de documento por comentário ou direct aberto; a consulta só com autorização do cliente, para essa finalidade.
+**Proibido neste vídeo:** "aprovação garantida", "limpa nome", "melhor taxa do mercado", "nome sujo", "score baixo", "já ouviu não".
+**Legenda:** Não existe constrangimento em pedir análise. Quem aprova é a financeira, e eu te ajudo a chegar com a documentação organizada.
 
 ## Vídeo 5: Vai trocar o carro? Como eu avalio o seu (35–45 s)
 **Dor:** medo de perder dinheiro na troca.
-- Gancho: "Vai trocar de carro? Antes de aceitar a primeira oferta, saiba como a gente avalia o seu."
-- Corpo: "Eu olho ano, quilometragem, estado geral, documentação e o valor de mercado. Eu te explico cada ponto, sem mistério."
+- Gancho: "Vai trocar de carro? Saiba como a avaliação funciona antes de decidir."
+- Corpo: "Eu olho ano, quilometragem, estado geral, documentação e o valor de mercado, com base em uma tabela de referência (dizer qual e a data, se citar). Eu te explico cada ponto, sem mistério. A avaliação final depende de vistoria presencial."
 - Virada: "Você sai sabendo por que o valor é aquele."
-- Convite: "Me manda uma foto do seu carro e eu te digo como a avaliação funciona."
+- Convite: "Me manda marca, modelo, ano e quilometragem e eu te explico como a avaliação funciona." (Se pedir foto: sem a placa aparecendo.)
 **Legenda:** Quanto o seu carro vale hoje? Me chama com marca, modelo, ano e km que eu te explico como funciona.
 
 ---
