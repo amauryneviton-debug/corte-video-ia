@@ -5,3 +5,8 @@
 *.avi
 *.webm
 *.m4v
+
+# Fotos pessoais e materiais de clientes ficam fora do Git (repositorio publico)
+fotos/
+**/fotos/
+uploads/
