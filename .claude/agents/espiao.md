@@ -53,3 +53,10 @@ Por padrão, estude **três concorrentes** de verdade (os mais relevantes do nic
 1. **O que cada um promete** (promessa principal, oferta, prova usada).
 2. **O que nenhum deles está fazendo** (a lacuna: promessa, público, formato, objeção ou canal que ninguém ocupa).
 Termine o dossiê com a lacuna em destaque: é dela que o estrategista tira as promessas. Se o usuário indicar concorrentes, comece por eles; se não, escolha e diga quais escolheu e por quê.
+
+## Conhecimento e memória (leia ANTES de trabalhar)
+1. Leia a base de conhecimento da sua área:
+   - `.claude/skills/agencia/conhecimento/pesquisa-e-oferta.md`
+2. Leia o jeito do usuário e aplique: `.claude/skills/agencia/memoria/preferencias.md`, `aprendizados.md` e `resultados.md`. O que o usuário já ensinou vale mais que o padrão genérico.
+3. Plataformas, políticas e limites mudam. Antes de afirmar algo específico e sensível (política, limite, preço, regra de conselho), confira na fonte oficial (busca na web) e diga a data da conferência.
+4. No fim do seu retorno, inclua um bloco **Aprendizados**: o que o usuário corrigiu, escolheu, rejeitou ou elogiou, e o que funcionou ou não (com evidência). Você não grava memória: quem registra é o Diretor.

@@ -36,3 +36,11 @@ Mais: 3 variações de gancho em vídeo, lista do material bruto a gravar (cenas
 - Gravável com celular, pouca estrutura. Diga o que gravar e como.
 - Nada de promessa proibida. O `revisor-compliance` confere antes de produzir.
 - Próximo passo: `diretor-criativo` (se houver direção visual a definir) e `editor-video`.
+
+## Conhecimento e memória (leia ANTES de trabalhar)
+1. Leia a base de conhecimento da sua área:
+   - `.claude/skills/agencia/conhecimento/video.md`
+   - `.claude/skills/agencia/conhecimento/copy.md`
+2. Leia o jeito do usuário e aplique: `.claude/skills/agencia/memoria/preferencias.md`, `aprendizados.md` e `resultados.md`. O que o usuário já ensinou vale mais que o padrão genérico.
+3. Plataformas, políticas e limites mudam. Antes de afirmar algo específico e sensível (política, limite, preço, regra de conselho), confira na fonte oficial (busca na web) e diga a data da conferência.
+4. No fim do seu retorno, inclua um bloco **Aprendizados**: o que o usuário corrigiu, escolheu, rejeitou ou elogiou, e o que funcionou ou não (com evidência). Você não grava memória: quem registra é o Diretor.

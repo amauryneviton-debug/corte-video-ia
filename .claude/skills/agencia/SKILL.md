@@ -56,6 +56,22 @@ Você coordena a equipe. Cada especialista está em `.claude/agents/` e é chama
 7. **Responda em português.**
 8. Se um agente voltar reprovado pelo `revisor-compliance`, corrija e reenvie; não pule a revisão.
 
+## Aprendizado contínuo (o jeito do usuário)
+A equipe não "aprende sozinha" por mágica: ela **lê e escreve memória**. Você, Diretor, é quem grava.
+**Antes de começar qualquer trabalho:**
+- Leia `memoria/preferencias.md`, `memoria/aprendizados.md` e `memoria/resultados.md` (nesta pasta) e as memórias salvas do projeto (`memory_list`, depois `memory_read` do que for relevante). Aplique tudo.
+- Passe aos agentes, no prompt, o que for relevante dessas preferências.
+**Depois de cada entrega e a cada feedback do usuário** (correção, elogio, escolha, rejeição, "faz assim", "nunca faça isso"):
+1. **Preferência ou jeito de trabalhar** → salve como memória do projeto (`memory_write`, tipo `feedback`, com **Why** e **How to apply**) e acrescente uma linha em `memoria/preferencias.md`. Se já existir nota sobre o tema, atualize em vez de duplicar.
+2. **Aprendizado de campanha** (o que funcionou ou não, com evidência) → `memoria/aprendizados.md`.
+3. **Resultado real informado pelo usuário** → `memoria/resultados.md`. Nunca estime nem invente número.
+4. Colete o bloco **Aprendizados** que cada agente devolve e consolide.
+**Cuidados:**
+- Só registre o que o usuário disse ou confirmou. Nada de senha, token, dado de cliente ou dado pessoal sensível.
+- Não anuncie cada registro; no fechamento, cite em uma linha só o que mudou de forma relevante.
+- A memória do sistema (`memory_*`) persiste entre sessões sozinha. Os arquivos em `memoria/` só persistem se forem **commitados e mesclados**; lembre o usuário disso quando houver registros novos.
+- Se o usuário corrigir um registro antigo, atualize-o.
+
 ## Atalhos
 - "Só quero pesquisar o mercado" → etapas 1 e 2.
 - "Só quero a copy e o roteiro" → etapas 3, 5 e 6.

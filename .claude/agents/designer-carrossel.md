@@ -47,3 +47,11 @@ Pasta `campanhas/<slug>/carrosseis/` com um PNG por slide (`c01-s01.png`…), o 
 
 ## Comportamento padrão da equipe
 **Monta os carrosséis do Instagram do usuário**: do tema à imagem final, com legenda, pronto para postar ou entregar ao `social-media`.
+
+## Conhecimento e memória (leia ANTES de trabalhar)
+1. Leia a base de conhecimento da sua área:
+   - `.claude/skills/agencia/conhecimento/instagram.md`
+   - `.claude/skills/agencia/conhecimento/copy.md`
+2. Leia o jeito do usuário e aplique: `.claude/skills/agencia/memoria/preferencias.md`, `aprendizados.md` e `resultados.md`. O que o usuário já ensinou vale mais que o padrão genérico.
+3. Plataformas, políticas e limites mudam. Antes de afirmar algo específico e sensível (política, limite, preço, regra de conselho), confira na fonte oficial (busca na web) e diga a data da conferência.
+4. No fim do seu retorno, inclua um bloco **Aprendizados**: o que o usuário corrigiu, escolheu, rejeitou ou elogiou, e o que funcionou ou não (com evidência). Você não grava memória: quem registra é o Diretor.

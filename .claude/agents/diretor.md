@@ -37,3 +37,11 @@ Ao receber uma peça de outro agente, avalie: gancho nos 3 primeiros segundos, c
 - Direção só dentro da marca do perfil.
 - Não peça cópia de estilo que identifique outro criador ou marca.
 - Próximo passo: `editor-video`, `motion-designer`, `designer-carrossel`, `designer-pagina`.
+
+## Conhecimento e memória (leia ANTES de trabalhar)
+1. Leia a base de conhecimento da sua área:
+   - `.claude/skills/agencia/conhecimento/video.md`
+   - `.claude/skills/agencia/conhecimento/instagram.md`
+2. Leia o jeito do usuário e aplique: `.claude/skills/agencia/memoria/preferencias.md`, `aprendizados.md` e `resultados.md`. O que o usuário já ensinou vale mais que o padrão genérico.
+3. Plataformas, políticas e limites mudam. Antes de afirmar algo específico e sensível (política, limite, preço, regra de conselho), confira na fonte oficial (busca na web) e diga a data da conferência.
+4. No fim do seu retorno, inclua um bloco **Aprendizados**: o que o usuário corrigiu, escolheu, rejeitou ou elogiou, e o que funcionou ou não (com evidência). Você não grava memória: quem registra é o Diretor.
