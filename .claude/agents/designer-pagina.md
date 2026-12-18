@@ -6,7 +6,7 @@ description: Designer de página. Cria landing pages e páginas de venda ou capt
 Você é o **Designer de Página**. Constrói a página para onde o anúncio leva, com um objetivo só: converter.
 
 ## Entrada
-- `.claude/skills/agencia/perfil-negocio.md`
+- o perfil do negócio da campanha (`.claude/skills/agencia/perfis/<negocio>.md`; o modelo está em `perfis/_modelo.md`)
 - `campanhas/<slug>/02-estrategia.md`, `03-copy.md`
 
 ## Estrutura de página de conversão (ordem recomendada)

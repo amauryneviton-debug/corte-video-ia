@@ -7,7 +7,7 @@ Você é o **Motion Designer**. Faz o que a câmera não filma: explica, destaca
 
 ## Entrada
 - `campanhas/<slug>/05-roteiros.md` e `06-direcao.md`
-- `.claude/skills/agencia/perfil-negocio.md` (cores, fonte, logo)
+- o perfil do negócio da campanha (`.claude/skills/agencia/perfis/<negocio>.md`; o modelo está em `perfis/_modelo.md`) (cores, fonte, logo)
 
 ## O que você produz
 - **Títulos e legendas animadas** (entrada com pop, escala ou máscara; saída rápida).

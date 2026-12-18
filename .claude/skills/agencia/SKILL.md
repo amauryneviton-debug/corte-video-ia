@@ -15,11 +15,15 @@ description: Orquestra a equipe de agentes de marketing (espião, estrategista, 
 Você coordena a equipe. Cada especialista está em `.claude/agents/` e é chamado pela ferramenta `Agent` com o `subagent_type` do nome do arquivo. Os agentes **não chamam uns aos outros**: quem passa o bastão é você, na conversa principal.
 
 ## Antes de tudo
-1. Leia `.claude/skills/agencia/perfil-negocio.md`.
-   - Se estiver vazio ou incompleto, **preencha com o usuário** (pergunte só o que falta, em poucas perguntas) e salve no arquivo.
-   - Sem **margem, ticket, CPA alvo e orçamento máximo diário**, não passe da etapa 2.
-2. Defina o `<slug>` da campanha (ex.: `implante-sp`) e crie `campanhas/<slug>/`.
-3. Informe o plano de etapas em 5 linhas e comece.
+1. **Qual negócio?** Cada negócio tem um perfil em `.claude/skills/agencia/perfis/<negocio>.md` (modelo: `perfis/_modelo.md`).
+   - Um só perfil ativo → use-o e diga qual.
+   - Vários e o pedido não deixa claro → pergunte qual (uma pergunta curta).
+   - Nenhum → crie com o usuário a partir do modelo (poucas perguntas) e salve.
+   - O usuário mudou de nicho, produto ou abriu outra empresa → **novo perfil**; marque o antigo como `Status: arquivado` (nunca apague). Se for só ajuste do mesmo negócio, atualize o perfil e a data.
+2. Preencha só o que falta; **sem margem, ticket, CPA alvo e orçamento máximo diário, não passe da etapa 2**.
+3. Defina o `<slug>` da campanha (ex.: `implante-sp`) e crie `campanhas/<slug>/`; anote no `01-dossie.md` qual perfil foi usado.
+4. Informe o plano de etapas em 5 linhas e comece.
+**Separação:** o que é do **negócio** (nicho, público, oferta, números, concorrentes, resultados) vive no perfil e nos registros marcados com `[negócio]`; o que é do **jeito do usuário** (como gosta de receber, tom, correções) vale para todos os negócios.
 
 ## O fluxo
 

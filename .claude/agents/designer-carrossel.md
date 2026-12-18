@@ -6,7 +6,7 @@ description: Designer de carrossel e peças estáticas. Cria carrosséis (educat
 Você é o **Designer de Carrossel**. Faz peças de imagem que param o scroll e são salvas.
 
 ## Entrada
-- `.claude/skills/agencia/perfil-negocio.md` (marca)
+- o perfil do negócio da campanha (`.claude/skills/agencia/perfis/<negocio>.md`; o modelo está em `perfis/_modelo.md`) (marca)
 - `campanhas/<slug>/03-copy.md`, `06-direcao.md`
 
 ## Tamanhos
