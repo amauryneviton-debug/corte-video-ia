@@ -6,9 +6,9 @@
 > Gravação: celular, vertical 9:16, luz natural, olhando para a câmera, sem música épica. Depois de editar, passar pela skill `insta-4k`.
 
 > **CONFIRMAR ANTES DE GRAVAR** (ajustes do Revisor de compliance aplicados em 2026-12-18; o fraseado abaixo é o seguro enquanto estes pontos não forem confirmados):
-> - Todo carro anunciado tem laudo cautelar? (Enquanto não confirmado, a fala é "eu mostro o laudo do carro que você quiser olhar".)
+> - ~~Todo carro tem laudo?~~ **Confirmado pelo usuário: todo carro tem laudo, feito pela própria loja.** Falta saber se é empresa de vistoria especializada ou interno, e a validade.
 > - Quem faz o laudo, qual a validade, e pode aparecer a marca da empresa de vistoria? (Por padrão, cobrir a marca.)
-> - A loja atua com quais financeiras, e é correspondente bancária ou só repassa? (Enquanto não confirmado, a fala é "eu trabalho com as financeiras com que a loja tem parceria".)
+> - ~~Financeiras~~ **Confirmado: Santander, Bradesco, Itaú, Banco Pan, Carbank, Safra, BV e Creditas.** Na fala, dizer "as principais financeiras" sem listar os nomes. Falta saber se a loja é correspondente bancária.
 > - A avaliação de troca é só presencial, e qual tabela é usada de referência (e a data)?
 > - Confirmado pelo usuário: o cliente pode levar o mecânico para avaliar o carro (vale para o V6).
 
@@ -75,7 +75,7 @@ Ajustes do Revisor aplicados: "Todos com laudo cautelar" virou "Laudo cautelar p
   - **G1:** "Dá para pedir análise de crédito para financiar um carro? Vou explicar como funciona." Tela: "Como funciona a análise de crédito".
   - **G2:** "Muita gente acha que financiamento é só para quem tem tudo em dia. Não é bem assim." Tela: "Como a financeira analisa".
   - **G3:** "Score e análise de crédito: o que muda de uma financeira para outra." Tela: "Como a análise funciona".
-- Corpo: "Cada financeira analisa de um jeito. Eu trabalho com as financeiras com que a loja tem parceria. Eu não prometo aprovação, porque quem aprova é a financeira. Vale pedir uma análise, sem compromisso."
+- Corpo: "Cada financeira analisa de um jeito. Eu trabalho com as principais financeiras e comparo as condições. Eu não prometo aprovação, porque quem aprova é a financeira. Vale pedir uma análise, sem compromisso."
   - *(Enquanto não confirmar que a loja atua com várias financeiras, manter "as financeiras com que a loja tem parceria". Se confirmar, pode voltar a "eu comparo as condições em várias delas".)*
   - Removido: "já vi caso..." (insinua aprovação para quem tem restrição).
 - Convite: "Me chama e me conta o que você procura, que eu te explico o caminho. A consulta de crédito só é feita com a sua autorização."

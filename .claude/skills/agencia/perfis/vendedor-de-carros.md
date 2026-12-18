@@ -86,3 +86,7 @@ Se algum campo estiver vazio, o agente deve **perguntar uma vez** ao usuário e 
 
 ## Política confirmada pelo usuário (18/12/2026)
 - O cliente pode levar o mecânico dele para avaliar o carro antes de fechar. Pode ser usado em conteúdo (vídeo 6 do lote 02).
+
+## Confirmado pelo usuário (18/12/2026): laudo e financeiras
+- **Todo carro da loja tem laudo cautelar**, e quem faz o laudo é a própria loja. Pendente: saber se é feito por empresa de vistoria especializada ou internamente, e a validade do laudo (afeta o quanto se pode afirmar em conteúdo).
+- **Financeiras com as quais a loja trabalha:** Santander, Bradesco, Itaú, Banco Pan, Carbank, Safra, BV e Creditas. Em conteúdo, dizer "trabalho com as principais financeiras" e não listar os bancos como parceria sem confirmar a autorização de uso dos nomes. Continua proibido prometer aprovação ou "melhor taxa".
