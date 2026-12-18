@@ -94,3 +94,7 @@ Se algum campo estiver vazio, o agente deve **perguntar uma vez** ao usuário e 
 ## Correção (18/12/2026): quem faz o laudo
 - O laudo cautelar dos carros é feito pela **Terceira Visão (3V)**, rede de perícias e vistorias cautelares com mais de 200 unidades (empresa especializada, independente da loja). Isso **substitui** a nota acima de que seria "a própria loja".
 - Em conteúdo: dizer "laudo feito por empresa especializada". **Não citar nem mostrar o nome/logo 3V** até confirmar com eles que pode (marca de franquia). Não copiar frases do site da 3V ("segurança absoluta", "garantia"). Validade do laudo cautelar: conferir com a unidade e informar no vídeo.
+
+## Decisão do usuário (18/12/2026): marca da vistoria
+- Mesmo com autorização da empresa de vistoria, o usuário **não quer fazer publicidade para ela**: nos vídeos, o laudo aparece **com logo, nome, endereço e QR cobertos por tarja preta**. Usar sempre o PDF tratado com a marca coberta; não citar o nome na fala.
+- O laudo original e as versões tratadas ficam fora do Git (repositório público).

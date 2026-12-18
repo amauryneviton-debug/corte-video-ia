@@ -6,7 +6,7 @@
 > Gravação: celular, vertical 9:16, luz natural, olhando para a câmera, sem música épica. Depois de editar, passar pela skill `insta-4k`.
 
 > **CONFIRMAR ANTES DE GRAVAR** (ajustes do Revisor de compliance aplicados em 2026-12-18; o fraseado abaixo é o seguro enquanto estes pontos não forem confirmados):
-> - ~~Todo carro tem laudo?~~ **Confirmado pelo usuário: todo carro tem laudo, feito pela Terceira Visão (3V), empresa especializada.** Falta: validade do laudo cautelar e autorização da 3V para citar a marca (até lá, marca coberta).
+> - ~~Todo carro tem laudo?~~ **Confirmado pelo usuário: todo carro tem laudo, feito pela Terceira Visão (3V), empresa especializada.** Decisão do usuário: **marca da vistoria sempre coberta** (não fazer publicidade para ela), mesmo com autorização. Falta: validade do laudo cautelar.
 > - Quem faz o laudo, qual a validade, e pode aparecer a marca da empresa de vistoria? (Por padrão, cobrir a marca.)
 > - ~~Financeiras~~ **Confirmado: Santander, Bradesco, Itaú, Banco Pan, Carbank, Safra, BV e Creditas.** Na fala, dizer "as principais financeiras" sem listar os nomes. Falta saber se a loja é correspondente bancária.
 > - A avaliação de troca é só presencial, e qual tabela é usada de referência (e a data)?
