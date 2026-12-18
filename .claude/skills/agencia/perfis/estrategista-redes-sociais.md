@@ -53,3 +53,10 @@ Se algum campo estiver vazio, o agente deve **perguntar uma vez** ao usuário e 
 - Setores regulamentados entre os clientes (**saúde, como dentistas**): a publicidade deles segue as regras do **conselho profissional**. O conteúdo que a agência produzir para eles deve passar pelo `revisor-compliance` e pelo responsável técnico do cliente.
 - Assuntos proibidos / concorrentes a não citar: pendente
 - Imagem e voz de clientes só com **autorização por escrito**; nunca clonar voz nem criar avatar de ninguém sem consentimento expresso.
+
+## Respostas do usuário (18/12/2026)
+- **Rosto:** o próprio usuário grava (por ora, sem avatar). Avatar/clone fica como possibilidade futura.
+- **Primeiro público:** empresários em geral.
+- **Oferta:** gestão do perfil, serviço feito para o cliente (posicionamento e conteúdo), com mensalidade. Preço ainda não definido.
+- **Perfil:** manter o @AmauryGomes_ (com s), com cerca de 31 mil seguidores, hoje parado.
+- Referência de formato estudada: `campanhas/identidade/03-modelagem-perfil-referencia-estrategista.md` (dois trilhos: alcance e venda).
