@@ -2,7 +2,7 @@
 
 - **Status:** ativo
 - **Atualizado em:** 2026-12-18
-- **Preenchimento:** 3 rodadas concluídas. Pendentes: confirmar orçamento diário, logo/cores/fonte em arquivo, depoimentos e dados reais de conversão.
+- **Preenchimento:** 3 rodadas concluídas + identidade pessoal criada (v1). Pendentes: configurar a Meta (nada configurado ainda), confirmar orçamento diário, fotos do usuário, logo/cores da loja, depoimentos e dados reais de conversão.
 
 Todos os agentes da agência leem o perfil do negócio da campanha antes de trabalhar. Quanto mais completo, melhor o resultado.
 Se algum campo estiver vazio, o agente deve **perguntar uma vez** ao usuário e registrar a resposta aqui.
@@ -15,7 +15,7 @@ Se algum campo estiver vazio, o agente deve **perguntar uma vez** ao usuário e 
 - Ticket médio (R$): varia muito conforme ano, modelo e marca. Ver estoque abaixo.
 - Margem de lucro: **comissão de 1% do valor do carro vendido**
 - Cidade / região de atuação: Itaboraí, Rio de Janeiro (atende a cidade toda)
-- Tempo de mercado: a loja tem **mais de 20 anos** (informado pelo usuário; **não aparece no site**, confirmar antes de usar em anúncio)
+- Tempo de mercado: a loja está no mercado **desde 2008** (cerca de 18 anos; informado pelo usuário; não aparece no site). **Não usar "mais de 20 anos".**
 - Endereço da loja (do site): Avenida Vinte e Dois de Maio, nº 2608, Loja 01, Santo Expedito, Itaboraí, RJ. Horário (do site): segunda a sexta 8h às 19h; sábado 8h às 14h.
 - Site: https://autoastral.com.br/Veiculos (estoque atualizado)
 - Instagram do usuário (vira o do negócio): @amaurygomez_
@@ -28,7 +28,7 @@ Se algum campo estiver vazio, o agente deve **perguntar uma vez** ao usuário e 
 - Preço médio do estoque: cerca de **R$ 113 mil** (estimativa feita sobre a listagem). Preço médio do que mais vende pode ser menor: a confirmar com o usuário.
 - Marcas com mais anúncios: Chevrolet (9), Fiat (7), Jeep (7), Volkswagen (6), Toyota (4), Ford (3), Hyundai (3). Modelo mais frequente: Onix (6). Há 9 veículos 0 km.
 - O estoque muda: o agente consulta o site antes de montar qualquer anúncio e **nunca anuncia carro já vendido**.
-- O site **não informa** garantia, aceite de troca, laudo/vistoria, anos de mercado nem condições de financiamento (só há ficha de financiamento). Essas informações precisam vir do usuário e entrar nas peças e na página.
+- O site **não informa** garantia, aceite de troca, laudo/vistoria, anos de mercado nem condições de financiamento (só há ficha de financiamento). Essas informações vieram do usuário (ver Oferta e Prova) e devem entrar nas peças e na página.
 
 ## Meta e cálculo de equilíbrio (hipóteses, não resultados)
 - **Meta inicial: vender 30 carros por mês** (usuário). Falta saber quantos vende hoje por mês, para separar o que é da mídia e o que já vem do orgânico, da loja e do boca a boca.
@@ -52,23 +52,25 @@ Se algum campo estiver vazio, o agente deve **perguntar uma vez** ao usuário e 
 
 ## Oferta
 - Oferta principal: venda de carros com **financiamento**, **entrada facilitada** e **aceita carro na troca**
-- Garantia, bônus, condições de pagamento: garantia do carro, revisão, transferência inclusa e prazos ainda pendentes
-- Prova disponível: loja com mais de 20 anos (confirmar), site com estoque atualizado, Instagram da loja. Depoimentos, carros vendidos e avaliações: pendentes (não aparecem no site)
-- Ideias de prova a levantar com a loja: laudo cautelar, vistoria, documentação conferida, histórico do veículo, vídeo do carro, avaliações de clientes
+- Garantia: **garantia legal de 90 dias** (a que a lei obriga). Bônus (revisão, transferência inclusa etc.): pendentes.
+- Financiamento: a loja busca as melhores condições nas plataformas de financiamento disponíveis. **Nos anúncios, dizer "comparamos condições em várias financeiras"; não prometer "melhor taxa" nem aprovação.**
+- Prova disponível: **laudo cautelar aprovado em todos os carros** (informado pelo usuário; guardar os laudos para comprovar), loja desde 2008, site com estoque atualizado, Instagram da loja. Depoimentos, carros vendidos e avaliações: pendentes
+- Ideias de prova a levantar: mostrar o laudo de um carro real (sem dados pessoais), documentação conferida, histórico do veículo, vídeo do carro, avaliações de clientes
 - Origem dos carros: estoque da loja + consignação do próprio usuário
 
 ## Marca e voz
 - **Tom de voz:** profissional, técnico, amigável, acolhedor, **direto, próximo e sério**.
 - Palavras que a marca USA: pendente
 - Palavras que a marca NUNCA usa: pendente (ver restrições de financiamento)
-- Logo, cores e fonte: **a loja tem definidos e o usuário autorizou aproveitar**. O logo está no site (`/Content/images/logo.png`); as cores e a fonte ainda precisam ser extraídas ou enviadas pelo usuário em arquivo.
+- **Identidade pessoal:** o usuário é estrategista de vendas (imagem, posicionamento e resultado) e **o rosto do negócio**. A agência criou a identidade v1 (posicionamento, bio, tipografia Inter, paleta e 3 logos): ver `campanhas/identidade/identidade-amaury-gomez.md`. Aguarda escolha do logo e da bio.
+- Logo, cores e fonte **da loja**: a loja tem definidos e o usuário autorizou aproveitar. O logo está no site (`/Content/images/logo.png`); as cores e a fonte ainda precisam ser extraídas ou enviadas. As peças pessoais devem conviver com a identidade da loja sem alterá-la.
 
 ## Meta de campanha
 - Objetivo: **mensagens no WhatsApp, visitas à loja e agendamentos**
 - Meta de negócio: **30 carros vendidos por mês** (inicialmente)
 - Custo por resultado máximo aceitável: ver cálculo acima (referência: até ~R$ 8 por conversa, alerta em R$ 15; a validar com dados reais)
 - Orçamento diário: **delegado ao gestor, que fez a proposta acima; o usuário precisa confirmar o teto**
-- Conta de anúncios (ID) e perfil/página conectados: pendente
+- Conta de anúncios (ID) e perfil/página conectados: **nada configurado ainda** (sem Página do Facebook, sem conta de anúncios, sem WhatsApp vinculado). Roteiro: `campanhas/identidade/setup-meta-checklist.md`. Sem isso a agência não cria campanha.
 
 ## Restrições
 - Financiamento e crédito: **nunca prometer aprovação garantida nem "limpar o nome"**. Score baixo e negativação podem ser tratados como "análise de crédito".
