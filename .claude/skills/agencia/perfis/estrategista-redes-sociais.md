@@ -60,3 +60,9 @@ Se algum campo estiver vazio, o agente deve **perguntar uma vez** ao usuário e 
 - **Oferta:** gestão do perfil, serviço feito para o cliente (posicionamento e conteúdo), com mensalidade. Preço ainda não definido.
 - **Perfil:** manter o @AmauryGomes_ (com s), com cerca de 31 mil seguidores, hoje parado.
 - Referência de formato estudada: `campanhas/identidade/03-modelagem-perfil-referencia-estrategista.md` (dois trilhos: alcance e venda).
+
+## Decisões do usuário no plano de 30 dias (18/12/2026)
+- **Subnicho inicial:** dono de empresa de serviços (agência, consultoria, TI, reforma e obras), fora de saúde, advocacia e contabilidade.
+- **Bio:** opção C (não afirma prova ainda); revisar depois de 2 a 3 semanas de postagem real.
+- **Dia 1 do plano:** segunda-feira 04/01/2027.
+- Plano completo: `campanhas/identidade/04-plano-30-dias-estrategista.md`. Faixas de preço não ficam no repositório (público).
