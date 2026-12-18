@@ -1,5 +1,7 @@
 # 04. Plano de 30 dias: retomada do @AmauryGomes_ (estrategista de perfil para empresários)
 
+Versão 1.1: ajustes do Revisor aplicados em 2026-12-18; decisões do usuário: bio C, dia 1 = 04/01/2027, subnicho dono de empresa de serviços, comentários só engajamento, follow-up de 3 toques, 31 mil só após auditoria.
+
 Data: 2026-12-18. Base: perfil `estrategista-redes-sociais`, conhecimento de nicho, Instagram, copy e a modelagem do perfil de referência (`03-modelagem-perfil-referencia-estrategista.md`).
 Status: **plano de partida, a validar com os dados reais do perfil.** Nada aqui é resultado; são hipóteses de teste.
 Legenda: **[DADO]** veio do usuário ou dos arquivos do projeto. **[HIPÓTESE]** é minha aposta, ainda sem prova.
@@ -96,32 +98,36 @@ Regras de execução:
 - **1 sessão de gravação por semana, antes da semana começar:** grava os 3 Reels da semana (+1 take reserva e cortes para Stories). São 4 takes por sessão, dentro da sua capacidade de 4 a 6. A sessão 4 grava também o Reel do dia 29.
 - Os 2 carrosséis da semana saem do **mesmo roteiro** dos Reels (sem gravar nada): texto no seu tom, diagramação pelo designer. Publicação só com sua aprovação, de preferência agendada.
 - Dias sem peça de feed (terça, sábado e o dia 30): só Stories + responder comentários e mensagens (15 min).
-- CTA de alcance = comentar ou compartilhar. CTA de venda = direct com a palavra DIAGNÓSTICO. Um CTA por peça.
+- CTA de alcance = comentar ou compartilhar. CTA de venda = direct com a palavra DIAGNÓSTICO, **iniciado pela pessoa**. Um CTA por peça.
+- **Comentários são só engajamento (decisão do usuário).** "Comente EU / TEMPO / VOLTEI" e os demais pedidos de comentário não são lista de contato: **ninguém será chamado no direct sem pedir**. Nada de "comente que eu te chamo". A venda só acontece por direct com a palavra DIAGNÓSTICO, iniciado pela pessoa. Não escalar para "comente para receber", "marque 3 amigos" ou "compartilhe para participar".
+- **Regra dos "31 mil seguidores":** o número só pode virar credencial depois de auditar a origem da base (Insights: público, comentários, origem do crescimento; seção 1). Até lá, qualquer peça que cite seguidores usa o número conferido no dia e fica marcada "publicar só depois da auditoria" (hoje: dia 14). Nunca comprar seguidor.
+- **Peças 12 e 26: só publicar depois de fechar escopo, frequência da sessão do cliente e teto de clientes** (pendência 4). Elas descrevem oferta, e oferta vincula.
+- Dizer "grátis" só com o quadro completo (gratuito, sem compromisso, o que entrega, quanto tempo leva, o que não é) visível na peça ou no destaque "Diagnóstico".
 - Temas e ganchos são rascunho: ajuste ao que os comentários dos Stories mostrarem.
 
 | Dia | Dia da semana | Trilho | Formato | Tema | Gancho de abertura (rascunho) | CTA |
 |---|---|---|---|---|---|---|
-| 1 | Seg | Venda | Reel 45-60 s | A volta do perfil e para quem é | "Esse perfil ficou parado. Agora ele vira o teste aberto de uma coisa: postar bem sem gravar todo dia." | Comente "EU" se o Instagram da sua empresa também está parado |
+| 1 | Seg | Venda | Reel 45-60 s | A volta do perfil e para quem é | "Esse perfil ficou parado. Agora ele vira o teste aberto de uma coisa: postar bem sem gravar todo dia." | Comente "EU" se o Instagram da sua empresa também está parado (só engajamento: ninguém é chamado no direct sem pedir) |
 | 3 | Qua | Alcance | Carrossel 8 slides | As 4 perguntas que o visitante responde no seu perfil em segundos | "Seu cliente te pesquisa antes de fechar. O que ele encontra?" | Salve e confira o seu perfil |
-| 4 | Qui | Alcance | Reel | Mito: "tem que postar todo dia" | "Você não precisa postar todo dia. Precisa de uma coisa que quase ninguém tem." (a coisa = constância que cabe na sua rotina) | Comente: todo dia ou bem feito? |
-| 5 | Sex | Venda | Carrossel 7 slides | O que acontece no diagnóstico gratuito e o que ele não é | "Diagnóstico grátis do seu perfil: o que eu olho e o que eu não prometo." | Direct: DIAGNÓSTICO |
+| 4 | Qui | Alcance | Reel | Mito: "tem que postar todo dia" | "Você não precisa postar todo dia. Precisa de uma coisa que muita gente não tem." (a coisa = constância que cabe na sua rotina; dizer qual é no vídeo) | Comente: todo dia ou bem feito? |
+| 5 | Sex | Venda | Carrossel 7 slides | O que acontece no diagnóstico gratuito e o que ele não é (o carrossel deve dizer: gratuito, sem compromisso, o que entrega em 3 pontos, quanto tempo leva e o que NÃO é; não é consultoria de saúde nem de nada regulado) | "Diagnóstico grátis do seu perfil: o que eu olho e o que eu não prometo." | Direct: DIAGNÓSTICO |
 | 7 | Dom | Alcance | Reel | Identificação: bom no ofício, perfil abandonado | "Se você é bom no que faz e seu Instagram parece de empresa fechada, esse vídeo é pra você." | Compartilhe com um dono de empresa que você conhece |
 | 8 | Seg | Alcance | Reel | Dilema: o cliente compra o dono ou a empresa? | "O cliente de serviço compra a empresa ou compra o dono? Os dois lados têm razão." | Comente A (dono) ou B (empresa) |
-| 10 | Qua | Alcance | Carrossel 8 slides | 5 perguntas que seus clientes já fazem viram 5 posts | "Você não precisa inventar conteúdo. Ele já chega no seu WhatsApp." | Salve; comente a pergunta mais repetida do seu cliente |
+| 10 | Qua | Alcance | Carrossel 8 slides | 5 perguntas que seus clientes já fazem viram 5 posts | "Você não precisa inventar conteúdo. Ele costuma chegar no seu WhatsApp." (usar perguntas reescritas e anonimizadas; nenhum print de conversa de cliente) | Salve; comente a pergunta mais repetida do seu cliente |
 | 11 | Qui | Venda | Reel | Método: como saem 5 peças de 1 sessão de gravação (mostrando a minha rotina real) | "Eu gravo uma vez por semana. Te mostro como isso vira a semana inteira de perfil." | Direct: DIAGNÓSTICO |
-| 12 | Sex | Venda | Carrossel 8 slides | Gestão de perfil: o que é, o que não é, o que o cliente precisa fazer | "O que você faz e o que eu faço quando alguém cuida do seu Instagram." | Direct: DIAGNÓSTICO |
-| 14 | Dom | Alcance | Reel | "Seguidor não é cliente": o que eu olho no lugar do número | "Tenho mais de 31 mil seguidores e esse não é o primeiro número que eu olho." (tema reserva: novidade da plataforma, só com fonte oficial conferida) | Comente qual número você olha hoje |
-| 15 | Seg | Alcance | Reel | Mito: "não tenho tempo para Instagram" | "'Não tenho tempo pra Instagram.' Tá. E quanto tempo você gasta explicando pro cliente o que o seu perfil já devia mostrar?" | Comente "TEMPO" se isso é com você |
+| 12 | Sex | Venda | Carrossel 8 slides | Gestão de perfil: o que é, o que não é, o que o cliente precisa fazer | "O que você faz e o que eu faço quando alguém cuida do seu Instagram." **[SÓ PUBLICAR DEPOIS DE FECHAR ESCOPO, FREQUÊNCIA E TETO DE CLIENTES; sem prazo ou entrega que você não cumpre]** | Direct: DIAGNÓSTICO |
+| 14 | Dom | Alcance | Reel | "Seguidor não é cliente": o que eu olho no lugar do número | "Tenho [N] seguidores e esse não é o primeiro número que eu olho." ([N] = número conferido no dia; se a origem da base ficar duvidosa após a auditoria: "Tenho um perfil com milhares de seguidores e esse não é o primeiro número que eu olho."; tema reserva: novidade da plataforma, só com fonte oficial conferida) **[PUBLICAR SÓ DEPOIS DA AUDITORIA da origem da base]** | Comente qual número você olha hoje |
+| 15 | Seg | Alcance | Reel | Mito: "não tenho tempo para Instagram" | "'Não tenho tempo pra Instagram.' Tá. E quanto tempo você gasta explicando pro cliente o que o seu perfil já devia mostrar?" | Comente "TEMPO" se isso é com você (só engajamento: ninguém é chamado no direct sem pedir) |
 | 17 | Qua | Alcance | Carrossel 8 slides | Sem ideia do que postar: 7 temas para empresa de serviços sem falar do produto | "Sem ideia do que postar? Comece por estes 7." | Salve; comente o que você já usa |
-| 18 | Qui | Venda | Reel | Balanço das 2 primeiras semanas de volta, números reais, inclusive os ruins | "Duas semanas de volta ao Instagram. Os números que eu medi, inclusive os ruins." (usar só dado medido) | Direct: DIAGNÓSTICO |
+| 18 | Qui | Venda | Reel | Balanço das 2 primeiras semanas de volta, números reais, inclusive os ruins | "Duas semanas de volta ao Instagram. Os números que eu medi, inclusive os ruins." (usar só dado medido, mostrando período, métrica e origem: Insights, com data; não arredondar para cima; não usar como prova de que o serviço dá resultado a cliente; não comparar com o perfil de referência; nada com @ de terceiros visível) | Direct: DIAGNÓSTICO |
 | 19 | Sex | Venda | Carrossel 7 slides | 3 medos que seguram o dono de empresa ("e se eu falar besteira?", "não gosto de aparecer", "não tenho tempo") e como o processo contorna cada um | "Três medos que seguram quem sabe o que faz. E o que dá para fazer com cada um." | Direct: DIAGNÓSTICO |
-| 21 | Dom | Alcance | Reel | Mito: "cliente que só pergunta preço é teimoso" | "Cliente que só pergunta preço não é teimoso. Ele não tem outro critério para te comparar." | Comente como você responde isso hoje |
-| 22 | Seg | Alcance | Reel | Antes de voltar a postar, o que ajustar no perfil | "Antes de voltar a postar, mexe em 3 coisas no perfil. Senão o post chega e a pessoa não entende quem você é." | Comente "VOLTEI" e conte o que está travando |
+| 21 | Dom | Alcance | Reel | Mito: "cliente que só pergunta preço é teimoso" | "Muitas vezes, cliente que só pergunta preço não é teimoso: ele não tem outro critério para te comparar." | Comente como você responde isso hoje |
+| 22 | Seg | Alcance | Reel | Antes de voltar a postar, o que ajustar no perfil | "Antes de voltar a postar, mexe em 3 coisas no perfil. Senão o post chega e a pessoa não entende quem você é." | Comente "VOLTEI" e conte o que está travando (só engajamento: ninguém é chamado no direct sem pedir) |
 | 24 | Qua | Alcance | Carrossel 8 slides | 7 pontos para o perfil de empresa passar confiança (checklist) | "Checklist: seu perfil passa confiança em 5 segundos?" | Salve e compartilhe com o sócio |
-| 25 | Qui | Venda | Reel | O que eu mudei no meu perfil (bio, destaques, fixados) e por quê, com antes e depois do meu próprio perfil | "Mudei isso no meu perfil. Te mostro antes, depois e o motivo." | Direct: DIAGNÓSTICO |
-| 26 | Sex | Venda | Carrossel 8 slides | Como funciona a gestão mês a mês (diagnóstico, sessão guiada, produção, aprovação, relatório) [processo a validar, pendência 4] | "O que acontece nos primeiros 30 dias de uma gestão de perfil." | Direct: DIAGNÓSTICO |
-| 28 | Dom | Alcance | Reel | Provocação: concorrente que aparece mais | "Se o seu concorrente é pior e aparece mais, já pensou por que ele é lembrado primeiro?" | Compartilhe com quem precisa ouvir |
-| 29 | Seg | Alcance | Reel | O que olhar no Instagram do concorrente (e o que ignorar) | "Quando você olha o Instagram do concorrente, quase sempre olha o número errado." | Comente o que você olha |
+| 25 | Qui | Venda | Reel | O que eu mudei no meu perfil (bio, destaques, fixados) e por quê, com antes e depois do meu próprio perfil | "Mudei isso no meu perfil. Te mostro antes, depois e o motivo." **[ANTES DE PUBLICAR: revisar a tela "antes": borrar comentários e @ de terceiros e fotos de pessoas; conferir posts antigos com música, imagem ou texto sem licença; não sugerir que o "depois" gerou seguidor ou venda sem dado]** | Direct: DIAGNÓSTICO |
+| 26 | Sex | Venda | Carrossel 8 slides | Como funciona a gestão mês a mês (diagnóstico, sessão guiada, produção, aprovação, relatório) [processo a validar, pendência 4] | "O que acontece nos primeiros 30 dias de uma gestão de perfil." **[SÓ PUBLICAR DEPOIS DE FECHAR ESCOPO E TETO DE CLIENTES; não descrever etapa que você ainda não cumpre; incluir "o que o cliente precisa fazer"]** | Direct: DIAGNÓSTICO |
+| 28 | Dom | Alcance | Reel | Provocação: concorrente que aparece mais | "Tem concorrente seu que aparece mais do que você? Aparecer mais não quer dizer ser melhor. Quer dizer ser lembrado primeiro." | Compartilhe com quem precisa ouvir |
+| 29 | Seg | Alcance | Reel | O que olhar no Instagram do concorrente (e o que ignorar) | "Quando você olha o Instagram do concorrente, muita gente olha o número errado." (sem print nem citação de perfil de concorrente ou colega; exemplos só hipotéticos e rotulados) | Comente o que você olha |
 | 30 | Ter | (revisão) | Stories de balanço | Sem peça de feed: fechar a linha de base e decidir o ciclo 2 (seção 6) | "30 dias: o que funcionou e o que eu mudo." | Responder dúvidas |
 
 Contagem: 21 peças de feed (13 Reels, 8 carrosséis); 13 de alcance e 8 de venda (62% / 38%); 4 sessões de gravação.
@@ -134,25 +140,33 @@ Contagem: 21 peças de feed (13 Reels, 8 carrosséis); 13 de alcance e 8 de vend
 Por que esse desenho reduz o esforço do cliente (equação de valor): o cliente só responde perguntas e aprova; não cria nada.
 O "método de crescer sem gravar todo dia" aparece **como conteúdo** neste ciclo. Vender o método como curso/infoproduto é uma segunda oferta, e misturar as duas agora confunde a mensagem (pendência 5).
 
-**3 faixas de escopo (os valores NÃO ficam neste arquivo, que é público; o usuário define o preço em privado):**
+**3 faixas de escopo (hipótese, só escopo; preço, contrato e dados de cliente ficam fora deste repositório, em local privado do usuário):**
 
-| Faixa | O que cobre (hipótese) | Mensalidade (chute de partida) |
-|---|---|---|
-| Essencial | Diagnóstico + posicionamento (bio, pilares, destaques) + cerca de 8 peças/mês | a definir |
-| Constância | Essencial + cerca de 12 a 16 peças/mês, calendário, Stories de apoio, relatório | a definir |
-| Completa | Constância + cerca de 20 a 24 peças/mês, reunião quinzenal, resposta a comentários | a definir |
+| Faixa | O que cobre (hipótese) |
+|---|---|
+| Essencial | Diagnóstico + posicionamento (bio, pilares, destaques) + cerca de 8 peças/mês |
+| Constância | Essencial + cerca de 12 a 16 peças/mês, calendário, Stories de apoio, relatório |
+| Completa | Constância + cerca de 20 a 24 peças/mês, reunião quinzenal, resposta a comentários |
 
-Como validar: perguntar o valor percebido nos primeiros 5 diagnósticos ("a que faixa isso faria sentido?"), pesquisar 3 a 5 prestadores parecidos e fechar o preço pelo **custo real**: horas por cliente × seu custo-hora + ferramentas + margem. Sem esses números não há como calcular quantos clientes cobrem o seu custo. Este arquivo está em repositório público: os valores foram retirados e ficam só com o usuário.
+Como validar: perguntar o que a pessoa esperaria receber nos primeiros 5 diagnósticos, pesquisar 3 a 5 prestadores parecidos e fechar o preço, em privado, pelo **custo real**: horas por cliente × seu custo-hora + ferramentas + margem. Sem esses números não há como calcular quantos clientes cobrem o seu custo. Quando o preço for divulgado, informar o que inclui, o que não inclui e prazo ou contrato mínimo, se houver.
 
-**Caminho:** Reel/carrossel de alcance → perfil (bio com a linha de ação) → comentário ou direct com a palavra DIAGNÓSTICO → conversa (3 perguntas) → diagnóstico gratuito → proposta → fechamento ou follow-up.
+**Caminho:** Reel/carrossel de alcance → perfil (bio com a linha de ação) → direct com a palavra DIAGNÓSTICO, iniciado pela pessoa (comentário não abre conversa: é só engajamento) → conversa (3 perguntas) → diagnóstico gratuito → proposta → fechamento ou follow-up.
 O diagnóstico é gratuito, **sem promessa**: é uma leitura do perfil (posicionamento, bio, constância, o que o visitante entende em 5 segundos) com 3 pontos de melhoria.
 
 **Mensagem inicial (direct), uma pergunta por vez:**
-1. "Oi, [nome]! Aqui é o [seu nome]. Vi seu DIAGNÓSTICO, obrigado. Pra eu olhar com cuidado: o que a sua empresa faz e que tipo de cliente você mais quer atrair?"
+1. "Oi, [nome]! Aqui é o [seu nome], do @AmauryGomes_. Vi seu DIAGNÓSTICO. É um diagnóstico do Instagram da sua empresa, gratuito. Uso o que você me responder só para isso, e se não quiser seguir é só avisar. Pra eu olhar com cuidado: o que a sua empresa faz e que tipo de cliente você mais quer atrair?"
 2. Após a resposta: "Entendi. Hoje o Instagram da empresa está parado, irregular ou ativo? Me manda o @ pra eu dar uma olhada."
-3. Após o @: "Perfeito. Eu olho e te devolvo 3 pontos, em áudio de até 5 minutos ou numa conversa de 20 minutos, o que for melhor pra você. É gratuito e sem compromisso; é uma leitura do perfil, não uma promessa de resultado. Qual prefere?"
-Follow-up de quem sumiu (3 a 4 toques em ~7 dias, cada um com valor novo): (1) "Ficou alguma dúvida?"; (2) um carrossel relevante ao caso dele; (3) uma objeção comum e como ela é tratada; (4) encerramento gentil. Depois, parar. Ao falar de preço: contexto e escopo antes do número; sempre duas opções de próximo passo.
-Resposta automática só com o tom aprovado por você; no começo, responda à mão.
+3. Após o @: "Perfeito. Eu olho e te devolvo 3 pontos, em áudio de até 5 minutos ou numa conversa de 20 minutos, o que for melhor pra você. É gratuito e sem compromisso; é uma leitura do perfil, não uma promessa de resultado. Te devolvo em [prazo real de resposta]. Depois, se fizer sentido, te conto como funciona a gestão, e pode haver uma proposta paga; sem obrigação nenhuma. Qual prefere?"
+Dados: pedir só o mínimo (nome, @, ramo, situação do perfil). Nunca pedir senha, acesso à conta, faturamento, CPF, dados bancários ou dado de terceiros. Se pedir print de Insights, pedir só o necessário e dizer para quê.
+
+**Follow-up de quem sumiu: no máximo 3 toques em até 7 dias**, com espaço crescente entre eles, cada um com valor novo e uma saída explícita:
+1. (dia 2) Um carrossel ou conteúdo relevante ao caso dele, mais: "Se não for o momento, é só me dizer que eu paro."
+2. (dia 4 ou 5) Uma objeção comum e como ela é tratada, mais: "É só me dizer que eu paro."
+3. (dia 7) Encerramento gentil, com a porta aberta e a saída explícita: "Se quiser retomar, é só chamar. Se preferir que eu pare, me diga."
+Depois do 3º toque, ou após qualquer "não", parar e não retomar com a mesma pessoa por um bom tempo. Variar o texto entre pessoas e responder à mão no início (mensagem igual para muita gente pode ser lida como spam). Sem bot não oficial nem automação por login e senha. Janela de resposta e regras de automação da Meta: conferir no texto vigente antes de automatizar.
+Ao falar de preço: contexto e escopo antes do número; sempre duas opções de próximo passo.
+Resposta automática só com o tom aprovado por você; no começo, responda à mão. Nada de DM em massa para quem não interagiu nem lista de perfis raspados.
+Guardar as conversas em local controlado (nada no repositório), apagar o que não for necessário e atender pedido de exclusão.
 
 ---
 
@@ -211,8 +225,19 @@ Calcule a **mediana** (não a média) de alcance, retenção nos 3 s, salvamento
 6. **Dados do perfil para o diagnóstico (seção 1):** alcance de 90 dias, público (idade, cidade), comentários dos últimos posts e origem do crescimento dos 31 mil. Com esses dados eu ajusto a meta de alcance.
 7. **Quem diagrama os carrosséis** (designer da agência ou você) e quem agenda a publicação (com sua aprovação).
 8. **Nome do negócio** e marca visual (hoje está a definir); e o que NÃO falar (assuntos proibidos).
-9. **Faixas de preço:** quer manter o placeholder neste arquivo público ou retirar.
-10. **Aprovar a opção de bio** (A, B ou C) e o primeiro Reel (dia 1).
+9. **Preço:** definido só em privado, fora deste repositório (a coluna de preço foi removida na versão 1.1).
+10. **Primeiro Reel (dia 1):** aprovar o roteiro. (Decididas: bio C, dia 1 = 04/01/2027, subnicho dono de empresa de serviços.)
+
+**Itens que ainda dependem do usuário (apontados pelo Revisor, versão 1.1):**
+- **CNPJ/MEI e nome do negócio:** existe CNPJ ou MEI? Identificar o fornecedor (nome, CNPJ se houver, canal de contato) no link da bio e no destaque "Diagnóstico".
+- **Política de privacidade curta** no destino do link (WhatsApp ou formulário) ou no destaque "Diagnóstico"; o aviso de dados já está na mensagem 1 do direct.
+- **Designer externo:** haverá termo de cessão/licença por escrito? Fontes, ícones e templates com licença comercial.
+- **Música dos Reels:** qual biblioteca licenciada, ou sem música? Guardar prova da licença.
+- **Parceria, afiliado ou permuta:** haverá? Se sim, identificar como publicidade/parceria; não indicar como recomendação neutra.
+- **Escopo, frequência da sessão do cliente e teto de clientes:** fechar antes das peças dos dias 12 e 26. **Peças 12 e 26: só publicar depois de fechar escopo e teto.**
+- **Auditoria da origem dos 31 mil seguidores** (Insights): libera ou não o uso do número em qualquer peça (dia 14).
+- **Diagnóstico gratuito:** confirmar que é realmente gratuito e executável (prazo de resposta definido) antes de a bio C ir ao ar.
+- **Advogado/contador:** termo de autorização de cliente, contrato de prestação e política de privacidade antes do primeiro cliente.
 
 ---
 
