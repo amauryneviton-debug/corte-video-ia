@@ -83,3 +83,6 @@ Se algum campo estiver vazio, o agente deve **perguntar uma vez** ao usuário e 
 - A loja **autorizou** o uso do nome, das fotos e do estoque nos anúncios (informado pelo usuário). Deixar claro quem vende (loja ou consignação do usuário).
 - Assuntos proibidos: nenhum informado. Concorrentes que não podem ser citados: nenhum informado.
 - Setor regulamentado: pendente de confirmar (documentação de transferência, regras de anúncio de veículos e de crédito).
+
+## Política confirmada pelo usuário (18/12/2026)
+- O cliente pode levar o mecânico dele para avaliar o carro antes de fechar. Pode ser usado em conteúdo (vídeo 6 do lote 02).
