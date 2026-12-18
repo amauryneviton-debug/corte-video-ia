@@ -18,7 +18,7 @@ Se algum campo estiver vazio, o agente deve **perguntar uma vez** ao usuário e 
 - Produto ou serviço principal: pendente (formato, entregáveis, preço)
 - Ticket médio (R$) e margem: pendente
 - Cidade / região de atuação: pendente (presencial, online, Brasil todo?)
-- Instagram: **@maurigomes_** (grafia a confirmar: o usuário ditou em voz). Perfil existente com **cerca de 31 mil seguidores**, hoje parado; o usuário quer **retomar as postagens**.
+- Instagram: **@AmauryGomes_** (grafia digitada pelo usuário; o Instagram não diferencia maiúsculas; antes o usuário tinha ditado "@maurigomes_"). **Atenção:** é quase igual ao do outro negócio (@amaurygomez_, com **z**). Conferir sempre qual conta está logada antes de conectar ou publicar. Perfil existente com **cerca de 31 mil seguidores**, hoje parado; o usuário quer **retomar as postagens**.
 - Site, WhatsApp e outros canais: pendente. **Não gravar número de telefone neste repositório (público).**
 
 ## Ponto de partida

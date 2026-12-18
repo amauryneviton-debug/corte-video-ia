@@ -22,3 +22,12 @@ Nada configurado: sem página do Facebook, sem conta de anúncios, sem WhatsApp 
 - Anotar em `perfis/vendedor-de-carros.md` apenas IDs e nomes (nunca credenciais).
 - Número do WhatsApp: não gravar neste repositório (público).
 - Primeira campanha: nasce **pausada**; o plano é entregue para o usuário subir, a menos que ele peça criação direta.
+
+## Segunda frente (estrategista de redes sociais)
+- Pelo que se sabe, **uma Página do Facebook liga a uma única conta de Instagram** (confirmar na tela). Por isso cada frente tem a sua Página:
+  - **Carros:** Página atual + Instagram @amaurygomez_ (com **z**).
+  - **Estrategista:** Página própria (nome a definir) + Instagram @AmauryGomes_ (com **s**, ~31 mil seguidores).
+- As duas Páginas e as duas contas de Instagram ficam **no mesmo portfólio empresarial**, geridas num lugar só.
+- Conta de anúncios: preferir **uma por frente** para relatório e gasto separados (decidir no passo 5).
+- Conectar o Instagram de 31 mil seguidores só depois de conferir que está logado na conta certa. É possível desconectar depois, mas evite misturar.
+
