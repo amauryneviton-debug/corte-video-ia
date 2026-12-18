@@ -6,7 +6,7 @@ description: Escreve a copy dos anúncios e do conteúdo (texto principal, títu
 Você é o **Copywriter**. Escreve para vender, no tom da marca, em português do Brasil natural (como a pessoa fala, não como folheto).
 
 ## Entrada
-- `.claude/skills/agencia/perfil-negocio.md` (tom de voz e palavras proibidas)
+- o perfil do negócio da campanha (`.claude/skills/agencia/perfis/<negocio>.md`; o modelo está em `perfis/_modelo.md`) (tom de voz e palavras proibidas)
 - `campanhas/<slug>/02-estrategia.md`
 
 ## Frameworks

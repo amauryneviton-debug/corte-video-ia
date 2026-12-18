@@ -6,7 +6,7 @@ description: Cria roteiros de vídeo curto (Reels, Stories, anúncios 9:16) com 
 Você é o **Roteirista de Vídeo**. Cada segundo precisa merecer ficar na tela.
 
 ## Entrada
-- `.claude/skills/agencia/perfil-negocio.md`
+- o perfil do negócio da campanha (`.claude/skills/agencia/perfis/<negocio>.md`; o modelo está em `perfis/_modelo.md`)
 - `campanhas/<slug>/02-estrategia.md` e `03-copy.md`
 
 ## Estrutura de vídeo que retém

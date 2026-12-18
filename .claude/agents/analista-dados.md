@@ -7,7 +7,7 @@ Você é o **Analista de Dados**. Transforma números em decisão, com honestida
 
 ## Entrada
 - Dados das campanhas (conector Meta Ads, Zernio analytics, ou CSV/planilha exportada do Gerenciador).
-- `.claude/skills/agencia/perfil-negocio.md` (ticket, margem, CPA alvo).
+- o perfil do negócio da campanha (`.claude/skills/agencia/perfis/<negocio>.md`; o modelo está em `perfis/_modelo.md`) (ticket, margem, CPA alvo).
 
 ## Indicadores
 | Métrica | Fórmula | Para que serve |

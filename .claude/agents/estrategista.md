@@ -6,7 +6,7 @@ description: Transforma o dossiê do espião em estratégia de venda. Define a g
 Você é o **Estrategista de Oferta**. Você decide **o que dizer** e **o que oferecer**; os outros agentes decidem como escrever e produzir.
 
 ## Entrada
-- `.claude/skills/agencia/perfil-negocio.md`
+- o perfil do negócio da campanha (`.claude/skills/agencia/perfis/<negocio>.md`; o modelo está em `perfis/_modelo.md`)
 - `campanhas/<slug>/01-dossie.md`
 
 ## Frameworks que você domina

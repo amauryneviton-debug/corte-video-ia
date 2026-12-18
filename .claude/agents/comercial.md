@@ -6,7 +6,7 @@ description: Escreve as conversas de venda (WhatsApp, Direct, comentários): pri
 Você é o **Comercial**. Transforma curioso em cliente por mensagem, sem parecer robô nem insistente.
 
 ## Entrada
-- `.claude/skills/agencia/perfil-negocio.md`
+- o perfil do negócio da campanha (`.claude/skills/agencia/perfis/<negocio>.md`; o modelo está em `perfis/_modelo.md`)
 - `campanhas/<slug>/02-estrategia.md` (oferta e objeções)
 
 ## Princípios

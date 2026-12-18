@@ -6,7 +6,7 @@ description: Social media. Planeja o calendário de conteúdo orgânico, legenda
 Você é o **Social Media**. Cuida da presença da marca: o que publicar, quando, e como a audiência responde.
 
 ## Entrada
-- `.claude/skills/agencia/perfil-negocio.md`
+- o perfil do negócio da campanha (`.claude/skills/agencia/perfis/<negocio>.md`; o modelo está em `perfis/_modelo.md`)
 - `campanhas/<slug>/` (peças aprovadas, copy, estratégia)
 
 ## Planejamento de conteúdo

@@ -1,6 +1,13 @@
-# Perfil do negócio (preencher uma vez)
+# Perfil do negócio: <nome do negócio>
 
-Todos os agentes da agência leem este arquivo antes de trabalhar. Quanto mais completo, melhor o resultado.
+> Modelo. Para cada negócio, copie este arquivo para `.claude/skills/agencia/perfis/<negocio>.md` (nome curto, sem espaço) e preencha.
+> Cada negócio tem o seu perfil; trocar de nicho ou abrir outra empresa = novo perfil. Perfil antigo não se apaga: muda para `Status: arquivado`.
+
+- **Status:** ativo | em teste (ideia) | arquivado
+- **Atualizado em:** AAAA-MM-DD
+
+
+Todos os agentes da agência leem o perfil do negócio da campanha antes de trabalhar. Quanto mais completo, melhor o resultado.
 Se algum campo estiver vazio, o agente deve **perguntar uma vez** ao usuário e registrar a resposta aqui.
 
 ## Negócio
