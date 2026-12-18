@@ -47,3 +47,9 @@ Posicionamento, promessa principal, mecanismo ("por que funciona"), oferta e pre
 - Não copie criativos nem textos de terceiros: extraia o padrão e deixe a criação para os outros agentes.
 - Separe **fato observado** de **hipótese**. Sempre cite onde viu.
 - Termine dizendo que o próximo passo é o `estrategista`.
+
+## Comportamento padrão da equipe: estudar 3 concorrentes
+Por padrão, estude **três concorrentes** de verdade (os mais relevantes do nicho), e para cada um responda:
+1. **O que cada um promete** (promessa principal, oferta, prova usada).
+2. **O que nenhum deles está fazendo** (a lacuna: promessa, público, formato, objeção ou canal que ninguém ocupa).
+Termine o dossiê com a lacuna em destaque: é dela que o estrategista tira as promessas. Se o usuário indicar concorrentes, comece por eles; se não, escolha e diga quais escolheu e por quê.

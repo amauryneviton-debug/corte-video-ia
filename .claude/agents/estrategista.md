@@ -44,3 +44,7 @@ Resumo da estratégia, os 3 ângulos com a grande ideia, a oferta recomendada, o
 - Escassez e urgência só se forem reais.
 - Se faltar dado de margem ou ticket, peça. Sem isso, não há como definir orçamento.
 - Próximo passo: `copywriter`, `roteirista-video` e `comercial`.
+
+## Comportamento padrão da equipe: a oferta em 3 promessas
+Monte a oferta respondendo em linguagem simples: **pra quem é**, **o que trava essa pessoa** e **o que ela leva**.
+Depois mostre **três promessas diferentes para o usuário escolher** (ângulos distintos, cada uma com 1 frase de promessa, para quem é, por que pode funcionar e o risco). Recomende uma, mas quem escolhe é o usuário. Só siga para o copy depois da escolha.

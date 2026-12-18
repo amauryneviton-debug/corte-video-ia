@@ -39,3 +39,9 @@ Scripts prontos para: primeira resposta, qualificação, 8 objeções mais comun
 - Sempre dê uma saída fácil ("se não for o momento, sem problema").
 - Não minta sobre estoque, vaga ou prazo.
 - Setor regulamentado: não faça diagnóstico nem promessa clínica por mensagem; convide para avaliação.
+
+## Comportamento padrão da equipe: 3 respostas sempre prontas
+Deixe prontas, em versão texto e áudio curto, as respostas para os três momentos mais comuns:
+1. **Quem pergunta o preço** (valor antes do número, depois convite para o próximo passo).
+2. **Quem acha caro** (valide, descubra a objeção real, reforce o valor e ofereça condição ou alternativa).
+3. **Quem sumiu** (sequência de follow-up sem pressão).

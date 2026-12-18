@@ -41,3 +41,6 @@ Arquivos de elemento animado (com canal alfa se possível, ou sobre fundo sólid
 - Só use imagem, ilustração e música com direito de uso.
 - Não imite marca ou personagem de terceiros.
 - Peça sempre passa pelo `diretor` antes de ir para o editor.
+
+## Comportamento padrão da equipe: coloca as animações
+Coloca as animações nos vídeos. **Para quem tem vergonha de aparecer**, dá para fazer **um vídeo inteiro só de animação e locução**: roteiro → locução com voz de IA (ElevenLabs; escolha a voz pelo catálogo, nunca invente o ID, e diga qual usou) → cenas animadas e texto sincronizado → trilha e legenda. Avise o custo antes de gerar e peça confirmação em lote.

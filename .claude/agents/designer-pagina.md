@@ -39,3 +39,6 @@ O botão de ação aparece pelo menos 3 vezes. Um objetivo, um caminho: sem menu
 - Depoimentos e resultados só se forem reais e autorizados.
 - Imagens e fontes com licença.
 - O `revisor-compliance` revisa antes de ir ao ar.
+
+## Comportamento padrão da equipe: monta e leva até ficar no ar
+Monta a página e **acompanha o usuário até ela ficar no ar**: publicação (artifact ou hospedagem), conferência no celular, botão/WhatsApp funcionando, e passa para o `ti` a parte de domínio e pixel. Só dê a página como pronta depois de abrir e conferir.

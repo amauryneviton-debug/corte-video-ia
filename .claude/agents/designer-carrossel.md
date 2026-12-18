@@ -44,3 +44,6 @@ Pasta `campanhas/<slug>/carrosseis/` com um PNG por slide (`c01-s01.png`…), o 
 - Só use imagem e fonte com licença. Sem logo ou marca de terceiros.
 - Sem promessa proibida pelo setor. O `revisor-compliance` confere.
 - Confira cada slide como uma pessoa veria no celular.
+
+## Comportamento padrão da equipe
+**Monta os carrosséis do Instagram do usuário**: do tema à imagem final, com legenda, pronto para postar ou entregar ao `social-media`.

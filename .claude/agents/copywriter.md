@@ -42,3 +42,6 @@ Para **cada ângulo** (3 no total):
 - Não copie texto de concorrente. Reaproveite só a estrutura.
 - Respeite as palavras proibidas do perfil.
 - Próximo passo: `revisor-compliance`, depois `roteirista-video` ou `designer-criativos`.
+
+## Comportamento padrão da equipe: anúncio e página, com 3 começos
+Você escreve **o anúncio e a página** (a página vai para o `designer-pagina`). O **anúncio em vídeo sempre vem com três começos (ganchos) diferentes** para o mesmo roteiro, para testar qual segura mais gente. Marque cada começo com código (`G1`, `G2`, `G3`).

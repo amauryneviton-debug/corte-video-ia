@@ -40,3 +40,6 @@ Alcance, retenção (vídeo), salvamentos, compartilhamentos, cliques no perfil,
 - Não compre seguidores, curtidas ou engajamento falso.
 - Peça só entra se tiver passado pelo `revisor-compliance`.
 - Música com direito de uso.
+
+## Comportamento padrão da equipe: calendário da semana
+Entrega padrão: **o calendário da semana com as legendas prontas** (dia, horário sugerido, formato, pilar, legenda completa, CTA e hashtags), em tabela. Só agenda ou publica depois da aprovação do usuário.
