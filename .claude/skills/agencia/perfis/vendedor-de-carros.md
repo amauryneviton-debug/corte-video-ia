@@ -1,75 +1,79 @@
-# Perfil do negócio: Vendedor de carros
+# Perfil do negócio: Vendedor de carros (Auto Astral Automóveis, Itaboraí)
 
 - **Status:** ativo
 - **Atualizado em:** 2026-12-18
-- **Preenchimento:** rodadas 1 e 2 de 3 concluídas (negócio, cliente, oferta e prova). Falta: marca, meta de campanha e restrições finais.
+- **Preenchimento:** 3 rodadas concluídas. Pendentes: confirmar orçamento diário, logo/cores/fonte em arquivo, depoimentos e dados reais de conversão.
 
 Todos os agentes da agência leem o perfil do negócio da campanha antes de trabalhar. Quanto mais completo, melhor o resultado.
 Se algum campo estiver vazio, o agente deve **perguntar uma vez** ao usuário e registrar a resposta aqui.
 
 ## Negócio
-- Nome: Vendedor de carros, que representa a loja **Astral Automóveis** (grafia exata a confirmar: o usuário disse "Alto Astral Automóveis, Alto com U", provavelmente "Auto Astral")
-- Nicho / mercado: venda de carros (veículos novos e usados, conforme o estoque)
-- Produto ou serviço principal: venda de carros **de todas as faixas de preço, sem limite**; marca, modelo e ano variam
-- Como vende:
-  - pela **loja** (estoque da loja que representa);
-  - **consignação** (carros do próprio usuário);
-  - **vendas particulares**; atende os dois casos.
-- Ticket médio (R$): varia muito conforme ano, modelo e marca (sem faixa fixa)
+- Nome: Vendedor de carros, que representa a loja **Auto Astral Automóveis Itaboraí** (grafia conforme o título do site da loja)
+- Nicho / mercado: venda de carros (usados e 0 km, conforme o estoque)
+- Produto ou serviço principal: venda de carros **de todas as faixas de preço, sem limite**
+- Como vende: pela **loja** (estoque da loja que representa), por **consignação** (carros do próprio usuário) e em **vendas particulares**
+- Ticket médio (R$): varia muito conforme ano, modelo e marca. Ver estoque abaixo.
 - Margem de lucro: **comissão de 1% do valor do carro vendido**
 - Cidade / região de atuação: Itaboraí, Rio de Janeiro (atende a cidade toda)
-- Site, Instagram e WhatsApp:
-  - Instagram do usuário (vira o do negócio): @amaurygomez_
-  - Loja: tem site com **estoque atualizado** e perfil no Instagram (links pendentes: o agente consulta o site para ver o estoque real)
-  - WhatsApp: WhatsApp Business do usuário. **Número não gravado aqui** (repositório público); o agente pede o número ao usuário quando precisar montar link ou anúncio. O DDD é 11 porque o usuário morou em São Paulo, mas hoje o número funciona no Rio.
-- Tempo de mercado: a loja tem **mais de 20 anos de mercado**
+- Tempo de mercado: a loja tem **mais de 20 anos** (informado pelo usuário; **não aparece no site**, confirmar antes de usar em anúncio)
+- Endereço da loja (do site): Avenida Vinte e Dois de Maio, nº 2608, Loja 01, Santo Expedito, Itaboraí, RJ. Horário (do site): segunda a sexta 8h às 19h; sábado 8h às 14h.
+- Site: https://autoastral.com.br/Veiculos (estoque atualizado)
+- Instagram do usuário (vira o do negócio): @amaurygomez_
+- Instagram da loja: @autoastralautomoveis. A loja também tem Facebook, YouTube e TikTok.
+- WhatsApp do usuário: WhatsApp Business, **número não gravado aqui** (repositório público); o agente pede o número quando precisar montar link ou anúncio. O número tem DDD 11 porque o usuário morou em São Paulo; hoje funciona no Rio. A loja usa números com DDD 21 no site. Recomendação a avaliar: usar número com DDD local nos anúncios, por confiança.
 
-## Cálculo de equilíbrio (provisório, hipótese a validar)
-- Ganho por venda = 1% do valor do carro. Exemplos: R$ 40.000 → R$ 400; R$ 80.000 → R$ 800; R$ 120.000 → R$ 1.200.
-- Esse ganho é o **teto absoluto** de custo para conseguir uma venda. Na prática o gasto com anúncio precisa ser uma fração dele.
-- O usuário não sabe a taxa de contatos que viram venda: não há regra fixa, e "quanto mais atende, mais chance de vender". **Vamos medir** (contatos → visitas → vendas) desde a primeira campanha.
-- Referência de planejamento, só enquanto não há dado real: com comissão de R$ 600 e, por exemplo, 2% dos contatos virando venda, o ponto de equilíbrio fica perto de R$ 12 por contato. Gastar bem abaixo disso (cerca de metade ou menos) deixa margem. **Hipótese, não resultado.**
-- Recomendação para o gestor: separar campanhas por **faixa de preço** (por exemplo: até R$ 40 mil, R$ 40 a 80 mil, acima de R$ 80 mil), porque a comissão e o custo aceitável mudam em cada faixa.
+## Estoque da loja (retrato do site em 2026-12-18)
+- 51 veículos listados; 50 com preço e 1 "sob consulta".
+- Faixa: carros de **R$ 48.900** (Ford Focus 2014/2015) a **R$ 289.900** (GWM Tank 300 2025/2026). Há também 1 moto (Dafra Cruisym, R$ 19.900).
+- Preço médio do estoque: cerca de **R$ 113 mil** (estimativa feita sobre a listagem). Preço médio do que mais vende pode ser menor: a confirmar com o usuário.
+- Marcas com mais anúncios: Chevrolet (9), Fiat (7), Jeep (7), Volkswagen (6), Toyota (4), Ford (3), Hyundai (3). Modelo mais frequente: Onix (6). Há 9 veículos 0 km.
+- O estoque muda: o agente consulta o site antes de montar qualquer anúncio e **nunca anuncia carro já vendido**.
+- O site **não informa** garantia, aceite de troca, laudo/vistoria, anos de mercado nem condições de financiamento (só há ficha de financiamento). Essas informações precisam vir do usuário e entrar nas peças e na página.
+
+## Meta e cálculo de equilíbrio (hipóteses, não resultados)
+- **Meta inicial: vender 30 carros por mês** (usuário). Falta saber quantos vende hoje por mês, para separar o que é da mídia e o que já vem do orgânico, da loja e do boca a boca.
+- Comissão por venda = 1% do valor. Exemplos: carro de R$ 60.000 → R$ 600; R$ 80.000 → R$ 800; R$ 113.000 → R$ 1.130; R$ 150.000 → R$ 1.500.
+- Cenário conservador de planejamento: comissão média de ~R$ 800 por venda → 30 vendas ≈ **R$ 24 mil de comissão por mês**.
+- Não há taxa conhecida de contato que vira venda ("quanto mais atende, mais chance de vender"). Hipótese de trabalho para planejar: de 100 conversas, de 2 a 4 viram venda. **A medir desde a primeira campanha** (contatos → agendamentos → visitas → vendas).
+- Com essa hipótese, 30 vendas pedem da ordem de 750 a 1.500 conversas por mês via mídia. O custo por conversa aceitável fica abaixo de cerca de R$ 8 (alerta em R$ 15), para o gasto ficar bem abaixo da comissão.
+
+## Orçamento diário (PROPOSTA do gestor, aguardando confirmação do usuário)
+- **Fase 1, teste de 14 dias: R$ 70 por dia** (≈ R$ 980 no total, o valor de uma comissão média). Objetivo: medir custo por conversa, taxa de agendamento e de visita. Sem meta de volume ainda.
+- **Fase 2, ajuste:** se o custo por conversa e a conversão confirmarem, subir 20% a cada 48–72 h, com **teto sugerido de R$ 150 por dia** até haver resultado real de vendas.
+- **Fase 3, rumo à meta de 30 carros:** só com dados reais; a faixa provável é maior (da ordem de R$ 150 a R$ 250 por dia, a validar).
+- **Nada disso está aprovado.** O teto diário só vale depois que o usuário confirmar o número. Até lá o gestor não cria nem sobe campanha.
 
 ## Cliente ideal
 - Quem é: homens e mulheres que precisam **comprar o primeiro carro** ou **trocar o carro que já têm**
-- O que pesa na decisão: preço do carro, valor da parcela, procedência e confiança (tudo pesa)
+- O que pesa na decisão: preço do carro, valor da parcela, procedência e confiança
 - Maior dor ou desejo: conseguir o carro com parcela e entrada que cabem, com segurança na compra (a refinar)
 - O que já tentou e não funcionou: pendente
-- Objeções comuns:
-  - "tá caro";
-  - "tenho medo de golpe";
-  - documentação;
-  - score baixo e nome negativado;
-  - aprovação do financiamento.
+- Objeções comuns: "tá caro"; medo de golpe; documentação; score baixo e nome negativado; aprovação do financiamento
 
 ## Oferta
 - Oferta principal: venda de carros com **financiamento**, **entrada facilitada** e **aceita carro na troca**
-- Garantia, bônus, condições de pagamento: financiamento, entrada facilitada e troca confirmados; garantia, bônus e prazos ainda pendentes (por exemplo: garantia do carro, revisão, transferência inclusa)
-- Prova disponível:
-  - **loja com mais de 20 anos de mercado**;
-  - site com estoque atualizado e perfil no Instagram da loja;
-  - depoimentos, carros vendidos e resultados: pendentes
+- Garantia, bônus, condições de pagamento: garantia do carro, revisão, transferência inclusa e prazos ainda pendentes
+- Prova disponível: loja com mais de 20 anos (confirmar), site com estoque atualizado, Instagram da loja. Depoimentos, carros vendidos e avaliações: pendentes (não aparecem no site)
 - Ideias de prova a levantar com a loja: laudo cautelar, vistoria, documentação conferida, histórico do veículo, vídeo do carro, avaliações de clientes
 - Origem dos carros: estoque da loja + consignação do próprio usuário
 
 ## Marca e voz
-- Tom de voz: pendente
+- **Tom de voz:** profissional, técnico, amigável, acolhedor, **direto, próximo e sério**.
 - Palavras que a marca USA: pendente
-- Palavras que a marca NUNCA usa: pendente
-- Cores, fonte e logo: pendente (podem ser tiradas do site e do Instagram da loja, com autorização)
+- Palavras que a marca NUNCA usa: pendente (ver restrições de financiamento)
+- Logo, cores e fonte: **a loja tem definidos e o usuário autorizou aproveitar**. O logo está no site (`/Content/images/logo.png`); as cores e a fonte ainda precisam ser extraídas ou enviadas pelo usuário em arquivo.
 
 ## Meta de campanha
-- Objetivo: pendente (sugestão a validar: **mensagens no WhatsApp**, por ser venda local de alto valor)
-- Custo por resultado máximo aceitável (CPA, R$): pendente
-- Orçamento diário **máximo** que os agentes podem sugerir (R$): pendente
+- Objetivo: **mensagens no WhatsApp, visitas à loja e agendamentos**
+- Meta de negócio: **30 carros vendidos por mês** (inicialmente)
+- Custo por resultado máximo aceitável: ver cálculo acima (referência: até ~R$ 8 por conversa, alerta em R$ 15; a validar com dados reais)
+- Orçamento diário: **delegado ao gestor, que fez a proposta acima; o usuário precisa confirmar o teto**
 - Conta de anúncios (ID) e perfil/página conectados: pendente
 
-## Restrições (já conhecidas)
-- Financiamento e crédito: **nunca prometer aprovação garantida nem "limpar o nome"**. Score baixo e negativação podem ser tratados como "análise de crédito", nunca como garantia.
+## Restrições
+- Financiamento e crédito: **nunca prometer aprovação garantida nem "limpar o nome"**. Score baixo e negativação podem ser tratados como "análise de crédito".
 - Ao mostrar valor de parcela, informar as condições (entrada, número de parcelas e, quando aplicável, juros/custo do financiamento), conforme o CDC.
-- Os dados do carro (preço, ano, quilometragem, condição) devem ser **reais e atualizados**; não anunciar carro já vendido.
-- Autorização da loja para usar nome, fotos e estoque em anúncios; deixar claro quem vende (loja ou consignação do usuário).
-- Setor regulamentado: pendente de confirmar (documentação de transferência, regras de anúncio de veículos e de crédito)
-- Assuntos proibidos: pendente
-- Concorrentes que NÃO devem ser citados nominalmente: pendente
+- Dados do carro (preço, ano, quilometragem, condição) **reais e atualizados**; não anunciar carro já vendido.
+- A loja **autorizou** o uso do nome, das fotos e do estoque nos anúncios (informado pelo usuário). Deixar claro quem vende (loja ou consignação do usuário).
+- Assuntos proibidos: nenhum informado. Concorrentes que não podem ser citados: nenhum informado.
+- Setor regulamentado: pendente de confirmar (documentação de transferência, regras de anúncio de veículos e de crédito).
