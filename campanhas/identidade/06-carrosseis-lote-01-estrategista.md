@@ -1,10 +1,12 @@
 # 06. Carrosséis, lote 01 (@AmauryGomes_)
 
+> v1.1 ajustes do Revisor (arquivo 07 aplicado em C1 a C5; C2 agora com 9 slides). Nos cartões diagramados, o usuário escolheu o @amaurygomez_ (com z) no cabeçalho.
+
 Data: 2026-12-18. Autor: Copywriter. Base: plano 04 (v1.1), relatório 03, conhecimento de copy e Instagram.
 Status: rascunho de texto para diagramação e aprovação do usuário. Nada foi publicado.
 
 ## Como ler
-- Cada carrossel tem 8 slides. Cada slide tem no máximo 25 palavras e uma ideia.
+- Cada carrossel tem 8 slides (exceto o C2, com 9). Cada slide tem no máximo 25 palavras e uma ideia.
 - Slide 1 = capa (gancho). Último slide = CTA único de engajamento. O penúltimo é o slide de resumo/teste, o que as pessoas costumam salvar.
 - Códigos para rastrear desempenho: `C1` a `C5` (carrossel), `-CAPA`, `-ALT1`, `-ALT2` (capas de teste). Exemplo: `C1-ALT2`.
 - Tema e público: úteis para qualquer pessoa que vende ou tem negócio, sem depender de assunto de Instagram. Nada de oferta, nada de "diagnóstico" nos slides (a venda fica na bio e nos Reels do trilho de venda).
@@ -33,9 +35,9 @@ Como o dono quer postar os carrosséis antes de gravar os Reels, a ordem de publ
 **Slides**
 - Slide 1 (capa): As 4 perguntas que seu perfil responde em segundos
 - Slide 2: Antes de chamar você, quem visita seu perfil faz quatro perguntas. Quase sem perceber. Sem resposta, a pessoa pode seguir em frente.
-- Slide 3: Pergunta 1: quem é você e o que faz? Se a bio exige adivinhação, a pessoa não adivinha. Diga em uma frase simples.
+- Slide 3: Pergunta 1: quem é você e o que faz? Se a bio exige adivinhação, a pessoa dificilmente adivinha. Diga em uma frase simples.
 - Slide 4: Pergunta 2: isso é para mim? Fale de quem você atende, não só do que você vende. A pessoa precisa se reconhecer.
-- Slide 5: Pergunta 3: posso confiar? Trabalho de verdade ajuda: bastidor, etapas, um projeto explicado com calma. Frase pronta não convence.
+- Slide 5: Pergunta 3: posso confiar? Trabalho de verdade ajuda: bastidor, etapas, um projeto explicado com calma. Frase pronta costuma não convencer.
 - Slide 6: Pergunta 4: e agora, o que eu faço? Deixe um caminho claro, como mandar mensagem. Cinco opções soltas atrapalham.
 - Slide 7 (teste): Abra seu perfil como se fosse cliente novo. Em 10 segundos, dá para responder as quatro perguntas? Se não, ajuste uma por vez.
 - Slide 8 (CTA): Salve este carrossel e faça o teste no seu perfil hoje.
@@ -44,7 +46,7 @@ Como o dono quer postar os carrosséis antes de gravar os Reels, a ordem de publ
 Seu cliente provavelmente te pesquisa antes de responder sua proposta.
 O que ele encontra responde as 4 perguntas do carrossel?
 Salve e faça o teste de 10 segundos no seu perfil.
-Qual das quatro perguntas o seu perfil responde pior hoje?
+Salve para refazer o teste daqui a um mês.
 
 **Hashtags (4):** #perfilprofissional #instagramparanegocios #empreendedorismo #donodeempresa
 
@@ -67,20 +69,20 @@ Qual das quatro perguntas o seu perfil responde pior hoje?
 - Slide 4: Tema 3: a pergunta que o cliente faz. Responda uma por post, com a explicação que você daria numa conversa.
 - Slide 5: Tema 4: o mito do seu setor. Aquilo que as pessoas acreditam e que, na prática, funciona diferente.
 - Slide 6: Tema 5: como escolher bem. O que o cliente deveria perguntar antes de contratar, seja com você ou com outra empresa.
-- Slide 7: Tema 6: uma decisão sua. Algo que você mudou na forma de trabalhar e por quê. Tema 7: um aprendizado da semana.
-- Slide 8 (CTA): Salve este carrossel para a próxima vez que faltar assunto.
+- Slide 7: Tema 6: uma decisão sua. Algo que você mudou na forma de trabalhar e por quê.
+- Slide 8: Tema 7: um aprendizado da semana.
+- Slide 9 (CTA): Salve este carrossel para a próxima vez que faltar assunto.
 
 **Legenda**
 Falta de assunto costuma ser falta de olhar para o próprio dia.
 Esses 7 temas saem do que você já faz, sem falar de produto nem de preço.
 Salve para escolher um por semana.
-Qual desses você já tem história para contar?
 
 **Hashtags (4):** #conteudoparaempresas #marketingdeconteudo #instagramparanegocios #empreendedorismo
 
 **Objeções que quebra:** "não tenho o que falar" (7 pontos de partida); "só posso postar quando tenho promoção" (conteúdo sem venda direta); "não quero entregar meu segredo" (os temas são de bastidor e critério, não de fórmula).
 
-**Nota de diagramação:** o slide 7 junta os temas 6 e 7 para manter os 8 slides e o limite de palavras. Se o designer preferir um tema por slide, vira um carrossel de 9 slides (adicionar um slide só para o tema 7).
+**Nota de diagramação:** versão com um tema por slide, total de 9 slides (temas 6 e 7 em slides separados).
 
 ---
 
@@ -103,7 +105,7 @@ Qual desses você já tem história para contar?
 - Slide 8 (CTA): Comente a pergunta que mais se repete no seu negócio.
 
 **Legenda**
-A dúvida do cliente é o melhor assunto: ele já provou que importa.
+A dúvida do cliente é um ótimo assunto: ele já provou que importa.
 Anote por uma semana o que mais te perguntam e transforme cada uma em um post.
 Para não expor o cliente: reescreva a pergunta, não copie a conversa.
 Qual é a pergunta que você mais responde no seu negócio?
@@ -127,18 +129,17 @@ Qual é a pergunta que você mais responde no seu negócio?
 **Slides**
 - Slide 1 (capa): Checklist: seu perfil passa confiança em 5 segundos?
 - Slide 2: Abra seu perfil em outro celular, como visitante. Marque cada item abaixo. O que ficar sem marca é o primeiro ajuste.
-- Slide 3: Item 1: nome, foto e @ fáceis de reconhecer. Se a pessoa não tem certeza de que é a empresa certa, desconfia.
+- Slide 3: Item 1: nome, foto e @ fáceis de reconhecer. Se a pessoa não tem certeza de que é a empresa certa, pode desconfiar.
 - Slide 4: Item 2: a bio diz o que você faz e para quem. Em poucas linhas, sem slogan genérico.
 - Slide 5: Item 3: os posts fixados e os destaques mostram trabalho real. Bastidor, etapas, respostas às dúvidas mais comuns.
-- Slide 6: Item 4: tem sinal de vida. Uma publicação recente já mostra que a empresa está funcionando e atende.
+- Slide 6: Item 4: tem sinal de vida. Uma publicação recente pode mostrar que a empresa está funcionando e atende.
 - Slide 7: Item 5: existe um caminho claro para falar com você, com link ou botão que funciona. Teste você mesmo.
 - Slide 8 (CTA): Salve este checklist e confira seu perfil hoje.
 
 **Legenda**
-Um perfil confuso custa conversa antes mesmo de ela começar.
-Este checklist leva 5 minutos e não pede nenhum vídeo.
-Salve para refazer o teste a cada mês.
-Quantos itens o seu perfil já marca?
+Um perfil confuso pode custar conversa antes mesmo de ela começar.
+Este checklist costuma levar uns 5 minutos e não pede vídeo.
+Salve para refazer o teste de 5 itens a cada mês.
 
 **Hashtags (4):** #perfilprofissional #instagramparaempresas #donodeempresa #empreendedorismo
 
@@ -148,31 +149,30 @@ Quantos itens o seu perfil já marca?
 
 ---
 
-## C5. 5 erros de quem vende por mensagem e o que fazer no lugar
+## C5. 5 erros comuns de quem vende por mensagem e o que fazer no lugar
 
-**Capa (C5-CAPA):** 5 erros de quem vende por mensagem e o que fazer no lugar
+**Capa (C5-CAPA):** 5 erros comuns de quem vende por mensagem e o que fazer no lugar
 
 **Capas alternativas para teste**
-- C5-ALT1: Você vende por WhatsApp? Estes 5 erros afastam o cliente
+- C5-ALT1: Você vende por WhatsApp? Estes 5 erros podem afastar o cliente
 - C5-ALT2: A conversa esfriou? Confira estes 5 erros comuns
 
 **Slides**
-- Slide 1 (capa): 5 erros de quem vende por mensagem e o que fazer no lugar
-- Slide 2: Erro 1: responder só com o preço. No lugar: pergunte o que a pessoa precisa e só depois fale de valor.
+- Slide 1 (capa): 5 erros comuns de quem vende por mensagem e o que fazer no lugar
+- Slide 2: Erro 1: responder só com o preço. No lugar: responda o valor e pergunte o que a pessoa precisa, para dar um preço certo.
 - Slide 3: Erro 2: mandar textão e portfólio inteiro logo de cara. No lugar: respostas curtas, uma ideia por mensagem, uma pergunta por vez.
 - Slide 4: Erro 3: demorar a responder e perder o assunto. No lugar: avise o prazo ("te respondo até as 17h") e cumpra.
 - Slide 5: Erro 4: terminar a conversa sem próximo passo. No lugar: sugira duas opções, como "prefere quinta de manhã ou sexta à tarde?"
-- Slide 6: Erro 5: insistir com a mesma mensagem para quem sumiu. No lugar: traga algo novo e deixe a saída clara.
+- Slide 6: Erro 5: insistir com quem já conversou com você e sumiu. No lugar: traga algo novo e deixe a saída clara.
 - Slide 7 (resumo): Pergunte, simplifique, avise prazo, combine o próximo passo e respeite o "não". Conversa boa não parece pressão.
 - Slide 8 (CTA): Compartilhe com quem vende por mensagem.
 
 **Legenda**
 Vender por mensagem é conversar, não despachar proposta.
-Os 5 erros do carrossel são comuns, e o ajuste costuma caber em uma mensagem.
+Os 5 erros do carrossel são comuns, e o ajuste costuma ser simples.
 Se alguém disser que não quer seguir, a resposta educada é parar.
-Qual desses erros você já viu (ou já cometeu)?
 
-**Hashtags (4):** #vendas #whatsappbusiness #atendimentoaocliente #empreendedorismo
+**Hashtags (4):** #vendas #vendaspormensagem #atendimentoaocliente #empreendedorismo
 
 **Objeções que quebra:** "perguntar antes do preço faz perder o cliente" (a pergunta ajuda a conversa a andar); "preciso insistir para vender" (insistir com valor novo e saída clara, e parar depois do "não"); "não sei o que responder quando somem" (um contato com algo novo, sem cobrança).
 
