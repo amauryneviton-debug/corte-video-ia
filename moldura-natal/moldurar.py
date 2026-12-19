@@ -8,9 +8,12 @@ Uso:  python3 moldurar.py foto1.jpg foto2.jpg ...  [-o pasta_saida] [--foco 0.4]
     pensado para não cortar rostos)
 """
 import argparse, json, os, sys
-from PIL import Image, ImageOps
+import io
+from PIL import Image, ImageOps, ImageCms
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
+SRGB = ImageCms.createProfile('sRGB')
+SRGB_BYTES = ImageCms.ImageCmsProfile(SRGB).tobytes()
 META = json.load(open(os.path.join(AQUI, "meta.json")))
 
 def cobrir(img, w, h, foco_x=0.5, foco_y=0.38):
@@ -21,7 +24,16 @@ def cobrir(img, w, h, foco_x=0.5, foco_y=0.38):
     return img.crop((x, y, x + w, y + h))
 
 def moldurar(caminho, saida, foco_y=0.38, png=False, foco_x=0.5):
-    foto = ImageOps.exif_transpose(Image.open(caminho)).convert("RGB")
+    foto = Image.open(caminho)
+    icc = foto.info.get("icc_profile")
+    foto = ImageOps.exif_transpose(foto)
+    if icc:  # iPhone grava em Display P3: converte para sRGB para não desbotar/amarelar
+        try:
+            origem = ImageCms.ImageCmsProfile(io.BytesIO(icc))
+            foto = ImageCms.profileToProfile(foto.convert("RGB"), origem, SRGB, renderingIntent=1, outputMode="RGB")
+        except Exception as e:
+            print("aviso: perfil de cor ignorado:", e)
+    foto = foto.convert("RGB")
     if foto.width > foto.height * 1.12: modo = "paisagem"
     elif foto.width < foto.height * 0.68: modo = "stories"   # fotos 9:16 (celular em pé)
     else: modo = "retrato"
@@ -36,9 +48,9 @@ def moldurar(caminho, saida, foco_y=0.38, png=False, foco_x=0.5):
     destino = os.path.join(saida, nome)
     if png:
         destino = destino[:-4] + ".png"
-        tela.convert("RGB").save(destino, dpi=(300, 300), compress_level=6)
+        tela.convert("RGB").save(destino, dpi=(300, 300), compress_level=6, icc_profile=SRGB_BYTES)
     else:
-        tela.convert("RGB").save(destino, quality=98, subsampling=0, dpi=(300, 300), optimize=True)
+        tela.convert("RGB").save(destino, quality=98, subsampling=0, dpi=(300, 300), optimize=True, icc_profile=SRGB_BYTES)
     return destino, modo
 
 if __name__ == "__main__":
