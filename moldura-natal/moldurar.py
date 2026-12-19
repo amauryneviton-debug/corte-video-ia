@@ -23,7 +23,7 @@ def cobrir(img, w, h, foco_x=0.5, foco_y=0.38):
     y = round((img.height - h) * foco_y)
     return img.crop((x, y, x + w, y + h))
 
-def moldurar(caminho, saida, foco_y=0.38, png=False, foco_x=0.5):
+def moldurar(caminho, saida, foco_y=0.38, png=False, foco_x=0.5, forcar=None):
     foto = Image.open(caminho)
     icc = foto.info.get("icc_profile")
     foto = ImageOps.exif_transpose(foto)
@@ -37,6 +37,7 @@ def moldurar(caminho, saida, foco_y=0.38, png=False, foco_x=0.5):
     if foto.width > foto.height * 1.12: modo = "paisagem"
     elif foto.width < foto.height * 0.68: modo = "stories"   # fotos 9:16 (celular em pé)
     else: modo = "retrato"
+    if forcar: modo = forcar
     m = META[modo]
     moldura = Image.open(os.path.join(AQUI, f"moldura_{modo}.png")).convert("RGBA")
     tela = Image.new("RGBA", (m["W"], m["H"]), (60, 7, 11, 255))
@@ -59,9 +60,10 @@ if __name__ == "__main__":
     ap.add_argument("-o", "--saida", default="fotos_com_moldura")
     ap.add_argument("--foco", type=float, default=0.38)
     ap.add_argument("--foco-x", type=float, default=0.5, help="0 = mantém a esquerda, 1 = a direita")
+    ap.add_argument("--modo", choices=["retrato","paisagem","stories"], help="força a moldura (ex.: stories para fotos 3:4)")
     ap.add_argument("--png", action="store_true", help="salva em PNG sem perdas")
     a = ap.parse_args()
     os.makedirs(a.saida, exist_ok=True)
     for f in a.fotos:
-        d, modo = moldurar(f, a.saida, a.foco, a.png, a.foco_x)
+        d, modo = moldurar(f, a.saida, a.foco, a.png, a.foco_x, a.modo)
         print(f"{f} -> {d} ({modo})")
