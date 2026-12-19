@@ -20,7 +20,7 @@ def cobrir(img, w, h, foco_x=0.5, foco_y=0.38):
     y = round((img.height - h) * foco_y)
     return img.crop((x, y, x + w, y + h))
 
-def moldurar(caminho, saida, foco_y=0.38, png=False):
+def moldurar(caminho, saida, foco_y=0.38, png=False, foco_x=0.5):
     foto = ImageOps.exif_transpose(Image.open(caminho)).convert("RGB")
     if foto.width > foto.height * 1.12: modo = "paisagem"
     elif foto.width < foto.height * 0.68: modo = "stories"   # fotos 9:16 (celular em pé)
@@ -29,7 +29,7 @@ def moldurar(caminho, saida, foco_y=0.38, png=False):
     moldura = Image.open(os.path.join(AQUI, f"moldura_{modo}.png")).convert("RGBA")
     tela = Image.new("RGBA", (m["W"], m["H"]), (60, 7, 11, 255))
     margem = 16  # a foto entra um pouco por baixo da borda dourada
-    janela = cobrir(foto, m["w"] + 2 * margem, m["h"] + 2 * margem, foco_y=foco_y)
+    janela = cobrir(foto, m["w"] + 2 * margem, m["h"] + 2 * margem, foco_x=foco_x, foco_y=foco_y)
     tela.paste(janela, (m["x"] - margem, m["y"] - margem))
     tela.alpha_composite(moldura)
     nome = os.path.splitext(os.path.basename(caminho))[0] + "_natal.jpg"
@@ -46,9 +46,10 @@ if __name__ == "__main__":
     ap.add_argument("fotos", nargs="+")
     ap.add_argument("-o", "--saida", default="fotos_com_moldura")
     ap.add_argument("--foco", type=float, default=0.38)
+    ap.add_argument("--foco-x", type=float, default=0.5, help="0 = mantém a esquerda, 1 = a direita")
     ap.add_argument("--png", action="store_true", help="salva em PNG sem perdas")
     a = ap.parse_args()
     os.makedirs(a.saida, exist_ok=True)
     for f in a.fotos:
-        d, modo = moldurar(f, a.saida, a.foco, a.png)
+        d, modo = moldurar(f, a.saida, a.foco, a.png, a.foco_x)
         print(f"{f} -> {d} ({modo})")
