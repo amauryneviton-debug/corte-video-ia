@@ -59,7 +59,7 @@ Fonte @<perfil original>
 - **Gancho natural:** uma frase curta que o usuário diria falando, tirada de algo que o vídeo realmente mostra (uma tirada, um dado, uma cena). Evitar tom de IA: nada de "vai te fazer rir", "descubra", "você não vai acreditar", nem emoji em excesso (no máximo um). Ex.: "A parte da catinga me quebrou." / "Quem vive de rolo não perde o sono com a IA."
 - O aviso é uma **reescrita do exemplo do usuário** (decisão dele): sem a frase "as opiniões são minhas", sem "responsabilidade de quem publicou" (quem republica também responde) e sem parágrafo de remoção. Não mudar sem pedido.
 
-- O @ de quem posta depende do conjunto: **conjunto 1 (perfil 1) = @alexandro.autoastral** (informado pelo usuário; a fala do clipe de fundo mostra "Auto Astral"). **conjunto 2 (perfil 2) = @dr.boccaletti** (informado pelo usuário).
+- O @ de quem posta depende do conjunto: **conjunto 1 (perfil 1) = @alexandro.autoastral** (informado pelo usuário; a fala do clipe de fundo mostra "Auto Astral"). **conjunto 2 (perfil 2) = @dr.boccaletti** (informado pelo usuário). **Conjunto 3 (perfil 3, Mauri) = @ ainda a informar.**
 - Fonte: o @ do criador do vídeo reagido (metadados do link; confirmar com o usuário se não estiver legível).
 - Sem resumo longo, sem hashtags, sem pergunta final na descrição, a menos que o usuário peça. A **pergunta/opinião para puxar comentários vai no comentário para fixar**, entregue à parte.
 - Se o vídeo trouxer dados ou afirmações duvidosas (saúde, números), avisar o usuário; o aviso do modelo só cobre dados de fontes públicas.
@@ -105,6 +105,8 @@ Fonte @<perfil original>
 - Os clipes A e C do iPhone podem ter **duas faixas de áudio** (uma "unknown" não decodificável e uma aac). Ao comprimir, mapear a aac explicitamente (`-map 0:a:1`).
 - **Conjunto 1** (`clipes/set1`): carros/vendas/empresarial. A: "Você viu esse vídeo aqui que viralizou?" (a fala só começa em ~1,65 s no original); B: olhando o celular, mudo, 8,5 s; C: "Lembra de me seguir aqui para receber mais vídeos."
 - **Conjunto 2** (`clipes/set2`): doutor (dentista/esteticista/botox), camisa branca, janela com prédio ao fundo. A: "Tá todo mundo falando desse vídeo, assiste aí!"; B: olhando o celular à esquerda, mudo, 10,4 s; C: "Já clica aqui para me seguir e para não perder nenhum conteúdo." Cor própria em `params.env` (`COLOR`, sem aquecer a pele). Prioridade para temas de saúde e medicina.
+
+- **Conjunto 3** (`clipes/set3`): criado pelo usuário, perfil da **Mauri** (o próprio usuário). **Manchete: mesmo estilo clássico dos outros** (caixa branca, etiqueta vermelha, linhas curtas e grandes). **Pendente:** clipes A/B/C (o usuário vai enviar), @ do perfil que posta, nicho/tema de prioridade e como o conjunto entra na regra de escolha por tema. Ao receber, catalogar aqui (o que A e C falam, enquadramento, cor em `params.env`) e avisar qual conjunto foi usado em cada pedido. Enquanto o nicho não for definido, só usar o conjunto 3 quando o usuário indicar ("(cj3)").
 
 ### Pedidos de interação (aprovado pelo usuário)
 
