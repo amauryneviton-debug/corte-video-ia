@@ -92,7 +92,7 @@ Fonte @<perfil original>
 
 ### Regra de escolha do conjunto de A/B/C (por tema)
 
-- **Conjunto 1** (`clipes/set1`): pessoa do ramo de carros/vendas/empresarial. **Priorizar** quando o vídeo reagido for sobre **carros, vendas, empreendedorismo, negócios, empresário** e afins.
+- **Conjunto 1** (`clipes/set1`) **[CONGELADO por decisão do usuário; carros/vendas vão para o conjunto 3]**: pessoa do ramo de carros/vendas/empresarial. Antes do congelamento era a **prioridade** quando o vídeo reagido for sobre **carros, vendas, empreendedorismo, negócios, empresário** e afins.
 - **Conjunto 2** (`clipes/set2`, ainda a ser enviado): um doutor, dentista, esteticista, especialista em botox. **Priorizar** quando o tema for **saúde e medicina**: dentista, médico, esteticista, botox, harmonização, procedimentos, clínica e afins.
 - **Qualquer outro tema:** variar entre os conjuntos, usando o que foi menos usado recentemente.
 - Sempre avisar ao usuário qual conjunto foi usado e por quê. Se o tema for ambíguo, escolher o mais próximo e dizer isso.
@@ -106,7 +106,7 @@ Fonte @<perfil original>
 - **Conjunto 1** (`clipes/set1`): carros/vendas/empresarial. A: "Você viu esse vídeo aqui que viralizou?" (a fala só começa em ~1,65 s no original); B: olhando o celular, mudo, 8,5 s; C: "Lembra de me seguir aqui para receber mais vídeos."
 - **Conjunto 2** (`clipes/set2`): doutor (dentista/esteticista/botox), camisa branca, janela com prédio ao fundo. A: "Tá todo mundo falando desse vídeo, assiste aí!"; B: olhando o celular à esquerda, mudo, 10,4 s; C: "Já clica aqui para me seguir e para não perder nenhum conteúdo." Cor própria em `params.env` (`COLOR`, sem aquecer a pele). Prioridade para temas de saúde e medicina.
 
-- **Conjunto 3** (`clipes/set3`): criado pelo usuário, perfil **Amaury Gomez** (a "Mauri", o próprio usuário). **Manchete: mesmo estilo clássico dos outros** (caixa branca, etiqueta vermelha, linhas curtas e grandes). **Nicho (informado pelo usuário): estrategista de carros e vendas.** Isso se sobrepõe ao conjunto 1 (carros/vendas/empresarial). **Regra proposta (aguardando confirmação):** vídeo de carros/vendas/negócios sem marcação -> **alternar entre conjuntos 1 e 3** (o menos usado recentemente), avisando qual foi usado; conteúdo de estratégia/vendas/mercado pode ir para o 3; marcação do usuário ("cj1", "cj2", "cj3") sempre vale mais. **Pendente:** clipes A/B/C (o usuário vai enviar). Ao receber, catalogar aqui (o que A e C falam, enquadramento, cor em `params.env`).
+- **Conjunto 3** (`clipes/set3`): criado pelo usuário, perfil **Amaury Gomez** (a "Mauri", o próprio usuário). **Manchete: mesmo estilo clássico dos outros** (caixa branca, etiqueta vermelha, linhas curtas e grandes). **Nicho (informado pelo usuário): estrategista de carros e vendas.** Isso se sobrepõe ao conjunto 1 (carros/vendas/empresarial). **REGRA ATUAL (decisão do usuário): o conjunto 1 está CONGELADO por enquanto. Tudo de carros/vendas/negócios vai para o conjunto 3.** Conjunto 2 continua para saúde. Só usar o conjunto 1 se o usuário marcar "cj1" no link. Marcação do usuário sempre vale mais. **Pendente:** clipes A/B/C (o usuário vai enviar). Ao receber, catalogar aqui (o que A e C falam, enquadramento, cor em `params.env`).
 
 ### Pedidos de interação (aprovado pelo usuário)
 
