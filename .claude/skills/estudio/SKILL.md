@@ -30,7 +30,10 @@ Ordene pela hora de gravacao e confirme pelo conteudo. Monte o mapa: inicio (con
 Video curto ou foto comum: faca voce mesmo, seguindo o arquivo do agente. Abra agentes em trabalho grande e sempre que houver paciente ou procedimento (`edit-sensivel` e `edit-prova-real`). Nenhuma peca e entregue sem a checagem de `edit-sensivel` e `edit-prova-real`.
 
 ### Modelo por tarefa (automatico, nao pergunte)
-Cada agente `edit-*` ja tem o seu: Opus para corte, conteudo sensivel e prova real; Sonnet para o resto. Use Fable (parametro `model` do Agent) so se o Opus falhar duas vezes no mesmo problema, e avise o usuario. A conversa principal fica no modelo que ele escolheu no app.
+Cada agente `edit-*` ja tem o seu: Opus so para conteudo sensivel e prova real; Sonnet para o resto (o corte sobe para Opus se o material for confuso). Use Fable (parametro `model` do Agent) so se o Opus falhar duas vezes no mesmo problema, e avise o usuario. A conversa principal fica no modelo que ele escolheu no app.
+
+### Economia (o usuario quer consumo equilibrado)
+Voce nao enxerga o limite do plano dele: nao afirme quanto resta. Agente so quando precisa, um por vez, com prompt curto e so os trechos necessarios. ffmpeg e Whisper fazem o trabalho pesado; olhe quadros reduzidos e em folha de contato, sem repetir leitura. Se ele disser que o limite esta apertado, use Sonnet em tudo, menos na prova real de video com paciente, e avise.
 
 ## 4. Conectores, conforme a necessidade
 Local primeiro (ffmpeg, Whisper): gratis e sem enviar o arquivo para fora. Conector quando ganha qualidade: ElevenLabs (voz, narracao, transcricao), OpusClip/AI Producer/Descript (cortes), Higgsfield/Picsart/Canva (imagem, upscale, design), HyperFrames (animacao), Unsplash (fotos), Zernio (link, postar).
