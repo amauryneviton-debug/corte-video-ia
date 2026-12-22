@@ -39,6 +39,13 @@ Quando o usuario disser so "edita pra mim" (com o video no Drive ou em upload), 
 - Apresentacao da pessoa (cargo, empresa): a partir do que ela diz no video e do perfil que o usuario mandar (Instagram: conector Apify). Mostre em momento propicio, so fato publico e confirmado, com autorizacao.
 - Video de referencia nao e necessario: siga este padrao.
 
+## Falas completas, duracao e reflexo (correcoes do usuario)
+- Nenhuma palavra ou frase cortada: nao cortar pelo horario do Whisper. Achar a pausa no audio (energia baixa) antes e depois da frase e conferir transcrevendo de novo cada trecho e a previa inteira. Cada trecho precisa fazer sentido com o seguinte.
+- Duracao: pode ir ate 2:59 (menos de 3 min) quando houver conteudo bom: paciente falando da empresa, doutor explicando o procedimento (os dois sao os principais) e a chamada final completa.
+- Selo de pessoa: foto de perfil do Instagram dela, nao recorte do video.
+- Quem grava aparece no espelho: borrar em TODOS os quadros. Detectar rostos pequenos em cada quadro (OpenCV YuNet), separar o de quem grava por reconhecimento (SFace), preencher falhas pelo movimento da camera, nao borrar o rosto de quem esta na frente e conferir folhas de close.
+- Antes do 4K, mandar previa leve do corte inteiro para aprovacao.
+
 ## 1. Obter o bruto
 Drive: `https://drive.usercontent.google.com/download?id=ID&export=download&confirm=t` (hosts `drive.google.com` e `drive.usercontent.google.com` precisam estar liberados no ambiente; se bloqueados, pedir aprovacao de `update_environment`). Baixar para pasta nova; extrair audio 16 kHz mono.
 
