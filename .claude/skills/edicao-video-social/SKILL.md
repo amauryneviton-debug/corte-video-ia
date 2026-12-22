@@ -28,6 +28,13 @@ Quando o usuario disser so "edita pra mim" (com o video no Drive ou em upload), 
 - Pessoas citadas pelo doutor: selo com foto redonda + nome + selo verificado (sem @, salvo pedido). Pedir fotos inteiras e enquadrar a cabeca completa. So fatos verificados em apresentacao do paciente; pedir autorizacao de nome/imagem.
 - Perguntar ao usuario so o que nao da para decidir sozinho (grafia de nomes, termos ouvidos duvidosos). Mostrar amostras e esperar aprovacao antes do render final.
 
+## Prova na tela e apresentacao da pessoa
+- Foco principal: o procedimento. O resto apoia e nao compete.
+- Fala que der para comprovar ganha prova discreta no momento em que e dita: imagem, ilustracao, dado ou selo. Poucas por vez, sem cobrir rosto nem procedimento.
+- So use prova conferida em fonte confiavel (anote a fonte na entrega) e imagem propria, licenciada ou autorizada. Ilustracao nao pode parecer exame, foto ou resultado real. Sem como comprovar, nao mostre; fala clinica que pareca errada, avise o usuario.
+- Apresentacao da pessoa (cargo, empresa): a partir do que ela diz no video e do perfil que o usuario mandar (Instagram: conector Apify). Mostre em momento propicio, so fato publico e confirmado, com autorizacao.
+- Video de referencia nao e necessario: siga este padrao.
+
 ## 1. Obter o bruto
 Drive: `https://drive.usercontent.google.com/download?id=ID&export=download&confirm=t` (hosts `drive.google.com` e `drive.usercontent.google.com` precisam estar liberados no ambiente; se bloqueados, pedir aprovacao de `update_environment`). Baixar para pasta nova; extrair audio 16 kHz mono.
 
