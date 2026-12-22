@@ -19,7 +19,7 @@ Quando o usuario disser so "edita pra mim" (com o video no Drive ou em upload), 
 
 ## 0. Regras fixas do usuario
 - Autoexplicativo: cartoes e animacoes ilustram o que e dito; termo tecnico ganha explicacao (full face, protero = "prócero", corrugador, glabela, ptose, blefaroplastia, toxina botulinica).
-- Manter TODA a fala do paciente e do doutor; priorizar o que o doutor explica do procedimento.
+- Video ENXUTO: so o melhor da fala, priorizando o que o doutor explica do procedimento. Tirar respiracao, tempo ocioso, repeticao e fala fora da narracao do procedimento. Sempre mandar amostra antes do render final.
 - Cortar: conversa de terceiros irrelevante, assuntos que possam ser mal interpretados (ex.: familiares do paciente), e **perguntas sem resposta** (cortar a pergunta e o silencio apos ela).
 - Nada de texto fixo na tela: tudo entra e sai no tempo necessario.
 - Linhas/marcacoes no rosto so com o rosto do paciente visivel; com rosto em foco, animacao realista e de alta qualidade. Se o rosto estiver pequeno/de costas, usar so cartoes.
