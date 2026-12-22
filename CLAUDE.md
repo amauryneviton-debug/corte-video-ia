@@ -9,3 +9,7 @@
 - Confira um quadro do resultado antes de entregar e avise se a fonte e ruim demais para recuperar.
 - Nao versione videos no Git (arquivos grandes): entregue por link (ex.: Google Drive) ou upload.
 - Idioma: responder em portugues.
+
+## Estudio (foto e video)
+- Qualquer pedido de edicao, mesmo curto, entra pela skill `estudio`, que escolhe a skill, os agentes `edit-*` e os conectores.
+- O repositorio e publico: nunca versionar foto, video, transcricao ou dado de paciente.
