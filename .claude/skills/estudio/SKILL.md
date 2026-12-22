@@ -27,7 +27,10 @@ Ordene pela hora de gravacao e confirme pelo conteudo. Monte o mapa: inicio (con
 
 ## 3. Equipe (agentes em `.claude/agents/`)
 `edit-corte` -> `edit-sensivel` -> `edit-imagem` + `edit-som` -> `edit-legenda` -> acabamento (`insta-4k`) -> `edit-prova-real`. Referencia para baixar: `edit-referencia`.
-Video curto ou foto: faca voce mesmo, seguindo o arquivo do agente. Abra agentes so em trabalho grande. Nenhuma peca e entregue sem a checagem de `edit-sensivel` e `edit-prova-real`.
+Video curto ou foto comum: faca voce mesmo, seguindo o arquivo do agente. Abra agentes em trabalho grande e sempre que houver paciente ou procedimento (`edit-sensivel` e `edit-prova-real`). Nenhuma peca e entregue sem a checagem de `edit-sensivel` e `edit-prova-real`.
+
+### Modelo por tarefa (automatico, nao pergunte)
+Cada agente `edit-*` ja tem o seu: Opus para corte, conteudo sensivel e prova real; Sonnet para o resto. Use Fable (parametro `model` do Agent) so se o Opus falhar duas vezes no mesmo problema, e avise o usuario. A conversa principal fica no modelo que ele escolheu no app.
 
 ## 4. Conectores, conforme a necessidade
 Local primeiro (ffmpeg, Whisper): gratis e sem enviar o arquivo para fora. Conector quando ganha qualidade: ElevenLabs (voz, narracao, transcricao), OpusClip/AI Producer/Descript (cortes), Higgsfield/Picsart/Canva (imagem, upscale, design), HyperFrames (animacao), Unsplash (fotos), Zernio (link, postar).
