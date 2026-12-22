@@ -28,6 +28,10 @@ Quando o usuario disser so "edita pra mim" (com o video no Drive ou em upload), 
 - Pessoas citadas pelo doutor: selo com foto redonda + nome + selo verificado (sem @, salvo pedido). Pedir fotos inteiras e enquadrar a cabeca completa. So fatos verificados em apresentacao do paciente; pedir autorizacao de nome/imagem.
 - Perguntar ao usuario so o que nao da para decidir sozinho (grafia de nomes, termos ouvidos duvidosos). Mostrar amostras e esperar aprovacao antes do render final.
 
+## Aplicacao: seringa e sangue
+- Aplicacao visivel: desfoque rastreado SO na seringa/agulha e no ponto de aplicacao, justo; nao desfocar o resto (livro, lapis de marcacao).
+- Sangue: cortar; se o corte quebrar a fala, so aquele trecho em preto e branco ou com desfoque sutil.
+
 ## Prova na tela e apresentacao da pessoa
 - Foco principal: o procedimento. O resto apoia e nao compete.
 - Fala que der para comprovar ganha prova discreta no momento em que e dita: imagem, ilustracao, dado ou selo. Poucas por vez, sem cobrir rosto nem procedimento.
