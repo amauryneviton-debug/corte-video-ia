@@ -1,11 +1,15 @@
 #!/usr/bin/env python3
 """Foto editorial 4K: destaca as pessoas e trata o fundo, sem recriar rosto.
 
-Nenhuma etapa gera pixels por IA. A rede neural so faz o recorte (mascara);
-o resto e optica, luz e cor, sem deformar a geometria da foto.
+Redes usadas: recorte (BiRefNet) e super-resolucao (ClearReality na foto toda,
+FaceUpSharp nos rostos). A super-resolucao so acrescenta detalhe fino: tudo que a
+foto original ja mostrava (tracos, luz, cor) volta por cima dela, e cada rosto e
+conferido. Nada de gerador de imagem nem restaurador de rosto (GFPGAN, CodeFormer).
 
 Uso: foto_editorial.py FOTO [--saida PASTA] [--pessoas N]
      [--desfoque 1.0] [--escurecer 1.0] [--rostos "x,y,w,h;x,y,w,h"]
+     [--quadro "x,y,w,h"] [--sem-detalhe]
+     [--texto "x,y x,y x,y;..."]
      [--manter "x,y x,y x,y;..."] [--tirar "x,y x,y x,y;..."]
      [--mascara arq.npy]   (guarda o recorte e reaproveita nos ajustes)
 Requer: numpy pillow onnxruntime "opencv-python-headless<5"
@@ -19,8 +23,14 @@ from PIL import Image, ImageCms, ImageOps
 
 URL = ("https://github.com/danielgatis/rembg/releases/download/v0.0.0/"
        "BiRefNet-portrait-epoch_150.onnx")
-MODELO = Path.home() / ".cache/foto-editorial/birefnet-portrait.onnx"
-LADO_4K = 3840
+CACHE = Path.home() / ".cache/foto-editorial"
+MODELO = CACHE / "birefnet-portrait.onnx"
+HF = "https://huggingface.co/"
+SR_GERAL = (CACHE / "clearreality.onnx",
+            HF + "yuvraj108c/ComfyUI-Upscaler-Onnx/resolve/main/4x-ClearRealityV1.onnx")
+SR_ROSTO = (CACHE / "faceupsharp.onnx",
+            HF + "nesaorg/4xFaceUpSharpDAT_fp32_opset17/resolve/main/4xFaceUpSharpDAT_fp32_opset17.onnx")
+LADO_4K = 3840  # lado MENOR: 3840x5120 = 20 MP, como camera de esporte
 # Aprovacao de cada rosto. Medido em 4 rostos, foto limpa e ruidosa: edicao boa da
 # desloc <= .41 e textura >= .94; deformar 1,5% da >= 3; alisar pele da <= .83.
 SSIM_MIN, DESLOC_MAX, TEXTURA_MIN = 0.94, 0.5, 0.88
@@ -39,17 +49,79 @@ def abrir(p):
     return np.asarray(im)
 
 
-def recortar(rgb):
+def carregar(arq, url):
     import onnxruntime as ort
-    if not MODELO.exists():
-        MODELO.parent.mkdir(parents=True, exist_ok=True)
-        print("baixando modelo de recorte (970 MB, so na primeira vez)...", flush=True)
-        parte = MODELO.with_suffix(".parte")
-        urllib.request.urlretrieve(URL, parte)
-        parte.rename(MODELO)
-    op = ort.SessionOptions()  # sem reserva: a rede roda duas vezes e estourava 16 GB
+    if not arq.exists():
+        arq.parent.mkdir(parents=True, exist_ok=True)
+        print(f"baixando modelo {arq.name} (so na primeira vez)...", flush=True)
+        parte = arq.with_suffix(".parte")
+        urllib.request.urlretrieve(url, parte)
+        parte.rename(arq)
+    op = ort.SessionOptions()  # sem reserva: a rede roda varias vezes e estourava 16 GB
     op.enable_cpu_mem_arena = op.enable_mem_pattern = False
-    s = ort.InferenceSession(str(MODELO), op, providers=["CPUExecutionProvider"])
+    op.log_severity_level = 3
+    return ort.InferenceSession(str(arq), op, providers=["CPUExecutionProvider"])
+
+
+def ampliar4x(s, rgb, bloco, borda=12):
+    """Super-resolucao 4x em blocos com sobra, para nao marcar emenda."""
+    H, W = rgb.shape[:2]
+    q = cv2.copyMakeBorder(rgb, borda, borda, borda, borda, cv2.BORDER_REFLECT)
+    fim = np.zeros((H * 4, W * 4, 3), np.uint8)
+    nome = s.get_inputs()[0].name
+    for y in range(0, H, bloco):
+        for x in range(0, W, bloco):
+            h, w = min(bloco, H - y), min(bloco, W - x)
+            t = q[y:y + h + 2 * borda, x:x + w + 2 * borda].astype(np.float32) / 255
+            o = s.run(None, {nome: t.transpose(2, 0, 1)[None]})[0][0].transpose(1, 2, 0)
+            b = borda * 4
+            fim[y * 4:(y + h) * 4, x * 4:(x + w) * 4] = (np.clip(o[b:b + h * 4, b:b + w * 4], 0, 1) * 255 + .5)
+    return fim
+
+
+def detalhar(rgb, rostos):
+    """Foto 4x com textura recuperada. Rosto usa rede propria, com borda suave."""
+    g4 = ampliar4x(carregar(*SR_GERAL), rgb, 256)
+    H, W = rgb.shape[:2]
+    s = carregar(*SR_ROSTO) if rostos else None
+    for n, (x, y, w, h) in enumerate(rostos, 1):
+        if w > 700:  # rosto ja grande: a foto tem detalhe de sobra
+            continue
+        x0, x1 = max(int(x - w * .12), 0), min(int(x + w * 1.12), W)
+        y0, y1 = max(int(y - h * .15), 0), min(int(y + h * 1.25), H)
+        print(f"detalhe do rosto {n}/{len(rostos)}...", flush=True)
+        z = ampliar4x(s, rgb[y0:y1, x0:x1], 168, 8)
+        p = np.zeros(z.shape[:2], np.float32)
+        cv2.ellipse(p, (z.shape[1] // 2, z.shape[0] // 2), (int(z.shape[1] * .42), int(z.shape[0] * .43)), 0, 0, 360, 1, -1)
+        p = cv2.GaussianBlur(p, (0, 0), z.shape[1] * .03)[..., None]
+        v = g4[y0 * 4:y1 * 4, x0 * 4:x1 * 4]
+        v[:] = (v * (1 - p) + z * p + .5).astype(np.uint8)
+    return g4
+
+
+def tirar_pintas(sr, orig, esc):
+    """Apaga pintas que a super-resolucao inventou na pele lisa.
+
+    Pinta = ponto escuro pequeno. So fica se a foto original tambem mostra um
+    ponto escuro ali (pinta de verdade). Olho, sobrancelha e cabelo ficam fora,
+    porque la a original ja tem contraste.
+    """
+    G = lambda i, sg: cv2.GaussianBlur(i, (0, 0), sg)
+    lo, ls = (cv2.cvtColor(i, cv2.COLOR_RGB2GRAY) for i in (orig, sr))
+    k = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (int(5 * esc) | 1,) * 2)
+    ponto = lambda i: cv2.morphologyEx(i, cv2.MORPH_BLACKHAT, k)
+    viz = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (int(1.5 * esc) | 1,) * 2)
+    real = cv2.dilate(ponto(G(lo, .5 * esc)), viz)
+    sobra = np.maximum(ponto(ls) - real - .002, 0)
+    var = np.sqrt(np.maximum(G(lo * lo, 2.5 * esc) - G(lo, 2.5 * esc) ** 2, 0))
+    lisa = np.clip((.050 - var) / .025, 0, 1)
+    ycc = cv2.cvtColor(G(orig, 2 * esc), cv2.COLOR_RGB2YCrCb)
+    lisa *= ((ycc[..., 1] > .53) & (ycc[..., 1] < .70) & (ycc[..., 2] > .28) & (ycc[..., 2] < .49))
+    return np.clip(sr * (1 + G(sobra * lisa, .6) / np.maximum(ls, .05))[..., None], 0, 1)
+
+
+def recortar(rgb):
+    s = carregar(MODELO, URL)
 
     def rede(img):
         x = cv2.resize(img, (1024, 1024), interpolation=cv2.INTER_AREA) / 255.0
@@ -152,8 +224,9 @@ def medir_rosto(a, b, grao=0):
 def conferir(base, fim, caixas, destino, grao=0):
     """Compara cada rosto final com o original ampliado sem tratamento.
 
-    grao: em foto ruidosa, borra os dois lados por igual (sigma em pixels) para
-    comparar tracos e pele, nao o chuvisco. Os limites sao os mesmos.
+    grao: borra os dois lados por igual (sigma em pixels) ate a resolucao da foto
+    original (ou alem do chuvisco, se ruidosa), para medir se o rosto continua o
+    mesmo e nao punir o detalhe fino novo. Os limites sao os mesmos.
     """
     ok, linhas = True, []
     for n, (x, y, w, h) in enumerate(caixas, 1):
@@ -179,6 +252,9 @@ def main():
     ap.add_argument("--desfoque", type=float, default=1.0)
     ap.add_argument("--escurecer", type=float, default=1.0)
     ap.add_argument("--rostos", help="caixas manuais em pixels do original: x,y,w,h;...")
+    ap.add_argument("--quadro", help="enquadramento x,y,w,h em pixels da foto (outras coordenadas seguem as da foto inteira)")
+    ap.add_argument("--sem-detalhe", action="store_true", help="pula a super-resolucao (previa rapida)")
+    ap.add_argument("--texto", help="poligonos com letra miuda (placa, trofeu): fica a original, sem super-resolucao")
     ap.add_argument("--manter", help="poligonos (pixels da foto) que o recorte perdeu, ex.: celular na mao")
     ap.add_argument("--tirar", help="poligonos de fundo que sobraram no recorte")
     ap.add_argument("--mascara", type=Path, help="recorte .npy: usa se existir, cria se nao")
@@ -187,6 +263,10 @@ def main():
     pasta.mkdir(parents=True, exist_ok=True)
 
     orig = abrir(a.foto)
+    qx = qy = 0
+    if a.quadro:
+        qx, qy, qw, qh = (int(float(v)) for v in a.quadro.split(","))
+        orig = orig[qy:qy + qh, qx:qx + qw].copy()
     if a.mascara and a.mascara.exists():
         m0 = np.load(a.mascara).astype(np.float32)
     else:
@@ -205,13 +285,51 @@ def main():
         f = min(ruido * 1.5, 5)
         limpa = cv2.fastNlMeansDenoisingColored(orig, None, f, f * 1.6, 5, 15)
 
-    # 4K por Lanczos: amplia sem inventar detalhe. Foto maior que 4K fica como esta.
     H0, W0 = orig.shape[:2]
-    esc = max(LADO_4K / max(H0, W0), 1)
+    if a.rostos:
+        cx0 = [tuple(int(float(v)) for v in c.split(",")) for c in a.rostos.split(";")]
+        cx0 = [(x - qx, y - qy, w, h) for x, y, w, h in cx0]
+    else:
+        cx0 = achar_rostos(orig, m0)
+
+    # Amplia ate 4K no lado menor, no maximo 4x (limite da super-resolucao)
+    esc = min(max(LADO_4K / min(H0, W0), 1), 4 if not a.sem_detalhe else 2)
     W, H = round(W0 * esc), round(H0 * esc)
     amp = lambda i: cv2.resize(i, (W, H), interpolation=cv2.INTER_LANCZOS4) if esc > 1 else i.copy()
     base = amp(orig)
     img = amp(limpa).astype(np.float32) / 255
+    rostos = [tuple(round(v * esc) for v in c) for c in cx0]
+    mr = np.zeros((H, W), np.float32)
+    for x, y, w, h in rostos:
+        cv2.ellipse(mr, (x + w // 2, y + h // 2), (int(w * .62), int(h * .78)), 0, 0, 360, 1, -1)
+    mr = cv2.GaussianBlur(mr, (0, 0), W / 90)
+
+    def poligonos(texto, suave):
+        pol = np.zeros((H, W), np.float32)
+        for t in texto.split(";"):
+            pts = (np.float32([p.split(",") for p in t.split()]) - (qx, qy)) * esc
+            cv2.fillPoly(pol, [pts.round().astype(np.int32)], 1, cv2.LINE_AA)
+        return cv2.GaussianBlur(pol, (0, 0), suave)
+
+    if esc > 1 and not a.sem_detalhe:
+        guardado = a.mascara.with_suffix(".sr.png") if a.mascara else None
+        if guardado and guardado.exists():
+            g4 = np.asarray(Image.open(guardado))
+        else:
+            g4 = detalhar(limpa, cx0)
+            if guardado:
+                Image.fromarray(g4).save(guardado, compress_level=1)
+        sr = cv2.resize(g4, (W, H), interpolation=cv2.INTER_AREA).astype(np.float32) / 255
+        del g4
+        # Trava das feicoes: abaixo da resolucao da foto original, vale a original.
+        sr = tirar_pintas(sr, img, esc)
+        sg = .85 * esc
+        sr = np.clip(sr + cv2.GaussianBlur(img, (0, 0), sg) - cv2.GaussianBlur(sr, (0, 0), sg), 0, 1)
+        dose = .65 + .35 * mr  # tecido com detalhe inteiro fica duro, com cara de filtro
+        if a.texto:  # a rede embola letra miuda
+            dose *= 1 - poligonos(a.texto, 3)
+        img += (sr - img) * dose[..., None]
+        del sr
 
     luz = cv2.cvtColor(img, cv2.COLOR_RGB2GRAY)
     m = np.clip(cv2.resize(m0, (W, H), interpolation=cv2.INTER_CUBIC), 0, 1)
@@ -219,21 +337,8 @@ def main():
     m = np.clip((m - .08) / .84, 0, 1)
     for texto, valor in ((a.tirar, 0), (a.manter, 1)):
         if texto:
-            pol = np.zeros((H, W), np.float32)
-            for t in texto.split(";"):
-                pts = np.float32([p.split(",") for p in t.split()]) * esc
-                cv2.fillPoly(pol, [pts.round().astype(np.int32)], 1, cv2.LINE_AA)
-            pol = cv2.GaussianBlur(pol, (0, 0), 1.2)
+            pol = poligonos(texto, 1.2)
             m = m * (1 - pol) + valor * pol
-
-    if a.rostos:
-        rostos = [tuple(round(float(v) * esc) for v in c.split(",")) for c in a.rostos.split(";")]
-    else:
-        rostos = achar_rostos(base, m)
-    mr = np.zeros((H, W), np.float32)
-    for x, y, w, h in rostos:
-        cv2.ellipse(mr, (x + w // 2, y + h // 2), (int(w * .62), int(h * .78)), 0, 0, 360, 1, -1)
-    mr = cv2.GaussianBlur(mr, (0, 0), W / 90)
 
     if limpa is not orig:  # no rosto, metade da limpeza: a pele guarda a textura
         img += (base.astype(np.float32) / 255 - img) * (.5 * mr[..., None])
@@ -257,7 +362,7 @@ def main():
     bw, bh = round(W * q), round(H * q)
     pi = cv2.resize(img, (bw, bh), interpolation=cv2.INTER_AREA)
     peso = 1 - cv2.dilate(cv2.resize(m, (bw, bh), interpolation=cv2.INTER_AREA), np.ones((5, 5)))
-    r = bw * .0052 * f_desf
+    r = bw * .0042 * f_desf
     pw = np.clip(peso, 1e-3, 1)
     fundo = img
     if r >= 1:
@@ -285,16 +390,16 @@ def main():
     L = lab[..., 0]
     ycc = cv2.cvtColor(img, cv2.COLOR_RGB2YCrCb)
     pele = ((ycc[..., 1] > .53) & (ycc[..., 1] < .68) & (ycc[..., 2] > .30) & (ycc[..., 2] < .49)).astype(np.float32)
-    pele = cv2.GaussianBlur(pele, (0, 0), W / 400) * m
-    L = L - np.maximum(L - 66, 0) * .38 * pele                      # flash na pele
+    pele = cv2.GaussianBlur(pele, (0, 0), W / 130) * m
+    L = L - 6 * np.logaddexp(0, (L - 68) / 6).astype(np.float32) * .36 * pele  # flash na pele, sem degrau
     L = L - np.maximum(L - 95, 0) * .30                              # branco sem estourar
     amplo = cv2.GaussianBlur(cv2.resize(L, None, fx=.25, fy=.25, interpolation=cv2.INTER_AREA), (0, 0), W / 240)
     amplo = cv2.resize(amplo, (W, H), interpolation=cv2.INTER_LINEAR)
-    L = L + (L - amplo) * (.14 - .09 * mr)                           # volume e textura
+    L = L + (L - amplo) * (.20 - .12 * mr)                           # volume e textura
     fino = L - cv2.GaussianBlur(L, (0, 0), max(W / 2300, .8))
-    L = L + np.clip(fino * (.65 - .30 * mr), -5, 5)                  # nitidez
+    L = L + np.clip(fino * (.45 - .20 * mr), -4, 4)                  # nitidez
     t = np.clip(L / 100, 0, 1)
-    L = 100 * (t + .035 * np.sin(2 * np.pi * (t - .5)) * (1 - .85 * np.maximum(mr, pele)))
+    L = 100 * (t + .045 * np.sin(2 * np.pi * (t - .5)) * (1 - .85 * np.maximum(mr, pele))) + 2.2 * np.sin(np.pi * t)
     lab[..., 0] = np.clip(L, 0, 100)
     pessoas = np.clip(cv2.cvtColor(lab, cv2.COLOR_LAB2RGB), 0, 1)
 
@@ -306,11 +411,11 @@ def main():
     print(f"original {W0}x{H0} -> final {W}x{H} | ruido {ruido:.2f}{' (limpo)' if limpa is not orig else ''}")
     print(f"fundo: nitidez relativa {relacao:.2f}, luz {luz_f:.2f} -> desfoque {f_desf:.2f}, escurecimento medio {f_esc[parede].mean() if parede.any() else 1:.2f}")
     if min(W0, H0) < 1000:
-        print("AVISO: original pequeno; 4K por ampliacao nao cria detalhe que a foto nao tem")
+        print("AVISO: original pequeno; peca o arquivo da camera para mais detalhe real")
     clarear = float((cv2.cvtColor(fim, cv2.COLOR_RGB2GRAY).astype(np.float32) - luz * 255)[mr > .8].mean()) if rostos else 0
     print(f"luz media nos rostos: {clarear:+.1f} (de 255)")
     ok = conferir(base, fim, rostos, pasta / f"{a.foto.stem}_conferencia_rostos.jpg",
-                  grao=0 if limpa is orig else 1.6 * esc)
+                  grao=(.7 if limpa is orig else 1.6) * esc if esc > 1 else 0)
     if not rostos or (a.pessoas and len(rostos) != a.pessoas):
         print(f"REPROVADO: {len(rostos)} rosto(s) conferido(s), esperado {a.pessoas or 'ao menos 1'}. Use --rostos")
         ok = False
