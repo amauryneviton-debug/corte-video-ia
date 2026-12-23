@@ -18,6 +18,7 @@ Arquivo, link ou pasta do Drive e a ordem de editar. Abra o material (ffprobe, q
 | Cena/imagem gerada por IA | `diretor-de-cena:diretor-de-cena` |
 | Carrossel | `carrossel-amaury:carrossel-amaury` |
 | React | secao propria do usuario; so assuma se ele pedir aqui |
+| Foto de pessoa, equipe ou evento | `foto-editorial` (agente `edit-foto`) |
 | Outro video ou foto | este arquivo |
 
 Se nada servir, use `find-skills:find-skills` para procurar. Mostre o que a skill faz antes de instalar.
