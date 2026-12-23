@@ -34,6 +34,7 @@ LADO_4K = 3840  # lado MENOR: 3840x5120 = 20 MP, como camera de esporte
 # Aprovacao de cada rosto. Medido em 4 rostos, foto limpa e ruidosa: edicao boa da
 # desloc <= .41 e textura >= .94; deformar 1,5% da >= 3; alisar pele da <= .83.
 SSIM_MIN, DESLOC_MAX, TEXTURA_MIN = 0.94, 0.5, 0.88
+CORTE_COR, CORTE_MAX = 7, 10  # recorte certo da ate 7; nariz ou queixo comido, em geral 12 a 100
 
 
 def abrir(p):
@@ -159,6 +160,31 @@ def refinar(m, guia, r, eps=1e-4):
     return np.clip(b(a) * guia + b(mm - a * mg), 0, 1)
 
 
+def limpar_borda(img, m, r):
+    """Tira da borda da pessoa a cor do fundo claro original (fio claro em volta).
+
+    So age onde o pixel esta entre a cor de dentro e a de um fundo mais claro;
+    luz de contorno verdadeira, mais clara que o fundo, fica como esta.
+    """
+    H, W = m.shape
+    pq = lambda i: cv2.resize(i, (W // 2, H // 2), interpolation=cv2.INTER_AREA)
+    gr = lambda i: cv2.resize(i, (W, H), interpolation=cv2.INTER_LINEAR)
+    im, mm = pq(img), pq(m)
+    k = np.ones((r | 1, r | 1), np.uint8)
+
+    def espalhar(peso):
+        peso = np.clip(peso, 0, 1) + 1e-5
+        return cv2.GaussianBlur(im * peso[..., None], (0, 0), r) / cv2.GaussianBlur(peso, (0, 0), r)[..., None]
+
+    F = gr(espalhar((cv2.erode(mm, k) > .97).astype(np.float32)))
+    B = gr(espalhar((cv2.dilate(mm, k) < .03).astype(np.float32)))
+    d = B - F
+    a = np.clip(((img - F) * d).sum(2) / ((d * d).sum(2) + 1e-4), 0, 1)
+    a *= np.clip((d.mean(2) - .06) / .10, 0, 1)
+    zona = np.clip(1 - cv2.GaussianBlur(cv2.erode(m, k), (0, 0), r / 2), 0, 1) * (m > 0)
+    return img - (a * zona)[..., None] * d
+
+
 def disco(img, r):
     """Desfoque em disco, como a abertura de uma lente (gaussiano parece filtro)."""
     r = max(int(round(r)), 1)
@@ -195,6 +221,33 @@ def ssim(a, b, onde):
     return float(mapa[onde].mean())  # so o rosto: o fundo em volta muda de proposito
 
 
+def corte_na_pele(rgb, m):
+    """Maior trecho da borda do recorte que passa por dentro do rosto (px em 256).
+
+    Borda certa separa duas cores na original. Se o recorte comeu nariz, queixo
+    ou bochecha, ha a mesma pele dos dois lados da linha.
+    """
+    f = 256 / m.shape[1]
+    tam = (256, round(m.shape[0] * f))
+    m = cv2.GaussianBlur(cv2.resize(m, tam, interpolation=cv2.INTER_AREA), (0, 0), 1.5)
+    lab = cv2.cvtColor(cv2.resize(rgb, tam, interpolation=cv2.INTER_AREA).astype(np.float32) / 255, cv2.COLOR_RGB2LAB)
+    lab = cv2.GaussianBlur(lab, (0, 0), 1)
+    gx, gy = cv2.Sobel(m, -1, 1, 0), cv2.Sobel(m, -1, 0, 1)
+    pior = 0
+    for c in cv2.findContours((m > .5).astype(np.uint8), cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)[0]:
+        x, y = c[:, 0].T
+        n = np.stack([gx[y, x], gy[y, x]]) / (np.hypot(gx[y, x], gy[y, x]) + 1e-6)
+        ok = (x > 6) & (x < tam[0] - 7) & (y > 6) & (y < tam[1] - 7)
+        cor = [cv2.remap(lab, (x + k * n[0]).astype(np.float32)[None], (y + k * n[1]).astype(np.float32)[None],
+                         cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)[0] for k in (5, -5)]
+        igual = (np.linalg.norm(cor[0] - cor[1], axis=1) < CORTE_COR) & ok & (cor[1][:, 0] > 25)
+        seq = 0
+        for v in igual:
+            seq = seq + 1 if v else 0
+            pior = max(pior, seq)
+    return pior
+
+
 def medir_rosto(a, b, grao=0):
     """Semelhanca, deslocamento dos tracos (px em rosto de 256) e textura da pele."""
     G = lambda i, sg: cv2.GaussianBlur(i, (0, 0), sg)
@@ -221,7 +274,7 @@ def medir_rosto(a, b, grao=0):
     return ssim(a, b, oval > 0), float(np.percentile(fl[tracos], 95)), tb / (ta + 1e-6)
 
 
-def conferir(base, fim, caixas, destino, grao=0):
+def conferir(base, fim, caixas, destino, grao=0, m=None):
     """Compara cada rosto final com o original ampliado sem tratamento.
 
     grao: borra os dois lados por igual (sigma em pixels) ate a resolucao da foto
@@ -230,10 +283,17 @@ def conferir(base, fim, caixas, destino, grao=0):
     """
     ok, linhas = True, []
     for n, (x, y, w, h) in enumerate(caixas, 1):
-        s, d, t = medir_rosto(base[y:y + h, x:x + w], fim[y:y + h, x:x + w], grao)
-        passou = s >= SSIM_MIN and d <= DESLOC_MAX and t >= TEXTURA_MIN
+        q = np.s_[max(y, 0):y + h, max(x, 0):x + w]
+        novo = fim[q]
+        corte = 0
+        if m is not None:  # a parede desfocada ao lado do perfil nao e movimento do rosto
+            k = m[q][..., None]
+            novo = (novo * k + base[q] * (1 - k) + .5).astype(np.uint8)
+            corte = corte_na_pele(base[q], m[q])
+        s, d, t = medir_rosto(base[q], novo, grao)
+        passou = s >= SSIM_MIN and d <= DESLOC_MAX and t >= TEXTURA_MIN and corte <= CORTE_MAX
         ok &= passou
-        print(f"rosto {n}: semelhanca {s:.3f}, deslocamento {d:.2f}px, textura {t:.2f}"
+        print(f"rosto {n}: semelhanca {s:.3f}, deslocamento {d:.2f}px, textura {t:.2f}, corte {corte}"
               f" -> {'OK' if passou else 'REPROVADO'}")
         p = int(w * .3)
         y0, y1, x0, x1 = max(y - p, 0), y + h + p, max(x - p, 0), x + w + p
@@ -375,6 +435,8 @@ def main():
         desf = disco((pi ** 2.2) * pw[..., None], r) / disco(pw, r)[..., None]
         desf = cv2.resize(np.clip(desf, 0, 1) ** (1 / 2.2), (W, H), interpolation=cv2.INTER_CUBIC)
         prof = np.interp(np.arange(H), [pe - (pe - topo) * .28, pe - (pe - topo) * .06], [1, 0])
+        if pe > H * .985:  # cortado na cintura ou no joelho: nao ha chao perto
+            prof[:] = 1
         prof = prof.astype(np.float32)[:, None, None]
         fundo = img * (1 - prof) + desf * prof
     yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
@@ -391,7 +453,7 @@ def main():
     fundo = cinza[..., None] + (fundo - cinza[..., None]) * (1 - .12 * f_esc)[..., None]
 
     # Pessoas: brilho de flash, contraste local e nitidez, tudo mais leve no rosto.
-    lab = cv2.cvtColor(img, cv2.COLOR_RGB2LAB)
+    lab = cv2.cvtColor(np.clip(limpar_borda(img, m, max(W // 640, 2)), 0, 1), cv2.COLOR_RGB2LAB)
     L = lab[..., 0]
     ycc = cv2.cvtColor(img, cv2.COLOR_RGB2YCrCb)
     pele = ((ycc[..., 1] > .53) & (ycc[..., 1] < .68) & (ycc[..., 2] > .30) & (ycc[..., 2] < .49)).astype(np.float32)
@@ -420,7 +482,7 @@ def main():
     clarear = float((cv2.cvtColor(fim, cv2.COLOR_RGB2GRAY).astype(np.float32) - luz * 255)[mr > .8].mean()) if rostos else 0
     print(f"luz media nos rostos: {clarear:+.1f} (de 255)")
     ok = conferir(base, fim, rostos, pasta / f"{a.foto.stem}_conferencia_rostos.jpg",
-                  grao=(.7 if limpa is orig else 1.6) * esc if esc > 1 else 0)
+                  grao=(.7 if limpa is orig else 1.6) * esc if esc > 1 else 0, m=m)
     if not rostos or (a.pessoas and len(rostos) != a.pessoas):
         print(f"REPROVADO: {len(rostos)} rosto(s) conferido(s), esperado {a.pessoas or 'ao menos 1'}. Use --rostos")
         ok = False

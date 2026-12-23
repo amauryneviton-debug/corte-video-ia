@@ -20,6 +20,7 @@ Recebeu a foto e a ordem, mesmo curta: edite e entregue. Nao pergunte o padrao, 
 
 - Corte no limite do painel do evento: nao pode aparecer a emenda, os ilhoses, a parede nem a cortina acima. O painel costuma estar inclinado: meca a borda nos dois lados e use a mais baixa.
 - Prefira 3:4 (ou 4:5). Tire dedo, sobra de chao e vazio. Deixe respiro acima da cabeca e abaixo dos pes; nunca corte pe, mao ou cabelo.
+- Foto espontanea com gente em volta: corte na cintura ou acima do joelho e deixe fora quem atravessa a frente. Pessoa ao fundo que entrou no recorte: `--tirar`.
 - Mantenha inteiro o logo da marca do usuario, se couber.
 
 ## Como fazer
@@ -43,11 +44,17 @@ Todas as coordenadas sao da foto inteira, mesmo com `--quadro`.
 ## Conferencia (obrigatoria)
 
 1. O script precisa terminar em `APROVADO`. Se contar rosto errado, passe as caixas em `--rostos "x,y,w,h;..."`. Nunca baixe os limites para passar.
-   Ele mede semelhanca, deslocamento dos tracos e textura da pele de cada rosto.
+   Ele mede semelhanca, deslocamento dos tracos, textura da pele e se o recorte comeu parte do rosto (`corte`).
+   Rosto de perfil ou de lado: passe `--rostos`, o detector so acha rosto de frente.
    Se reprovar por pouco, ache a causa (ja foi degrau no tratamento de brilho, nao o rosto).
 2. Abra `<nome>_conferencia_rostos.jpg` (cima original, baixo editado) e olhe pessoa por pessoa: olhos, sorriso, pele, oculos, barba, sinais. Amplie os olhos e a pele a 100%: pinta, ruga ou cilio que a original nao tem e defeito.
 3. Amplie as bordas: cabelo, orelha, oculos, bone, maos e o que elas seguram, entre os corpos, sapatos. Sem halo nem pedaco cortado.
 4. Se falhar, corrija e repita. Nao entregue arquivo `_REPROVADO`.
+
+## Antes de editar
+
+- Olhe cada rosto da original a 100%. Se ja vier com defeito (olho apagado, rosto borrado por retoque do celular), nao edite nem reconstrua: avise e peca a foto sem o retoque (Fotos > Editar > Reverter).
+- HEIC do iPhone: `pip install pillow-heif` e converta para PNG guardando o perfil de cor (`icc_profile`).
 
 ## Entrega
 
