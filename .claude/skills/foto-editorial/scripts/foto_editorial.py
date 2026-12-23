@@ -269,6 +269,11 @@ def main():
         orig = orig[qy:qy + qh, qx:qx + qw].copy()
     if a.mascara and a.mascara.exists():
         m0 = np.load(a.mascara).astype(np.float32)
+        h, w = orig.shape[:2]
+        if abs(m0.shape[1] / m0.shape[0] - w / h) > .01:
+            sys.exit(f"ERRO: {a.mascara} e de outra foto ou enquadramento; use outro nome")
+        if m0.shape != (h, w):
+            m0 = cv2.resize(m0, (w, h))
     else:
         m0 = recortar(orig)
         if a.mascara:
