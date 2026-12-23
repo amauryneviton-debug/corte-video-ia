@@ -28,13 +28,15 @@ O script mede o fundo e reduz a dose se a foto ja veio desfocada ou escura.
 Trabalhe fora do repositorio (scratchpad): ele e publico e foto de pessoa nao vai para o Git.
 
 Ajustes, so se o resultado pedir: `--desfoque 1.3` (mais), `0.6` (menos); `--escurecer` igual.
+Objeto na mao que borrou (celular, bolsa, trofeu): `--manter "x,y x,y x,y"` com o contorno em pixels da foto. Resto de fundo grudado na pessoa (letra do painel no cabelo): `--tirar`, igual.
+Dedo ou sujeira no canto: corte antes so o minimo, numa copia, sem decepar logo nem pes, e avise.
 
 ## Conferencia (obrigatoria)
 
 1. O script precisa terminar em `APROVADO`. Se contar rosto errado, passe as caixas em `--rostos "x,y,w,h;..."`. Nunca baixe os limites para passar.
    Ele mede semelhanca, deslocamento dos tracos e textura da pele de cada rosto.
 2. Abra `<nome>_conferencia_rostos.jpg` (cima original, baixo editado) e olhe pessoa por pessoa: olhos, sorriso, pele, oculos, barba, sinais.
-3. Amplie as bordas: cabelo, orelha, oculos, bone, entre os corpos, sapatos. Sem halo nem pedaco cortado.
+3. Amplie as bordas: cabelo, orelha, oculos, bone, maos e o que elas seguram, entre os corpos, sapatos. Sem halo nem pedaco cortado.
 4. Se falhar, corrija e repita. Nao entregue arquivo `_REPROVADO`.
 
 ## Entrega

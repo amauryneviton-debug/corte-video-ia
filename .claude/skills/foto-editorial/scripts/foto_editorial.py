@@ -6,6 +6,7 @@ o resto e optica, luz e cor, sem deformar a geometria da foto.
 
 Uso: foto_editorial.py FOTO [--saida PASTA] [--pessoas N]
      [--desfoque 1.0] [--escurecer 1.0] [--rostos "x,y,w,h;x,y,w,h"]
+     [--manter "x,y x,y x,y;..."] [--tirar "x,y x,y x,y;..."]
      [--mascara arq.npy]   (guarda o recorte e reaproveita nos ajustes)
 Requer: numpy pillow onnxruntime "opencv-python-headless<5"
 """
@@ -46,13 +47,36 @@ def recortar(rgb):
         parte = MODELO.with_suffix(".parte")
         urllib.request.urlretrieve(URL, parte)
         parte.rename(MODELO)
-    s = ort.InferenceSession(str(MODELO), providers=["CPUExecutionProvider"])
-    x = cv2.resize(rgb, (1024, 1024), interpolation=cv2.INTER_AREA) / 255.0
-    x = ((x - [.485, .456, .406]) / [.229, .224, .225]).transpose(2, 0, 1)[None]
-    o = s.run(None, {s.get_inputs()[0].name: x.astype(np.float32)})[0][0, 0]
-    if o.min() < 0 or o.max() > 1.01:
-        o = 1 / (1 + np.exp(-o))
-    return o.astype(np.float32)
+    op = ort.SessionOptions()  # sem reserva: a rede roda duas vezes e estourava 16 GB
+    op.enable_cpu_mem_arena = op.enable_mem_pattern = False
+    s = ort.InferenceSession(str(MODELO), op, providers=["CPUExecutionProvider"])
+
+    def rede(img):
+        x = cv2.resize(img, (1024, 1024), interpolation=cv2.INTER_AREA) / 255.0
+        x = ((x - [.485, .456, .406]) / [.229, .224, .225]).transpose(2, 0, 1)[None]
+        o = s.run(None, {s.get_inputs()[0].name: x.astype(np.float32)})[0][0, 0]
+        if o.min() < 0 or o.max() > 1.01:
+            o = 1 / (1 + np.exp(-o))
+        return np.clip(cv2.resize(o.astype(np.float32), img.shape[1::-1], interpolation=cv2.INTER_CUBIC), 0, 1)
+
+    m = rede(rgb)
+    # Segunda passada so nas cabecas: em foto de corpo inteiro o cabelo fica
+    # pequeno demais para a rede e a borda sai serrilhada.
+    H, W = m.shape
+    cx = achar_rostos(rgb, m)
+    if cx:
+        f = max(c[2] for c in cx)
+        x0, y0 = max(min(c[0] for c in cx) - f, 0), max(min(c[1] for c in cx) - f, 0)
+        x1 = min(max(c[0] + c[2] for c in cx) + f, W)
+        y1 = min(max(c[1] + c[3] for c in cx) + 2 * f, H)
+        if (x1 - x0) * (y1 - y0) < .6 * H * W:
+            z = rede(rgb[y0:y1, x0:x1])
+            p = np.zeros((H, W), np.float32)
+            b = f // 3
+            p[y0 + (b if y0 else 0):y1 - (b if y1 < H else 0), x0 + (b if x0 else 0):x1 - (b if x1 < W else 0)] = 1
+            p = np.clip(cv2.blur(p, (b, b)), 0, 1)[y0:y1, x0:x1]
+            m[y0:y1, x0:x1] = m[y0:y1, x0:x1] * (1 - p) + z * p
+    return m
 
 
 def refinar(m, guia, r, eps=1e-4):
@@ -91,12 +115,12 @@ def achar_rostos(rgb, m):
     return sorted(caixas)
 
 
-def ssim(a, b):
+def ssim(a, b, onde):
     f = lambda i: cv2.GaussianBlur(i, (11, 11), 1.5)
     ma, mb = f(a), f(b)
     va, vb, cab = f(a * a) - ma * ma, f(b * b) - mb * mb, f(a * b) - ma * mb
-    return float((((2 * ma * mb + 6.5) * (2 * cab + 58.5)) /
-                  ((ma * ma + mb * mb + 6.5) * (va + vb + 58.5))).mean())
+    mapa = ((2 * ma * mb + 6.5) * (2 * cab + 58.5)) / ((ma * ma + mb * mb + 6.5) * (va + vb + 58.5))
+    return float(mapa[onde].mean())  # so o rosto: o fundo em volta muda de proposito
 
 
 def medir_rosto(a, b, grao=0):
@@ -122,7 +146,7 @@ def medir_rosto(a, b, grao=0):
     borda = np.hypot(cv2.Sobel(p, -1, 1, 0), cv2.Sobel(p, -1, 0, 1))
     ov = cv2.resize(oval, (256, 256), interpolation=cv2.INTER_NEAREST) > 0
     tracos = ov & (borda > np.percentile(borda[ov], 75))
-    return ssim(a, b), float(np.percentile(fl[tracos], 95)), tb / (ta + 1e-6)
+    return ssim(a, b, oval > 0), float(np.percentile(fl[tracos], 95)), tb / (ta + 1e-6)
 
 
 def conferir(base, fim, caixas, destino, grao=0):
@@ -155,6 +179,8 @@ def main():
     ap.add_argument("--desfoque", type=float, default=1.0)
     ap.add_argument("--escurecer", type=float, default=1.0)
     ap.add_argument("--rostos", help="caixas manuais em pixels do original: x,y,w,h;...")
+    ap.add_argument("--manter", help="poligonos (pixels da foto) que o recorte perdeu, ex.: celular na mao")
+    ap.add_argument("--tirar", help="poligonos de fundo que sobraram no recorte")
     ap.add_argument("--mascara", type=Path, help="recorte .npy: usa se existir, cria se nao")
     a = ap.parse_args()
     pasta = a.saida or a.foto.parent
@@ -162,7 +188,7 @@ def main():
 
     orig = abrir(a.foto)
     if a.mascara and a.mascara.exists():
-        m0 = np.load(a.mascara)
+        m0 = np.load(a.mascara).astype(np.float32)
     else:
         m0 = recortar(orig)
         if a.mascara:
@@ -191,6 +217,14 @@ def main():
     m = np.clip(cv2.resize(m0, (W, H), interpolation=cv2.INTER_CUBIC), 0, 1)
     m = refinar(m, luz, max(W // 500, 3))
     m = np.clip((m - .08) / .84, 0, 1)
+    for texto, valor in ((a.tirar, 0), (a.manter, 1)):
+        if texto:
+            pol = np.zeros((H, W), np.float32)
+            for t in texto.split(";"):
+                pts = np.float32([p.split(",") for p in t.split()]) * esc
+                cv2.fillPoly(pol, [pts.round().astype(np.int32)], 1, cv2.LINE_AA)
+            pol = cv2.GaussianBlur(pol, (0, 0), 1.2)
+            m = m * (1 - pol) + valor * pol
 
     if a.rostos:
         rostos = [tuple(round(float(v) * esc) for v in c.split(",")) for c in a.rostos.split(";")]
@@ -216,7 +250,6 @@ def main():
     relacao = float(np.percentile(det[parede], 97) / (np.percentile(det[dentro], 97) + 1e-6)) if parede.any() else 1
     luz_f = float(np.median(luz[parede])) if parede.any() else .5
     f_desf = np.interp(relacao, [.15, .6], [.3, 1]) * a.desfoque
-    f_esc = np.interp(luz_f, [.12, .35], [.25, 1]) * a.escurecer
 
     # Fundo: desfoque de lente sem puxar a cor das pessoas (evita halo).
     # O chao perto dos pes continua nitido e perde foco com a distancia.
@@ -224,7 +257,7 @@ def main():
     bw, bh = round(W * q), round(H * q)
     pi = cv2.resize(img, (bw, bh), interpolation=cv2.INTER_AREA)
     peso = 1 - cv2.dilate(cv2.resize(m, (bw, bh), interpolation=cv2.INTER_AREA), np.ones((5, 5)))
-    r = bw * .0085 * f_desf
+    r = bw * .0052 * f_desf
     pw = np.clip(peso, 1e-3, 1)
     fundo = img
     if r >= 1:
@@ -236,9 +269,16 @@ def main():
         fundo = img * (1 - prof) + desf * prof
     yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
     dist = np.hypot((xx - W / 2) / (W / 2), (yy - H / 2) / (H / 2)) / 1.414
-    fundo = fundo * (1 - .20 * f_esc) * (1 - .22 * f_esc * dist ** 2)[..., None]
+    # Escurece por area: cortina ou parede clara desce mais que painel ja escuro.
+    lf = cv2.cvtColor(cv2.resize(fundo, (W // 8, H // 8), interpolation=cv2.INTER_AREA), cv2.COLOR_RGB2GRAY)
+    lf = cv2.resize(cv2.GaussianBlur(lf, (0, 0), W / 8 / 40), (W, H), interpolation=cv2.INTER_LINEAR)
+    f_esc = np.interp(lf, [.12, .35], [.25, 1]).astype(np.float32)
+    claro = np.clip((lf - .4) / .35, 0, 1) * (np.arange(H) < topo + (pe - topo) * .5)[:, None]
+    claro = cv2.GaussianBlur(claro.astype(np.float32), (0, 0), W / 60)
+    f_esc *= a.escurecer
+    fundo = fundo * ((1 - .20 * f_esc - .22 * claro * a.escurecer) * (1 - .22 * f_esc * dist ** 2))[..., None]
     cinza = fundo @ np.float32([.299, .587, .114])
-    fundo = cinza[..., None] + (fundo - cinza[..., None]) * (1 - .12 * f_esc)
+    fundo = cinza[..., None] + (fundo - cinza[..., None]) * (1 - .12 * f_esc)[..., None]
 
     # Pessoas: brilho de flash, contraste local e nitidez, tudo mais leve no rosto.
     lab = cv2.cvtColor(img, cv2.COLOR_RGB2LAB)
@@ -264,7 +304,7 @@ def main():
     fim = (np.clip(fim, 0, 1) * 255 + .5).astype(np.uint8)
 
     print(f"original {W0}x{H0} -> final {W}x{H} | ruido {ruido:.2f}{' (limpo)' if limpa is not orig else ''}")
-    print(f"fundo: nitidez relativa {relacao:.2f}, luz {luz_f:.2f} -> desfoque {f_desf:.2f}, escurecimento {f_esc:.2f}")
+    print(f"fundo: nitidez relativa {relacao:.2f}, luz {luz_f:.2f} -> desfoque {f_desf:.2f}, escurecimento medio {f_esc[parede].mean() if parede.any() else 1:.2f}")
     if min(W0, H0) < 1000:
         print("AVISO: original pequeno; 4K por ampliacao nao cria detalhe que a foto nao tem")
     clarear = float((cv2.cvtColor(fim, cv2.COLOR_RGB2GRAY).astype(np.float32) - luz * 255)[mr > .8].mean()) if rostos else 0
