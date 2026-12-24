@@ -8,6 +8,7 @@
 - Nunca sobrescreva o arquivo original; a saida vai em `<nome>_insta4k.mp4`.
 - Confira um quadro do resultado antes de entregar e avise se a fonte e ruim demais para recuperar.
 - Nao versione videos no Git (arquivos grandes): entregue por link (ex.: Google Drive) ou upload.
+- EXCECAO: videos criados do zero (animacao/desenho, motion graphics, narracao gerada) NAO passam pela `insta-4k`; ela e so para video gravado.
 - Idioma: responder em portugues.
 
 ## Videos de Botox (memoria do processo)
