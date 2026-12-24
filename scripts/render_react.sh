@@ -8,22 +8,24 @@ COLOR=${COLOR:-"colorbalance=rm=0.015:bm=-0.01,eq=saturation=1.08"}
 ACROP=${ACROP:-"crop=2700:1850:570:0"}; BCROP=${BCROP:-"crop=3070:2104:770:0"}
 [ -f cover_src.png ] || ffmpeg -v error -ss 0.2 -i reagido.mp4 -frames:v 1 -y cover_src.png
 # A e C começam na primeira palavra e terminam logo após a última (sem silêncio)
+if [ -z "$FORMATO2" ]; then
 read AS AD < <(python3 "$SD/fala_trim.py" A.${EXT:-mov})
 read CS CD < <(python3 "$SD/fala_trim.py" C.${EXT:-mov})
 echo "A: início $AS dur $AD | C: início $CS dur $CD"
+fi
 HDR="zscale=tin=arib-std-b67:pin=bt2020:min=bt2020nc:rin=tv:t=linear:npl=300,format=gbrpf32le,tonemap=tonemap=mobius:param=0.4:desat=0,zscale=p=bt709:t=bt709:m=bt709:r=tv,format=yuv420p,selectivecolor=cyans='-0.4 0 0 0':whites='-0.12 0 0 0',curves=m='0/0 0.3/0.31 0.5/0.55 0.8/0.82 1/1',$COLOR"
 RAMP="format=yuva420p,geq=lum='p(X,Y)':cb='p(X,Y)':cr='p(X,Y)':a='255*clip(Y/80,0,1)'"
 ENC="-c:v libx264 -preset medium -crf 18 -pix_fmt yuv420p -color_primaries bt709 -color_trc bt709 -colorspace bt709 -r 30 -c:a aac -b:a 192k -ar 48000 -ac 2"
 D=$(ffprobe -v error -show_entries format=duration -of csv=p=0 reagido.mp4)
 echo "duração reagido: $D"
 # B processado (1080x820, sem áudio) e ida e volta
-if [ -z "$ONLY_REACAO" ] || [ ! -f b_pp.mp4 ]; then
+if [ -z "$FORMATO2" ] && { [ -z "$ONLY_REACAO" ] || [ ! -f b_pp.mp4 ]; }; then
 ffmpeg -v error -y -i B.${EXT:-mov} -an -vf "$BCROP,$HDR,scale=1080:740,fps=30" -c:v libx264 -crf 14 -pix_fmt yuv420p b_proc.mp4
 ffmpeg -v error -y -i b_proc.mp4 -filter_complex "[0:v]split[a][b];[b]reverse[r];[a][r]concat=n=2:v=1:a=0" -c:v libx264 -crf 14 -pix_fmt yuv420p b_pp.mp4
 fi
 echo "B pronto"
 # 1) abertura
-if [ -z "$ONLY_REACAO" ]; then
+if [ -z "$ONLY_REACAO" ] && [ -z "$FORMATO2" ]; then
 ffmpeg -v error -y -loop 1 -framerate 30 -i cover_src.png -ss $AS -t $AD -i A.${EXT:-mov} -loop 1 -framerate 30 -i banner.png -filter_complex \
 "[0:v]scale=1080:-2:flags=lanczos,crop=1080:1250:0:${TOPY:-470},format=yuv420p[top];\
 [1:v]$ACROP,$HDR,scale=1080:740,fps=30,$RAMP[bot];\
@@ -40,7 +42,7 @@ EXTRA_IN=""; EXTRA_F=""; LAST="t2"; i=0
 IFS=',' read -ra PA <<< "${PCTS:-}"
 for f in $(ls engage*.png 2>/dev/null | sort); do
   i=$((i+1)); st=$(python3 -c "print(round($D*${PA[$((i-1))]}/100,2))"); en=$(python3 -c "print(round($st+4,2))")
-  EXTRA_IN="$EXTRA_IN -i $f"; EXTRA_F="$EXTRA_F;[$LAST][$((i+1)):v]overlay=0:0:enable='between(t,$st,$en)'[o$i]"; LAST="o$i"
+  EXTRA_IN="$EXTRA_IN -i $f"; EXTRA_F="$EXTRA_F;[$LAST][$((i+1)):v]overlay=0:${ENG_Y:-0}:enable='between(t,$st,$en)'[o$i]"; LAST="o$i"
   echo "pedido de comentário $i: $f de ${st}s a ${en}s"
 done
 # lembretes de seguir animados + efeito sonoro (follow1..3.png; FOLLOW=0 desliga). Intervalo: <=45 s: 10 s; <=90 s: 12 s; mais longo: 15 s. Se cair em cima de um pedido de comentário, desloca para depois dele.
@@ -91,6 +93,12 @@ if [ "$NS" -gt 0 ]; then
 else
   AUD="[0:a]loudnorm=I=-16:TP=-1.5:LRA=11,aresample=48000[a]"
 fi
+# FORMATO2 (cj3): tela dividida direto; manchete (banner.png) nos primeiros ${HOOK:-4} s e CTA (cta.png) nos últimos 3 s. b_pp.mp4 = trilha de baixo pronta (scripts/monta_reacoes.py).
+if [ -n "$FORMATO2" ]; then
+  EXTRA_IN="$EXTRA_IN -loop 1 -framerate 30 -i banner.png -loop 1 -framerate 30 -i cta.png"
+  CT=$(python3 -c "print(round($D-3,2))")
+  FOLLOW_F="$FOLLOW_F;[$LAST][$NI:v]overlay=0:0:enable='lt(t,${HOOK:-4})'[h1];[h1][$((NI+1)):v]overlay=0:0:enable='gte(t,$CT)'[h2]"; LAST="h2"
+fi
 ffmpeg -v error -y -i reagido.mp4 -stream_loop -1 -i b_pp.mp4 $EXTRA_IN -filter_complex \
 "[0:v]scale=1080:-2:flags=lanczos,crop=1080:1250:0:${TOPY:-470},fps=30,format=yuv420p[top];\
 [1:v]$RAMP[bot];\
@@ -98,6 +106,7 @@ color=c=black:s=1080x1920:r=30[bg];[bg][top]overlay=0:0:shortest=0[t1];[t1][bot]
 $AUD" \
 -map "[v]" -map "[a]" -t $D $ENC out/seg2.mp4
 echo "reação pronta"
+if [ -n "$FORMATO2" ]; then cp out/seg2.mp4 out/react_final.mp4; echo "FINAL OK"; exit 0; fi
 if [ -n "$ONLY_REACAO" ]; then printf "file 'out/seg1.mp4'\nfile 'out/seg2.mp4'\nfile 'out/seg3.mp4'\n" > list.txt; ffmpeg -v error -y -f concat -safe 0 -i list.txt -c copy out/react_final.mp4; echo "FINAL OK"; exit 0; fi
 # 3) chamada para seguir
 ffmpeg -v error -y -ss $CS -t $CD -i C.${EXT:-mov} -loop 1 -framerate 30 -i cta.png -filter_complex \
