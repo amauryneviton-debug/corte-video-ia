@@ -73,7 +73,7 @@ PY
     k=$((k+1)); en=$(python3 -c "print(round($st+3.6,2))"); n=$(( (k-1) % NF + 1 ))
     if [ "$SEG" = 1 ]; then
     EXTRA_IN="$EXTRA_IN -i seguir_$n.mov"
-    FOLLOW_F="$FOLLOW_F;[$NI:v]setpts=PTS+$st/TB[sg$k];[$LAST][sg$k]overlay=380:1092:eof_action=pass[f$k]"; LAST="f$k"; NI=$((NI+1))
+    FOLLOW_F="$FOLLOW_F;[$NI:v]setpts=PTS+$st/TB[sg$k];[$LAST][sg$k]overlay=380:${FOLLOW_Y:-1092}:eof_action=pass[f$k]"; LAST="f$k"; NI=$((NI+1))
     else
     EXTRA_IN="$EXTRA_IN -i follow$n.png"
     FOLLOW_F="$FOLLOW_F;[$LAST][$NI:v]overlay=x='if(lt(t-$st,0.4),1080-660*(1-pow(1-(t-$st)/0.4,3)),if(gt(t-$st,3.2),420+660*pow((t-$st-3.2)/0.4,2),420))':y=1192:enable='between(t,$st,$en)'[f$k]"; LAST="f$k"; NI=$((NI+1))
@@ -97,13 +97,18 @@ fi
 if [ -n "$FORMATO2" ]; then
   EXTRA_IN="$EXTRA_IN -loop 1 -framerate 30 -i banner.png -loop 1 -framerate 30 -i cta.png"
   CT=$(python3 -c "print(round($D-3,2))")
-  FOLLOW_F="$FOLLOW_F;[$LAST][$NI:v]overlay=0:0:enable='lt(t,${HOOK:-4})'[h1];[h1][$((NI+1)):v]overlay=0:0:enable='gte(t,$CT)'[h2]"; LAST="h2"
+  FOLLOW_F="$FOLLOW_F;[$LAST][$NI:v]overlay=0:${BAN_Y:-0}:enable='lt(t,${HOOK:-4})'[h1];[h1][$((NI+1)):v]overlay=0:${CTA_Y:-0}:enable='gte(t,$CT)'[h2]"; LAST="h2"
+fi
+if [ -n "$LAYOUT_INV" ]; then   # reação (b_pp) em cima 1080x740, vídeo reagido embaixo (1250 de altura a partir de y=670, degradê no topo dele)
+FC="[0:v]scale=1080:-2:flags=lanczos,crop=1080:1250:0:${TOPY:-250},fps=30,$RAMP[top];\
+[1:v]format=yuv420p[bot];color=c=black:s=1080x1920:r=30[bg];[bg][bot]overlay=0:0:shortest=0[t1];[t1][top]overlay=0:670:shortest=0[t2]$EXTRA_F$FOLLOW_F;[$LAST]format=yuv420p[v];$AUD"
+else
+FC="[0:v]scale=1080:-2:flags=lanczos,crop=1080:1250:0:${TOPY:-470},fps=30,format=yuv420p[top];\
+[1:v]$RAMP[bot];\
+color=c=black:s=1080x1920:r=30[bg];[bg][top]overlay=0:0:shortest=0[t1];[t1][bot]overlay=0:1180:shortest=0[t2]$EXTRA_F$FOLLOW_F;[$LAST]format=yuv420p[v];$AUD"
 fi
 ffmpeg -v error -y -i reagido.mp4 -stream_loop -1 -i b_pp.mp4 $EXTRA_IN -filter_complex \
-"[0:v]scale=1080:-2:flags=lanczos,crop=1080:1250:0:${TOPY:-470},fps=30,format=yuv420p[top];\
-[1:v]$RAMP[bot];\
-color=c=black:s=1080x1920:r=30[bg];[bg][top]overlay=0:0:shortest=0[t1];[t1][bot]overlay=0:1180:shortest=0[t2]$EXTRA_F$FOLLOW_F;[$LAST]format=yuv420p[v];\
-$AUD" \
+"$FC" \
 -map "[v]" -map "[a]" -t $D $ENC out/seg2.mp4
 echo "reação pronta"
 if [ -n "$FORMATO2" ]; then cp out/seg2.mp4 out/react_final.mp4; echo "FINAL OK"; exit 0; fi
