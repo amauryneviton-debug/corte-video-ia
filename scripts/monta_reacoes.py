@@ -19,11 +19,9 @@ for i, (t, nome) in enumerate(segs):
     fim = segs[i+1][0] if i+1 < len(segs) else dur + 1.0
     L = fim - t
     if nome.endswith('_src'):
-        # reação em loop (ida e volta) com zoom contínuo que "respira" (1,0 a 1,6, período ~14 s) em torno do rosto; src = recorte 1280x720 sem som
+        # reação em LOOP DIRETO do clipe inteiro com zoom contínuo que "respira" (1,0 a 1,6, período ~14 s) em torno do rosto; src = recorte 1280x720 sem som
         CX, CY = int(os.environ.get('CX', 650)), int(os.environ.get('CY', 330)); X0 = min(max(CX-525, 0), 229)
-        pp = os.path.join(tmp, nome + '_pp.mp4')
-        if not os.path.exists(pp):
-            run(['-i', os.path.join(RD, nome + '.mp4'), '-filter_complex', '[0:v]split[a][b];[b]reverse[r];[a][r]concat=n=2:v=1:a=0', *ENC, pp])
+        pp = os.path.join(RD, nome + '.mp4')   # clipe INTEIRO, em loop direto (toca do início ao fim e recomeça; sem ida e volta e sem recorte)
         FX, FY = (CX-X0)*2, CY*2
         z = "1.3-0.3*cos(2*PI*on/420)"
         vf = ("crop=1051:720:%d:0,scale=2102:1440,zoompan=z='%s':x='min(max(%d-iw/zoom/2,0),iw-iw/zoom)':y='min(max(%d-ih/zoom/2,0),ih-ih/zoom)':d=1:s=1080x740:fps=30" % (X0, z, FX, FY))
