@@ -1,0 +1,6 @@
+[
+ {"id":"s1","src":"dl/01/alt3.mp4","n":"01","ss":13.8,"d":12.0,"inst_db":-9,"pre":""},
+ {"id":"s2","src":"dl/02/video.mp4","n":"02","ss":35.0,"d":12.0,"inst_db":-9,"pre":""},
+ {"id":"s3","src":"dl/03/video.mp4","n":"03","ss":3.0,"d":12.0,"inst_db":-9,"pre":""},
+ {"id":"s4","src":"dl/04/full.mp4","n":"04","ss":36.8,"d":13.8,"inst_db":-13,"pre":"delogo=x=130:y=893:w=395:h=80,"}
+]

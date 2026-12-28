@@ -1,0 +1,75 @@
+[
+ {
+  "n": 1,
+  "link": "https://www.instagram.com/reel/DDeiqweuDPo/",
+  "arquivo": "dl/01/alt3.mp4",
+  "resolucao": "480x854",
+  "duracao": 60.4,
+  "perfil_post": "@morgvieiraa (legenda: 'Dono de tudo.' marca @shirleycarvalhaescantora)",
+  "conteudo": "cantora de vestido vinho louvando no púlpito da ADMAA (0-27s); depois a banda (27-60s)",
+  "trecho_sugerido": "13.8-25.8",
+  "nome": "Morgana Vieira",
+  "funcao": "cantora",
+  "dia": null
+ },
+ {
+  "n": 2,
+  "link": "https://www.instagram.com/reel/CW50QPwFCI_/",
+  "arquivo": "dl/02/video.mp4",
+  "status": "baixado (via Apify + CDN)",
+  "nome": "Gabriel de Jesus",
+  "funcao": null,
+  "dia": "não mostrar",
+  "resolucao": "720x1280",
+  "duracao": 60.1,
+  "perfil_post": "@gabrieldejezus_ofical (Gabriel de Jesus), legenda: Jesus está contigo, 2021",
+  "conteudo": "jovem de camisa cinza com microfone no púlpito, congregação de mãos levantadas",
+  "trecho_sugerido": "18s a 30s"
+ },
+ {
+  "n": 3,
+  "link": "https://www.instagram.com/reel/DCXbJ7TyCat/",
+  "arquivo": "dl/03/video.mp4",
+  "resolucao": "720x1280",
+  "duracao": 28.7,
+  "status": "baixado",
+  "perfil_post": "@nycollesilveiraofc_ (Nycolle Silveira), legenda: Quando Ele chegaaa, Parte 2",
+  "conteudo": "cantora de vestido azul louvando no meio da congregação (0-16s), depois só a igreja",
+  "trecho_sugerido": "3s a 14s",
+  "nome": null,
+  "funcao": "cantora?",
+  "dia": null
+ },
+ {
+  "n": 4,
+  "link": "https://www.instagram.com/reel/Df2Mmw4xT8G/",
+  "arquivo": "dl/04/full.mp4",
+  "resolucao": "720x1280",
+  "duracao": 62.0,
+  "status": "baixado (Apify + CDN, audio separado)",
+  "perfil_post": "@pr.marcelo.ribeiro (Marcelo Ribeiro), legenda: Pais coloquem ordem na sua casa",
+  "conteudo": "pregador de terno azul-claro no púlpito, telão Culto da Família; legenda Escute isso!!!! gravada no vídeo (cobrir)",
+  "trecho_sugerido": "37.2s a 50.5s (ápice: debaixo do meu telhado... aqui é casa de crente)",
+  "nome": "Pr. Marcelo Ribeiro?",
+  "funcao": "pregador",
+  "dia": "não mostrar"
+ },
+ {
+  "n": 5,
+  "arquivo": "dl/05/src.mov (enviado pelo usuário)",
+  "nome": "Pr. Marcos Vinicio",
+  "funcao": "PASTOR PRESIDENTE (não é preletor)",
+  "trecho": "8.3-23.3",
+  "obs": "esconder legenda OpusClip e marca d agua"
+ },
+ {
+  "n": 6,
+  "link": "https://www.instagram.com/reel/DgzzablxRmh/",
+  "arquivo": "dl/06/video.mp4",
+  "perfil": "@prlucielportela (Luciel Portela | Pastor)",
+  "nome": "Pr. Luciel Portela",
+  "funcao": "preletor 2",
+  "trecho": "44.7-59.7 (é um profeta...)",
+  "obs": "esconder texto Ponto e virgula e VIDMA"
+ }
+]

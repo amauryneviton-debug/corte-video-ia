@@ -1,0 +1,69 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Anton;src:url(anton.woff2)}
+@font-face{font-family:Bebas;src:url(bebas.woff2)}
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--d:12s}
+body{width:1080px;height:1920px;overflow:hidden;background:#0A1633;position:relative;font-family:Bebas,sans-serif;color:#fff}
+#bg{position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover;transform-origin:50% 40%;animation:kb var(--d) linear forwards}
+@keyframes kb{from{transform:scale(1.0)}to{transform:scale(1.08)}}
+.tint{position:absolute;inset:0;background:#0A1633;mix-blend-mode:color;opacity:.30}
+.shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,22,51,.85) 0%,rgba(10,22,51,.15) 13%,rgba(10,22,51,0) 42%,rgba(10,22,51,.55) 58%,rgba(6,12,28,.95) 76%,rgba(6,12,28,.98) 100%)}
+.leak{position:absolute;border-radius:50%;mix-blend-mode:screen;filter:blur(50px)}
+#l1{width:1400px;height:1400px;left:-560px;top:-360px;background:radial-gradient(closest-side,rgba(255,255,255,.95),rgba(110,150,255,.65) 45%,rgba(31,58,147,0));animation:l1 var(--d) linear forwards}
+@keyframes l1{0%{opacity:1;transform:translate(0,0) scale(1.5)}9%{opacity:.35}22%{opacity:0;transform:translate(150px,150px) scale(1)}34%{opacity:.85;transform:translate(420px,420px) scale(1.1)}46%{opacity:0;transform:translate(700px,640px)}70%{opacity:0;transform:translate(0,900px)}80%{opacity:.7;transform:translate(150px,700px) scale(1.2)}90%{opacity:.2}100%{opacity:1;transform:translate(500px,300px) scale(1.7)}}
+#l2{width:1000px;height:1600px;right:-480px;top:420px;background:radial-gradient(closest-side,rgba(190,210,255,.9),rgba(31,58,147,.5) 55%,rgba(31,58,147,0));animation:l2 var(--d) linear forwards}
+@keyframes l2{0%{opacity:.8}12%{opacity:0}50%{opacity:0;transform:translateY(0)}60%{opacity:.85;transform:translateY(-320px)}72%{opacity:0;transform:translateY(-520px)}100%{opacity:.7;transform:translateY(-700px)}}
+#l3{width:1600px;height:260px;left:-260px;top:880px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.75),rgba(120,160,255,.35) 50%,rgba(31,58,147,0));animation:l3 var(--d) linear forwards}
+@keyframes l3{0%,14%{opacity:0;transform:translateX(-900px)}20%{opacity:.9}28%{opacity:0;transform:translateX(900px)}100%{opacity:0;transform:translateX(900px)}}
+.flash{position:absolute;inset:0;background:#fff;animation:fl var(--d) linear forwards}
+@keyframes fl{0%{opacity:1}4%{opacity:0}96%{opacity:0}100%{opacity:1}}
+.grain{position:absolute;inset:0;background:url(grain.png);mix-blend-mode:overlay;opacity:.14}
+.ticker{position:absolute;top:70px;left:0;width:100%;height:74px;border-top:2px solid rgba(255,255,255,.75);border-bottom:2px solid rgba(255,255,255,.75);overflow:hidden;white-space:nowrap}
+.ticker .run{display:inline-block;font-size:56px;line-height:72px;letter-spacing:.06em;animation:tk var(--d) linear forwards}
+.ticker .run span{margin-right:30px}.ticker .run i{font-style:normal;color:#7f9bff;margin-right:30px}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-1300px)}}
+.kick{position:absolute;left:0;width:100%;top:1070px;text-align:center;font-size:58px;letter-spacing:.5em;padding-left:.5em;color:#cfdaff;animation:kk var(--d) linear forwards}
+@keyframes kk{0%,6%{opacity:0;letter-spacing:1em}14%{opacity:1;letter-spacing:.5em}96%{opacity:1}100%{opacity:0}}
+.name{position:absolute;left:0;width:100%;top:1140px;text-align:center;font-family:Anton;line-height:.92;text-transform:uppercase;text-shadow:0 8px 40px rgba(0,0,0,.6);animation:nm var(--d) linear forwards}
+.name .a{letter-spacing:.01em}.name .b{letter-spacing:.03em}
+@keyframes nm{0%,4%{opacity:0;filter:blur(30px);transform:scale(1.15)}11%{opacity:1;filter:blur(0);transform:scale(1)}96%{opacity:1;filter:blur(0)}100%{opacity:0;filter:blur(20px)}}
+.conf{position:absolute;left:0;width:100%;top:1610px;text-align:center;height:170px;animation:cf var(--d) linear forwards}
+@keyframes cf{0%,10%{opacity:0;transform:translateY(30px)}15%{opacity:1;transform:translateY(0)}96%{opacity:1}100%{opacity:0}}
+.conf .t{position:absolute;left:0;width:100%;top:32px;font-size:104px;letter-spacing:.04em}
+.conf svg{position:absolute;left:50%;top:0;transform:translateX(-50%)}
+.conf path{stroke:#fff;stroke-width:5;fill:none;stroke-linecap:round;stroke-dasharray:1500;stroke-dashoffset:1500;animation:dr var(--d) linear forwards}
+@keyframes dr{0%,13%{stroke-dashoffset:1500}22%{stroke-dashoffset:0}100%{stroke-dashoffset:0}}
+.side{position:absolute;right:40px;bottom:330px;writing-mode:vertical-rl;transform:rotate(180deg);font-size:30px;letter-spacing:.3em;opacity:.7}
+.side2{position:absolute;left:40px;top:330px;writing-mode:vertical-rl;font-size:30px;letter-spacing:.3em;opacity:.55}
+.logo{position:absolute;left:50%;bottom:44px;transform:translateX(-50%);height:74px;opacity:.92}
+#pcw{position:absolute;right:0px;top:var(--pt,850px);width:var(--pw,560px);display:none;animation:pcin var(--d) ease-out forwards}
+#pcw .glow{position:absolute;left:-15%;top:-6%;width:130%;height:80%;border-radius:50%;background:radial-gradient(closest-side,rgba(60,100,220,.55),rgba(31,58,147,.25) 55%,rgba(31,58,147,0))}
+#pcw img{position:relative;width:100%;display:block;-webkit-mask-image:none;mask-image:none}
+@keyframes pcin{0%,5%{opacity:0;transform:translateX(90px)}14%{opacity:1;transform:translateX(0)}96%{opacity:1}100%{opacity:0}}
+</style></head><body>
+<img id="bg">
+<div class="tint"></div><div class="shade"></div>
+<div class="leak" id="l1"></div><div class="leak" id="l2"></div><div class="leak" id="l3"></div>
+<div class="grain" id="gr"></div>
+<div id="pcw"><div class="glow"></div><img id="pc"></div>
+<div class="ticker"><div class="run">
+<span>JANEIRO PROFÉTICO</span><i>✦</i><span>24 A 31 DE JANEIRO</span><i>✦</i><span>JANEIRO PROFÉTICO</span><i>✦</i><span>24 A 31 DE JANEIRO</span><i>✦</i><span>JANEIRO PROFÉTICO</span><i>✦</i><span>24 A 31 DE JANEIRO</span><i>✦</i><span>JANEIRO PROFÉTICO</span><i>✦</i>
+</div></div>
+<div class="side2">JANEIRO PROFÉTICO · ADMAA</div>
+<div class="side">24—31 JAN · 24—31 JAN</div>
+<div class="kick" id="kick"></div>
+<div class="name"><div class="a" id="na"></div><div class="b" id="nb"></div></div>
+<div class="conf"><svg width="580" height="170" viewBox="0 0 580 170"><path d="M70,40 C150,6 450,4 530,44 C580,72 560,128 460,150 C340,172 160,170 80,138 C18,112 20,66 92,34 C120,22 150,16 175,14"/></svg><div class="t" id="cf"></div></div>
+<img class="logo" src="logo.png">
+<div class="flash"></div>
+<script>
+const C=JSON.parse(decodeURIComponent(location.hash.slice(1)));
+document.documentElement.style.setProperty('--d',C.d+'s');
+document.getElementById('kick').textContent=C.kick;
+const a=document.getElementById('na'),b=document.getElementById('nb');a.textContent=C.a;b.textContent=C.b;a.style.fontSize=C.fa+'px';b.style.fontSize=C.fb+"px";if(C.bm)b.style.marginTop=C.bm+"px";
+document.getElementById('cf').textContent=C.cf;
+if(C.cs){document.getElementById('cf').style.fontSize=C.cs+'px';document.getElementById('cf').style.top=(C.ct||46)+'px';}
+if(C.cw){const sv=document.querySelector('.conf svg');sv.setAttribute('width',C.cw);sv.setAttribute('preserveAspectRatio','none');}
+if(C.pc){const w=document.getElementById('pcw');w.style.display='block';document.getElementById('pc').src=C.pc;document.querySelector('.side').style.display='none';if(C.pt)w.style.setProperty('--pt',C.pt+'px');if(C.pw)w.style.setProperty('--pw',C.pw+'px');}
+</script>
+</body></html>

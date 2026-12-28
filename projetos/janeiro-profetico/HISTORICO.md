@@ -1,0 +1,143 @@
+# Histórico do projeto: cada pedido, cada ajuste e o porquê de cada decisão
+
+Tudo em ordem cronológica. As palavras exatas de cada pedido estão em `registro/conversa-completa.md`, e cada comando executado está em `registro/comandos.md`.
+
+---
+
+## Fase 1: Flyer "Culto da Palavra" (08/12/2026)
+
+| pedido | o que foi feito / entendimento |
+|---|---|
+| Criar flyer com o **Pr. Marcos Vinicio** (foto 1), usando local, data, horário e logo do flyer 2; tratar qualidade e resolução, mantendo as características | Montagem em HTML renderizada em 3240×4050; foto recortada; texto "CULTO DA Palavra · HOJE \| 19H", endereço e logo |
+| "Precisa ter **ambiência de culto**, fundo de igreja… melhora o recorte, está em baixa qualidade" | Fundo com clima de igreja e recorte refeito |
+| "Acima da orelha continua mal recortado… mais nitidez" | Borda da têmpora e da orelha limpa; foto 3× mais nítida |
+| Envio de foto em PNG de alta qualidade e **foto real da igreja** para o fundo | **v4 final**: PNG do pastor tratado e foto da igreja desfocada em tom azul-marinho |
+| "Ok concluímos, ótimo trabalho" | Arquivos em `flyer/` e scripts em `projetos/flyer-culto-da-palavra/scripts/` |
+
+---
+
+## Fase 2: Vídeo "Janeiro Profético" (28/12/2026)
+
+### Ideia (14:57)
+> "Vou te mandar links do Instagram ou TikTok com um trecho do louvor de cada cantor e pregação de cada preletor para você montar um vídeo com prévias de cada um… uma locução profissional apresentando Janeiro Profético, anunciando cada convidado."
+> "Vou te mandando, você vai dando início, mas **aguarde eu indicar o término** do envio dos links."
+
+**Entendimento:** cada convidado é processado assim que o link chega, mas a montagem final só acontece no fim. Essa regra foi seguida até o "pode fechar".
+
+### Envio dos convidados e regras gerais
+| hora | pedido | decisão |
+|---|---|---|
+| 14:58–15:08 | Links 1, 2 e 3 (cantores). "Tenta baixar." | Instagram bloqueou o yt-dlp. Usamos o conector **Apify** (instagram-reel-scraper) e liberamos o host da CDN na rede do ambiente |
+| 15:07 | "**Tratar a imagem**, alta resolução, e **tratar o som**: instrumentos ao fundo, **voz limpa como se estivesse microfonada**; transições e efeitos **profissionais**" | Filtro de imagem padrão (nitidez, redução de ruído, contraste, tom azul); voz separada do instrumental (stems), com EQ, compressor e de-esser; instrumental mais baixo |
+| 15:08 | "Gabriel de Jesus: **não precisa pôr quando irá cantar ou pregar**" | Nenhum convidado mostra data; só nome e "CONFIRMADO!" |
+| 15:14 | Referência de estilo (TikTok `ZSt2wYDYJ`) para os cantores | Copiamos a estrutura: faixa correndo no topo, nome grande em 2 linhas, selo "CONFIRMADA!" com círculo à mão, luzes, foto que aparece |
+| 15:15–15:16 | "**Cores da igreja**: paleta azul, branco e preto, veja na logo" | #1F3A93, #0A1633, #FFFFFF, #0A0A0A. **Sem dourado** e sem o âmbar da referência |
+| 15:20 | Link 4, o 1º pregador. "Pegue o **ponto alto, o ápice**" | Escolha do trecho de maior intensidade; o script `plan6.py` mede a energia da voz |
+| 15:22 | "Me dê uma amostra" | Primeira amostra |
+| 15:29 | "Coloque os **3 cantores**… voz sobressair… ápice de cada parte" | Amostra com Morgana, Gabriel, Nycolle e Pr. Marcelo |
+| 16:00 | "A primeira cantora chama-se **Morgana Vieira**" | Nome corrigido |
+| 16:06 | Vídeo .mov do **Pr. Marcos Vinicio**: "primeiro na lista de pastores, mas **não como pregador confirmado**, e sim como o **presidente**; no vídeo dele a **legenda não deixe aparecer**" | Selo "PASTOR PRESIDENTE"; legenda queimada coberta com faixa desfocada e escurecida, mais recorte do quadro |
+| 16:32 | Link do **Pr. Luciel Portela**. "O primeiro preletor é o Marcelo, agora é o Luciel" | Ordem: Marcos (presidente) → Marcelo → Luciel |
+| 16:54 | "Um pouco de **zoom para o rosto**… aumenta um pouco o **volume da voz**" | Zoom de 1,25 a 1,5× acompanhando o rosto (`zoom.py`); instrumental −14 dB nos cantores e −17/−18 dB nos pregadores |
+| 17:14 | Foto do **Pr. Stefani Santos** (sem vídeo) | Segmento de 5 s com foto e movimento lento |
+| 17:15 | "**Vozes mais nítidas e altas**; vou mandar uma **música de fundo** para todo o vídeo; em cada fala ou canto a música **abaixa** e depois se restabelece; a **locução** apresenta todos" | Mixagem automática (`audio6.py`) com sobe/desce da música |
+| 17:16 | "Pode ficar um pouco **menor a apresentação de cada um**, para caberem todos num vídeo curto" | Segmentos de 5 a 10 s |
+| 17:19 | Foto do **Pr. Robson Maldonado** | Recorte sobre o fundo da igreja |
+| 17:22–17:23 | Link "Pr Milmer Araújo", depois "Milmer **não é pastor, é Evangelista (Ev.)**" | "EV. MILMER ARAÚJO" e locução "Evangelista" |
+| 17:25 | Foto do **Ev. Isaías Silva** | Foto |
+| 17:28 | Link do **Ev. Paulo Júnior** | Vídeo |
+| 17:31 | Foto do **Pr. R. V. Silva** | Foto |
+| 17:32 | TikTok `ZStjMRWTu`: "nas falas dos pregadores, de fundo, quero essa **base musical**: alta fora da fala e baixa na hora da fala" | Tema "batalha" a partir do Pr. Marcos |
+| 17:49 | "**Altere, é igual o fundo das fotos**" (Isaías) | Isaías recortado e colocado sobre o **mesmo fundo de igreja** dos outros |
+
+### Versão com locução (v6)
+Locução ElevenLabs (voz **Daniel Mercer**, modelo eleven_v4) apresentando o evento e cada convidado; ordem completa; segmentos curtos.
+
+### v7: nomes padronizados e fotos no canto (18:31)
+> "Estou mandando as fotos dos mesmos preletores e cantores… **diminua o nome**… botar **todos os nomes padrão**. E naqueles que são **vídeo**, colocar essas **fotos tratadas por trás do nome**… estrategicamente num **canto**, para não atrapalhar o vídeo."
+
+- Nomes com tamanho único: Anton 150 px nas duas linhas. Quando a 2ª linha tem acento (ARAÚJO, JÚNIOR), há 14 px a mais de espaço.
+- Foto recortada no canto direito, atrás do nome, em todos os segmentos de vídeo.
+- O usuário escreveu "Gabriel Silva". Mantivemos "Gabriel de Jesus" e perguntamos; depois veio a confirmação: **"É Gabriel de Jesus mesmo"**.
+
+### v8 e v9: correções de recorte
+| pedido | correção |
+|---|---|
+| "**Gola manchada**" (Gabriel) | Mancha da gola fechada; halo branco no pescoço e entre o braço e o corpo removido |
+| "**Falha de recorte na cabeça**" (Morgana) | Cabeça e tranças refeitas. A letra "E" da parede comia as tranças, então foi criada uma máscara da letra |
+| Imagem do flyer: "**Presidente Marcos Vinicio**" | Foto do flyer (`flyer/pastor-tratado.png`) usada no canto do segmento do Pr. Marcos |
+
+### v10: música nova, recortes por matting e foto opaca (19:02–19:36)
+- TikTok `ZStjyvfBU`: "tira o fundo da abertura e coloca **esse áudio**; nos cantores **abaixa**, deixa eles cantarem, **nos intervalos sobe**, e fica nessa alternância; na pregação **mantém**". O áudio virou `build/musica_abertura.wav`.
+- "Essas 3 fotos ficaram com **falha no recorte**, e a **máscara acabou sobrepondo a camada principal**". Recortes de Morgana, Gabriel e Nycolle refeitos com PyMatting e correções manuais. A foto do canto ficou **opaca**, escurecendo para azul-marinho embaixo, porque antes ela era semitransparente sobre o vídeo.
+- "A música de fundo do pregador, **deixa ela passar pelas pregações**, volume um pouco mais baixo, **pode deixar rolar direto**". O tema "batalha" toca contínuo a −12 dB por baixo das falas.
+- "**Antes de gerar o vídeo final, confira minuciosamente as falhas**, a foto original para o recorte, veja se está tudo 100%". Todos os 8 recortes foram conferidos com zoom contra as originais.
+
+### v11: cabelo, topo da cabeça e pronúncia (20:07)
+| pedido | correção | como |
+|---|---|---|
+| Morgana: "o **cabelo lateral** está um pouquinho cortado" | Borda esquerda das tranças refeita | A borda estava cortada em linha reta na letra "E". Medimos linha a linha onde a trança começa, pelo brilho, e refizemos a borda seguindo a trança |
+| Robson: "no **topo da cabeça** ficou aparecendo o **fundo do PNG**" | Xadrez removido | A foto original era um PNG salvo como JPG, com o xadrez "falso" gravado na imagem. Removemos os pixels cinza e brancos da borda do topo |
+| "A locução fala **Stephanie**, o certo é **Stefani**" | Fala regravada | Primeira tentativa: "Stêfani" |
+
+### v12: pedaços de palavra na locução (20:38)
+> "Quando termina de falar o nome… está ficando um **'pá'**… dependendo do nome fica um **resto de palavra**. Confira minuciosamente."
+
+**Causa:** a locução foi gravada numa faixa só (`vo/locucao.mp3`) e cortada por nome. Os cortes seguiam marcações aproximadas e pegavam o começo da palavra seguinte, como o "pa" de "pastor", o "ja" de "janeiro" ou o "Ni" de "Nicole". Também havia o problema contrário: começos engolidos ("…stor", "Tor" no R. V. Silva).
+**Solução:**
+- medimos o volume a cada 10 ms;
+- achamos as **pausas reais** entre os nomes;
+- refizemos os 14 cortes dentro dessas pausas, com fade de 15 ms na entrada e 60 ms na saída.
+
+Cada corte foi conferido por transcrição automática e medição de silêncio no final. O Pr. Marcos ganhou a frase inteira: "com a presença do nosso pastor presidente, pastor Marcos Vinicio".
+
+### v13: tônica do Stefani (21:11)
+> "A **tônica tem que ser no FA**. Stefani, não Stephanie."
+
+Texto enviado à voz: **"Estefâni"**. Na medição de altura e duração das sílabas, o "fa" ficou a sílaba mais longa, mais forte e mais aguda; na versão anterior era o "te". Arquivo: `vo/stefani8.mp3`.
+
+### v14: horário (21:12)
+> "Coloque na **locução** e na **imagem final** o horário: **a partir das 19 horas**."
+
+- Cartão final: linha **"A PARTIR DAS 19H"** abaixo da data, no azul claro de "PROFÉTICO".
+- Locução final **regravada inteira**, para a entonação ficar natural: "Janeiro Profético! De 24 a 31 de janeiro, a partir das 19 horas. Rua Euclides Ramos, Lote 1179, Joaquim de Oliveira. Venha e traga a sua família!" Arquivo: `vo/outro19.mp3`.
+- Encerramento passou de 11,2 para 14 s; o vídeo ficou com 1:54.
+
+### Montagem final (21:25)
+> "Pode fechar a montagem final, a lista terminou."
+
+- Conferência final com quadros de todos os segmentos: nomes, selos, fotos e cartões.
+- Sem quadros pretos.
+- −12 LUFS, pico em −1,1 dB.
+
+Exportações:
+- `janeiro-profetico-admaa-final.mp4`, com 295 MB, em qualidade máxima. Fica só com o usuário, porque passa do limite do GitHub.
+- `video/janeiro-profetico-admaa-whatsapp.mp4`, com 74 MB, no GitHub.
+
+### Guardar tudo (21:53)
+> "Esse projeto vai ser repetido… podemos voltar e fazer ajuste, incluir ou remover pessoa, ou fazer outro vídeo para outra festividade ou congresso. Guardar cada passo, cada ajuste, cada comando, cada pedido, cada entendimento."
+
+Tudo foi salvo em `projetos/janeiro-profetico/`:
+- guia (`README.md`);
+- este histórico;
+- conversa completa;
+- todos os comandos;
+- scripts, já ajustados para rodar de qualquer pasta;
+- fontes originais;
+- recortes, locuções e músicas;
+- as 14 partes prontas do vídeo e o áudio final.
+
+**Teste feito:** a partir da cópia salva, o áudio final foi refeito e saiu **idêntico** ao original. Os modelos visuais também renderizaram corretamente.
+
+---
+
+## Ferramentas e serviços usados
+- **ElevenLabs**: locução. Voz Daniel Mercer `uMk2ijhneJaRm2sKMgdi`, modelo `eleven_v4`, flow `AKuUfG39BkNAQ43PbM9e`.
+- **Apify**: download de reels do Instagram.
+- **yt-dlp**: TikTok e Instagram, quando não bloqueia.
+- **Higgsfield separate_stems** (htdemucs): separação de voz e instrumental. Os créditos acabaram depois, e por isso os stems prontos estão guardados.
+- **faster-whisper**: transcrição para conferir falas e cortes.
+- **ffmpeg**: tratamento de imagem e som, e montagem.
+- **Playwright/Chromium**: renderização dos modelos HTML quadro a quadro.
+- **OpenCV + PyMatting**: recortes.
+- Não funcionaram: remoção de fundo paga (Higgsfield sem créditos, Canva pede plano pago) e download de modelos de recorte (bloqueado).

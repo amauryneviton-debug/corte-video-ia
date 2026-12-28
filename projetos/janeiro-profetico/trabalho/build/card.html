@@ -1,0 +1,79 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Anton;src:url(anton.woff2)}
+@font-face{font-family:Bebas;src:url(bebas.woff2)}
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--d:4s}
+body{width:1080px;height:1920px;overflow:hidden;background:#0A1633;position:relative;font-family:Bebas,sans-serif;color:#fff}
+.bgi{position:absolute;inset:0;background:url(igreja_bg.jpg) center/cover;animation:kb var(--d) linear forwards}
+@keyframes kb{from{transform:scale(1.12)}to{transform:scale(1.0)}}
+.tint{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,rgba(10,22,51,.55),rgba(6,12,28,.92) 75%)}
+.leak{position:absolute;border-radius:50%;mix-blend-mode:screen;filter:blur(50px)}
+#l1{width:1500px;height:1500px;left:-700px;top:-500px;background:radial-gradient(closest-side,rgba(255,255,255,.9),rgba(110,150,255,.6) 45%,rgba(31,58,147,0));animation:l1 var(--d) linear forwards}
+@keyframes l1{0%{opacity:.9;transform:translate(0,0)}35%{opacity:.15;transform:translate(300px,300px)}100%{opacity:.6;transform:translate(900px,900px)}}
+#l3{width:1700px;height:300px;left:-300px;top:820px;background:radial-gradient(closest-side,rgba(255,255,255,.8),rgba(120,160,255,.35) 50%,rgba(31,58,147,0));animation:l3 var(--d) linear forwards}
+@keyframes l3{0%,10%{opacity:0;transform:translateX(-1000px)}22%{opacity:.95}36%{opacity:0;transform:translateX(1000px)}100%{opacity:0;transform:translateX(1000px)}}
+.grain{position:absolute;inset:0;background:url(grain.png);mix-blend-mode:overlay;opacity:.14}
+.flash{position:absolute;inset:0;background:#fff;animation:fl var(--d) linear forwards}
+.logo{position:absolute;left:50%;transform:translateX(-50%)}
+.c{position:absolute;left:0;width:100%;text-align:center}
+.line{position:absolute;left:50%;height:3px;background:#fff;transform:translateX(-50%)}
+/* INTRO */
+.intro .logo{top:430px;height:150px;animation:lg var(--d) ease-out forwards}
+@keyframes lg{0%,8%{opacity:0;transform:translate(-50%,20px)}22%{opacity:1;transform:translate(-50%,0)}100%{opacity:1}}
+.intro .t1{top:700px;font-family:Anton;font-size:250px;line-height:1;letter-spacing:.02em;animation:t1 var(--d) ease-out forwards}
+.intro .t2{top:950px;font-family:Anton;font-size:190px;line-height:1;letter-spacing:.06em;color:#9fb4ff;animation:t2 var(--d) ease-out forwards}
+@keyframes t1{0%,12%{opacity:0;filter:blur(30px);transform:scale(1.2)}30%{opacity:1;filter:blur(0);transform:scale(1)}100%{transform:scale(1.04)}}
+@keyframes t2{0%,20%{opacity:0;filter:blur(30px);transform:scale(1.2)}38%{opacity:1;filter:blur(0);transform:scale(1)}100%{transform:scale(1.04)}}
+.intro .line{top:1200px;width:0;animation:ln var(--d) ease-out forwards}
+@keyframes ln{0%,35%{width:0}55%{width:640px}100%{width:640px}}
+.intro .t3{top:1240px;font-size:96px;letter-spacing:.12em;padding-left:.12em;animation:t3 var(--d) ease-out forwards}
+.intro .t4{top:1370px;font-size:50px;letter-spacing:.35em;padding-left:.35em;color:#cfdaff;animation:t3b var(--d) ease-out forwards}
+@keyframes t3{0%,42%{opacity:0;transform:translateY(30px)}58%{opacity:1;transform:none}100%{opacity:1}}
+@keyframes t3b{0%,52%{opacity:0;transform:translateY(30px)}68%{opacity:1;transform:none}100%{opacity:1}}
+.intro .flash{animation-name:fli}
+@keyframes fli{0%{opacity:1}6%{opacity:0}93%{opacity:0}100%{opacity:1}}
+/* OUTRO */
+.outro .k{top:470px;font-size:60px;letter-spacing:.45em;padding-left:.45em;color:#cfdaff;animation:o1 var(--d) ease-out forwards}
+.outro .t1{top:570px;font-family:Anton;font-size:230px;line-height:1;animation:o1 var(--d) ease-out forwards}
+.outro .t2{top:800px;font-family:Anton;font-size:175px;line-height:1;letter-spacing:.06em;color:#9fb4ff;animation:o2 var(--d) ease-out forwards}
+@keyframes o1{0%,5%{opacity:0;filter:blur(25px)}20%{opacity:1;filter:blur(0)}88%{opacity:1}100%{opacity:0}}
+@keyframes o2{0%,12%{opacity:0;filter:blur(25px)}27%{opacity:1;filter:blur(0)}88%{opacity:1}100%{opacity:0}}
+.outro .line{top:1030px;width:640px;animation:o2 var(--d) ease-out forwards}
+.outro .t3{top:1070px;font-size:100px;letter-spacing:.1em;padding-left:.1em;animation:o3 var(--d) ease-out forwards}
+.outro .t5{top:1195px;font-size:64px;letter-spacing:.14em;padding-left:.14em;color:#9fb4ff;animation:o3 var(--d) ease-out forwards}
+.outro .t4{top:1310px;font-size:44px;letter-spacing:.12em;line-height:1.35;color:#dfe6ff;animation:o3 var(--d) ease-out forwards}
+@keyframes o3{0%,25%{opacity:0;transform:translateY(25px)}40%{opacity:1;transform:none}88%{opacity:1}100%{opacity:0}}
+.outro .logo{top:1560px;height:140px;animation:o3 var(--d) ease-out forwards}
+.outro .flash{animation-name:flo}
+@keyframes flo{0%{opacity:1}7%{opacity:0}100%{opacity:0}}
+.black{position:absolute;inset:0;background:#000;opacity:0}
+.outro .black{animation:bk var(--d) linear forwards}
+@keyframes bk{0%,90%{opacity:0}100%{opacity:1}}
+</style></head><body>
+<div class="bgi"></div><div class="tint"></div>
+<div class="leak" id="l1"></div><div class="leak" id="l3"></div>
+<div class="grain" id="gr"></div>
+<div id="intro" class="intro" style="display:none">
+ <img class="logo" src="logo.png">
+ <div class="c t1">JANEIRO</div><div class="c t2">PROFÉTICO</div>
+ <div class="line"></div>
+ <div class="c t3">24 A 31 DE JANEIRO</div>
+ <div class="c t4">ADMAA</div>
+ <div class="flash"></div>
+</div>
+<div id="outro" class="outro" style="display:none">
+ <div class="c k">VEM AÍ</div>
+ <div class="c t1">JANEIRO</div><div class="c t2">PROFÉTICO</div>
+ <div class="line"></div>
+ <div class="c t3">24 A 31 DE JANEIRO</div>
+ <div class="c t5">A PARTIR DAS 19H</div>
+ <div class="c t4">RUA EUCLIDES RAMOS, LOTE 1179<br>JOAQUIM DE OLIVEIRA</div>
+ <img class="logo" src="logo.png">
+ <div class="flash"></div><div class="black"></div>
+</div>
+<script>
+const C=JSON.parse(decodeURIComponent(location.hash.slice(1)));
+document.documentElement.style.setProperty('--d',C.d+'s');
+document.getElementById(C.mode).style.display='block';
+</script>
+</body></html>
