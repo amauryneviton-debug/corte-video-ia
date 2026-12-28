@@ -141,3 +141,20 @@ Tudo foi salvo em `projetos/janeiro-profetico/`:
 - **Playwright/Chromium**: renderização dos modelos HTML quadro a quadro.
 - **OpenCV + PyMatting**: recortes.
 - Não funcionaram: remoção de fundo paga (Higgsfield sem créditos, Canva pede plano pago) e download de modelos de recorte (bloqueado).
+
+---
+
+## Fase 3: Banner para post e stories (28/12, depois do vídeo)
+> "Agora quero criar um flyer, um banner para post do Instagram e WhatsApp, que sirva até para os stories… com as mesmas informações e pessoas… o **pastor presidente**, aí vem os **cantores** e **pregadores**, tudo estrategicamente organizado."
+
+O áudio transcreveu "presidente do Slack", mas o usuário corrigiu para "pastor presidente".
+
+- Foram feitos dois tamanhos com o mesmo conteúdo: stories 9:16 e post 4:5.
+- Hierarquia:
+  1. Título "JANEIRO PROFÉTICO", data, "A partir das 19h" e endereço no topo à esquerda.
+  2. Pr. Marcos Vinicio grande à direita, com a faixa "PASTOR PRESIDENTE".
+  3. Fileira com os 3 cantores, em cards maiores.
+  4. Grade 4×2 com os 8 pregadores.
+  5. Rodapé "Venha e traga a sua família!".
+- Fotos: os mesmos recortes já aprovados no vídeo, padronizados por altura da cabeça, com cards de fundo azul e nome em duas linhas. O Pr. Stefani, que só tinha flyer, foi recortado da foto original.
+- Scripts e explicação em `banner/README.md`.
