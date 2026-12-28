@@ -158,3 +158,20 @@ O áudio transcreveu "presidente do Slack", mas o usuário corrigiu para "pastor
   5. Rodapé "Venha e traga a sua família!".
 - Fotos: os mesmos recortes já aprovados no vídeo, padronizados por altura da cabeça, com cards de fundo azul e nome em duas linhas. O Pr. Stefani, que só tinha flyer, foi recortado da foto original.
 - Scripts e explicação em `banner/README.md`.
+
+### Revisão do banner (v2)
+> "Tem pregadores da fila de baixo que só aparece o pescoço… no mínimo enquadrar do ombro para cima… esse quadrado não precisa… o pastor presidente maior ficou melhor… endereço, data e horário no rodapé… aproximar os rostos… se estiver suado ou brilhoso, dar uma tratada… como se fosse tirado em estúdio."
+> E, durante o trabalho: "Revise para não ficar forçado… não ficar embaçado ou mudar a feição… alta resolução, não HDR no máximo… revise minuciosamente o recorte e a pele."
+
+- Medi de novo a cabeça de cada um e padronizei o busto do ombro para cima, todos com a cabeça do mesmo tamanho.
+- Tirei os cards: as pessoas ficam recortadas soltas no fundo, com fade suave embaixo.
+- Pastor grande nos dois formatos, com a faixa "PASTOR PRESIDENTE" na coluna do título.
+- Data, horário e endereço foram para o rodapé. No topo ficaram o título e "Venha e traga a sua família!".
+- Tratamento de pele em três tentativas:
+  1. Forte: manchas alaranjadas e aspecto de plástico. Descartada.
+  2. Média: ainda suavizava. Descartada.
+  3. Final: só reduz o reflexo, sem suavizar, com nitidez fina. Conferida pessoa por pessoa, antes e depois.
+- Corrigido o contorno escuro do recorte, que era resto do fundo original na borda.
+- Corrigida a linha vertical ao lado do pastor, causada pela sombra cortada pela máscara.
+- Pr. Stefani: corrigido o tom roxo da luz do palco.
+- Limite: as fotos de origem da Nycolle, do Pr. Marcelo e do Pr. Stefani têm pouca resolução. Ficaram nítidas o quanto a foto permite, sem inventar detalhe.

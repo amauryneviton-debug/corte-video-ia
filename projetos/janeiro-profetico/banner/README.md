@@ -1,31 +1,43 @@
-# Banner Janeiro Profético (post e stories)
+# Banner Janeiro Profético (post e stories) – versão 2, aprovada para revisão
 
 Arquivos finais em `/banner`:
-- `janeiro-profetico-stories.jpg`: 2160×3840, proporção 9:16 (stories e status do WhatsApp)
-- `janeiro-profetico-post.jpg`: 2160×2700, proporção 4:5 (feed do Instagram e WhatsApp)
+- `janeiro-profetico-stories.jpg`: 2160×3840 (9:16, stories e status)
+- `janeiro-profetico-post.jpg`: 2160×2700 (4:5, feed)
 
-Ordem pedida pelo usuário: **pastor presidente em destaque**, depois os **cantores**, depois os **pregadores**, tudo organizado.
+A primeira versão, com cards azuis, está em `v1/` só como histórico.
+
+## Pedidos do usuário que definem esta versão
+1. Ordem: pastor presidente em destaque, depois cantores, depois pregadores.
+2. Cada pessoa enquadrada **do ombro para cima**, todas no mesmo tamanho e alinhadas, nunca só a cabeça ou o pescoço. Rostos mais próximos.
+3. **Sem moldura ou quadrado azul** atrás das pessoas: recorte solto direto no fundo.
+4. **Pastor presidente grande**, como no stories da v1.
+5. **Data, horário e endereço no rodapé.** Em cima ficam o título e os avisos ("Venha e traga a sua família!").
+6. Tratar o brilho do suor e da oleosidade, mas **sem parecer forçado**: sem desfocar, sem mudar a feição e sem aspecto de HDR.
 
 ## Como refazer
 ```bash
 cd projetos/janeiro-profetico/banner
-python3 tiles.py            # gera tile_<id>.png (retrato de cabeça e ombros de cada convidado)
-python3 banner.py story     # gera banner_story.html
-python3 banner.py post      # gera banner_post.html
-node shot.js banner_story.html 1080 1920 story_2x.png 2
-node shot.js banner_post.html  1080 1350 post_2x.png 2
+export PYTHONPATH=.
+python3 -c "import bust; bust.make_pres(); [bust.make(k) for k in bust.F if k!='p0']"
+python3 banner2.py story && python3 banner2.py post
+node shot.js banner2_story.html 1080 1920 story_2x.png 2
+node shot.js banner2_post.html  1080 1350 post_2x.png 2
+python3 ba.py s2 p5            # comparação antes e depois do tratamento (ba.jpg)
 ```
+Os caminhos de `F` em `bust.py` apontam para a pasta de trabalho temporária da sessão. Para refazer, troque-os pelos arquivos em `../trabalho/dl/...`.
 
-## Onde mexer
-- **Nomes e ordem:** listas `CANT` e `PREG` no topo de `banner.py`. Cada item é (id da foto, linha 1, linha 2).
-- **Incluir pessoa:** colocar o recorte PNG e adicionar uma linha em `F` no `tiles.py`: (arquivo, topo do cabelo, queixo, centro do rosto), em pixels da foto original. Depois adicionar a pessoa em `CANT` ou `PREG`. Com 9 pregadores fica 4+4+1; o ideal é ajustar para 3×3 ou 5+4.
-- **Ajuste fino do enquadramento:** `tadj.json`, com `z` (zoom), `dx` e `dy` medidos em alturas de cabeça. Exemplo: o Stefani usa `z` 0.8.
-- **Posições e tamanhos:** dicionário `L` em `banner.py`, com uma versão para story e outra para post.
-- **Pastor presidente:** `pres.png`, que é o mesmo recorte do flyer (`flyer/pastor-tratado.png`). Fica alinhado à direita.
-- **Pr. Stefani:** recortado da foto dele (`dl/07/foto.jpg`) com `cut_p3.py`, usando GrabCut e PyMatting.
+## bust.py: como cada pessoa é tratada
+- `F[id] = (arquivo, topo do cabelo, queixo, centro do rosto)`, em pixels da foto original. Tudo é calculado a partir da altura da cabeça `h`.
+- Recorte: largura de 2,7h, começando 0,22h acima do cabelo e terminando um pouco abaixo dos ombros. Saída em 900×770, com fade na base e nas laterais.
+- **Limpeza da borda (`fill_bg`)**: troca a cor dos pixels da borda do recorte pela cor do interior. Isso tira a franja escura que sobrava do fundo original.
+- **Tratamento (`retouch`), propositalmente leve:**
+  - reduz apenas o reflexo, isto é, ponto mais claro que a vizinhança e com pouca cor, dentro da pele do rosto, e devolve a cor típica da pele;
+  - **não** suaviza a pele;
+  - aplica uma nitidez fina (0,45), sem tocar na borda.
+  A primeira tentativa, com suavização forte e cor puxada da vizinhança, criou manchas e aspecto de plástico, e foi descartada.
+- `badj.json`: ajustes por pessoa. `z` = zoom, `dx`/`dy` = deslocamento em alturas de cabeça, `wb` = correção de cor. O Pr. Stefani usa `wb` [0.97, 1.03, 0.88] para tirar o roxo da luz do palco.
 
-## Decisões
-- Mesma identidade do vídeo: fundo da igreja em azul-marinho, fontes Anton e Bebas, branco e azul claro #9fb4ff, sem dourado.
-- A pedido, nenhum convidado mostra o dia em que participa.
-- No stories, o conteúdo fica entre as faixas de cima e de baixo que o Instagram cobre. O rodapé tem apenas "Venha e traga a sua família!".
-- Endereço e horário ficam no topo, junto do título, para tudo caber sem apertar os convidados.
+## banner2.py
+- Listas `CANT` e `PREG`: (id, primeiro nome, sobrenome). O nome sai em uma linha, com o sobrenome em azul claro.
+- Dicionário `L` por formato: posições, larguras dos bustos (`w`), espaçamento (`step`), colunas e altura de linha.
+- Não usar `drop-shadow` junto com `mask-image` no mesmo elemento: a sombra fica cortada e aparece uma linha vertical ao lado do pastor.
