@@ -31,7 +31,7 @@ Regra: o gancho precisa funcionar **sozinho**, porque no feed só aparece a prim
 Para **cada ângulo** (3 no total):
 - 5 ganchos diferentes.
 - 3 textos principais completos (curto, médio, longo) com título e CTA.
-- 1 legenda de post orgânico.
+- 1 legenda de post orgânico, com a palavra de busca (`.claude/skills/agencia/conhecimento/instagram.md`, seção "Palavra de busca").
 - Lista de objeções que cada texto quebra.
 - Marque cada peça com um código (`A1-G2-T1`) para rastrear o desempenho depois.
 
