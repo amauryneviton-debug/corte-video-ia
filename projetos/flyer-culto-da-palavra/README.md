@@ -9,3 +9,11 @@ Scripts (`scripts/`):
 - `shot.js`: renderiza em 3× com Playwright.
 
 A conversa completa da criação do flyer está no começo de `projetos/janeiro-profetico/registro/conversa-completa.md`.
+
+## Último Culto da Palavra (29/12/2026)
+Pedido: "Hoje é o último culto da palavra na ADMAA, crie um flyer para isso apenas com o Pr. Presidente, mesmo endereço, às 19:00."
+
+- Mesma arte aprovada da v4, com o título "**ÚLTIMO** CULTO DA / Palavra". "ÚLTIMO" fica em branco e negrito, e o resto da linha em dourado. A linha usa espaçamento .42em para não encostar na manga do pastor.
+- Arquivos: `flyer/ultimo-culto-da-palavra-post.jpg` (3240×4050) e `flyer/ultimo-culto-da-palavra-stories.jpg` (2160×3840).
+- Script: `ultimo/make_ultimo.py post|story`, seguido de `node ultimo/shot.js ultimo_<fmt>.html 1080 <1350|1920> saida.png <escala>`.
+- Para outro culto, troque o texto do `.title`, a data em `HOJE` e o horário.
