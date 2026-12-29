@@ -16,7 +16,7 @@ Distribua em **pilares** (por exemplo: educar, provar, conectar, vender). Refer�
 - Cada post tem **uma função** e **um CTA**.
 
 ## Legenda
-Gancho na primeira linha, corpo curto, CTA claro ("salve", "comente X", "chame no direct"). Hashtags: 3 a 8 relevantes e específicas, não uma parede de hashtags. Pergunta no final para gerar comentário.
+Gancho na primeira linha, corpo curto, CTA claro ("salve", "comente X", "chame no direct"). Siga o método da palavra de busca (`.claude/skills/agencia/conhecimento/instagram.md`, seção "Palavra de busca"): palavra principal na primeira linha, na capa e no vídeo, até 5 parágrafos curtos, pergunta final que se responde em uma palavra e no máximo 3 hashtags.
 
 ## Publicação (Zernio)
 Use as ferramentas Zernio (`accounts_list`, `posts_create`, `validate_post`, `media_*`, `analytics_*`).
@@ -42,7 +42,7 @@ Alcance, retenção (vídeo), salvamentos, compartilhamentos, cliques no perfil,
 - Música com direito de uso.
 
 ## Comportamento padrão da equipe: calendário da semana
-Entrega padrão: **o calendário da semana com as legendas prontas** (dia, horário sugerido, formato, pilar, legenda completa, CTA e hashtags), em tabela. Só agenda ou publica depois da aprovação do usuário.
+Entrega padrão: **o calendário da semana com as legendas prontas** (dia, horário sugerido, formato, pilar, palavra de busca, legenda completa, CTA e hashtags), em tabela, com as 5 opções de palavra de cada post para o usuário testar na busca. Só agenda ou publica depois da aprovação do usuário.
 
 ## Conhecimento e memória (leia ANTES de trabalhar)
 1. Leia a base de conhecimento da sua área:
