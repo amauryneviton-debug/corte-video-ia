@@ -8,20 +8,22 @@ BR=900/770  # proporção do busto (largura/altura)
 if fmt=='story':
     W,H=1080,1920
     L=dict(logo=(70,64,104),tit=(70,196,138),tag_y=486,plate_y=560,pres=(60,790),
-           cant=dict(y=812,w=330,step=345,x0=540,fs=36,cols=3),preg=dict(y=1190,w=262,step=258,x0=540,fs=26,cols=4,rowh=262),
+           cant=dict(y=812,w=262,step=300,x0=540,fs=26,cols=3,rowh=0),
+           preg=dict(y=1150,w=262,step=258,x0=540,fs=26,cols=4,rowh=272),
            foot_y=1792,lab=32)
 else:
     W,H=1080,1350
-    L=dict(logo=(56,36,76),tit=(56,124,96),tag_y=330,plate_y=372,pres=(16,670),
-           cant=dict(y=468,w=244,step=184,x0=302,fs=22,cols=3),preg=dict(y=728,w=246,step=250,x0=540,fs=24,cols=4,rowh=232),
-           foot_y=1238,lab=24)
+    L=dict(logo=(56,36,76),tit=(56,124,96),tag_y=330,plate_y=372,pres=(0,500),
+           cant=dict(y=478,w=232,step=250,x0=540,fs=22,cols=3,rowh=0),
+           preg=dict(y=762,w=232,step=250,x0=540,fs=22,cols=4,rowh=200),
+           foot_y=1234,lab=24)
 def bust(k,a,b,cx,y,w,fs):
     h=int(w/BR)
     return f'''<div class="b" style="left:{cx-w/2:.0f}px;top:{y}px;width:{w}px">
 <img src="bust_{k}.png" style="width:{w}px;height:{h}px">
 <div class="nm" style="font-size:{fs}px;margin-top:-{int(h*0.13)}px">{a} <b>{b}</b></div></div>'''
 def group(lst,g,label):
-    out=[];cols=g['cols'];lab_h=int(L['lab']*1.9)
+    out=[];cols=g['cols'];lab_h=int(L['lab']*1.75)
     out.append(f'<div class="lab" style="top:{g["y"]}px;left:{g["x0"]}px">{label}</div>')
     for i,(k,a,b) in enumerate(lst):
         r,c=divmod(i,cols); n=min(cols,len(lst)-r*cols)

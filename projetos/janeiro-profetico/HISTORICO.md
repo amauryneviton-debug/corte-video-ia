@@ -206,3 +206,8 @@ O áudio transcreveu "presidente do Slack", mas o usuário corrigiu para "pastor
 **Causa:** a foto dele veio com o fundo xadrez "falso" (PNG salvo como JPG). O recorte antigo deixou a borda de trás do pescoço semitransparente e misturada com o xadrez claro, o que aparecia como uma névoa entre a orelha e a gola. Também sobrou um pedaço de xadrez entre a barba e o microfone, inclusive no busto do banner.
 
 **Correção:** novo recorte pelo `remove_background` do Higgsfield (`dl/08/recorte_higgsfield.png`). A borda foi apertada em 1 px e recebeu a cor do interior (`fill_bg`), para não sobrar linha clara → `dl/08/recorte.png` (o antigo ficou em `recorte_v1_falha_pescoco.png`). Os quadros do segmento foram refeitos com `build/p4frames.py` (mesmo movimento do `photos6.py`), o `v7_p4.mkv` foi renderizado de novo e o vídeo final remontado. `bust_p4.png` e os dois banners também foram refeitos.
+
+### Correção 30/12: banners com fotos tratadas e grade alinhada
+**Pedido:** fotos com pouca qualidade (Pr. Stefani Santos, Pr. Marcelo), miniaturas desalinhadas (Mariana "subindo", Gabriel desalinhado) e, no post, o Gabriel em cima da Morgana. "Não pode ficar com cara de amador."
+
+**Feito:** upscale 4K + recorte novo no Higgsfield para as 11 fotos; bustos refeitos por pontos do rosto (olhos na mesma linha, rosto do mesmo tamanho) em `banner/bust2.py`; grade nova no `banner2.py` com miniaturas iguais e espaçamento uniforme; post reorganizado (cantores numa linha própria). Ver `banner/README.md`, versão 3. Créditos Higgsfield usados: 44 (22 upscale + 22 recorte).

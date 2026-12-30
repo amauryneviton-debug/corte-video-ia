@@ -47,3 +47,10 @@ Os caminhos de `F` em `bust.py` apontam para a pasta de trabalho temporária da 
 - Cantores: Morgana Vieira, Gabriel de Jesus, **Mariana Melo** (`CANT` em `banner2.py`).
 - Busto da Mariana: `bust.py` id `m3`, a partir de `mariana_recorte.png` (foto enviada pelo usuário, fundo removido no Higgsfield e cortado acima do púlpito). Ajuste em `badj.json`: `"m3": {"dx": 0.32}`.
 - `bust_s3.png` (Nycolle) ficou guardado, mas não é mais usado.
+
+## Versão 3 (30/12): fotos tratadas e grade alinhada
+Pedido: "a qualidade das fotos… tem que estar tratada com resolução e nitidez… bem ajustadas e alinhadas… alinhamento horizontal e vertical, tamanho da miniatura".
+- Todas as 11 fotos (cantores e pregadores) passaram pelo upscale 4K do Higgsfield (`upscale_image`, 2 créditos cada) e depois pela remoção de fundo do Higgsfield. Os recortes ficam em `hd/` (reduzidos para 2200 px).
+- `bust2.py` gera os bustos: pega olhos e queixo de cada foto (`hd/landmarks.json`, MediaPipe Face Landmarker; a Mariana, de perfil, foi marcada à mão) e coloca todos com **os olhos na mesma altura (262 px) e o rosto do mesmo tamanho (olhos→queixo 168 px)**, centralizados. Pedaços soltos na borda (mão cortada) são removidos. Pr. Stefani: correção de cor e níveis (foto com luz azul de palco).
+- `banner2.py`: todas as miniaturas do mesmo tamanho em cada formato (story 262 px, post 232 px), mesma fonte de nome, colunas com espaçamento igual. No post o pastor presidente ficou menor para os cantores ganharem uma linha própria, sem sobreposição.
+- `bust.py` continua com as funções de tratamento (`fill_bg`, `retouch`) usadas pelo `bust2.py`.
