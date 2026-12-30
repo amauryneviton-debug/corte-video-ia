@@ -41,3 +41,9 @@ Os caminhos de `F` em `bust.py` apontam para a pasta de trabalho temporária da 
 - Listas `CANT` e `PREG`: (id, primeiro nome, sobrenome). O nome sai em uma linha, com o sobrenome em azul claro.
 - Dicionário `L` por formato: posições, larguras dos bustos (`w`), espaçamento (`step`), colunas e altura de linha.
 - Não usar `drop-shadow` junto com `mask-image` no mesmo elemento: a sombra fica cortada e aparece uma linha vertical ao lado do pastor.
+
+
+## Atualização 30/12: Mariana Melo no lugar da Nycolle Silveira
+- Cantores: Morgana Vieira, Gabriel de Jesus, **Mariana Melo** (`CANT` em `banner2.py`).
+- Busto da Mariana: `bust.py` id `m3`, a partir de `mariana_recorte.png` (foto enviada pelo usuário, fundo removido no Higgsfield e cortado acima do púlpito). Ajuste em `badj.json`: `"m3": {"dx": 0.32}`.
+- `bust_s3.png` (Nycolle) ficou guardado, mas não é mais usado.

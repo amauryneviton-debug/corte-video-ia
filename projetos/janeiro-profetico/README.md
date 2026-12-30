@@ -29,7 +29,7 @@ Este é o manual do projeto. Ele explica **como o vídeo foi feito, onde está c
 | 1 | intro | abertura | cartão | `build/card.html` (mode intro) | 9,4 s |
 | 2 | s1 | **Morgana Vieira** (louvor) | vídeo + foto no canto | `dl/01/alt3.mp4` · foto `dl/fotos/s1_f.png` | 7,8 s |
 | 3 | s2 | **Gabriel de Jesus** (louvor) | vídeo + foto | `dl/02/video.mp4` · `dl/fotos/s2_f.png` | 7,3 s |
-| 4 | s3 | **Nycolle Silveira** (louvor) | vídeo + foto | `dl/03/video.mp4` · `dl/fotos/s3_f.png` | 7,3 s |
+| 4 | s3 | **Mariana Melo** (louvor), no lugar da Nycolle Silveira desde 30/12 | vídeo + foto | `dl/13/video_mariana.mov` (14,5 a 21,8 s) · foto `dl/fotos/m4_f.png` · canto `pc/m4.png` · segmento `segmentos/v7_s3m.mkv` | 7,3 s |
 | 5 | p0 | **Pr. Marcos Vinicio** (PASTOR PRESIDENTE) | vídeo + foto | `dl/05/src.mov` · foto do flyer | 8,4 s |
 | 6 | s4 | **Pr. Marcelo Ribeiro** (palavra) | vídeo + foto | `dl/04/full.mp4` · `dl/fotos/s4.png` | 9,4 s |
 | 7 | p2 | **Pr. Luciel Portela** | vídeo + foto | `dl/06/video.mp4` · `dl/fotos/p2.png` | 9,7 s |
@@ -56,7 +56,7 @@ projetos/janeiro-profetico/
 │   └── comandos.md          ← todos os 337 comandos executados, em ordem
 ├── segmentos/               ← as 14 partes JÁ PRONTAS do vídeo final + o áudio final
 │   ├── v7_intro.mkv … v7_p8.mkv, v8_outro.mkv
-│   ├── list8.txt            ← ordem de montagem
+│   ├── list9.txt            ← ordem de montagem atual (com a Mariana; list8.txt era a versão com a Nycolle)
 │   └── mix_final.wav        ← áudio final (114 s)
 └── trabalho/                ← pasta de produção completa (scripts + fontes + recortes)
     ├── OBSERVACOES.md       ← regras e decisões do usuário, anotadas durante o projeto
@@ -100,7 +100,7 @@ Os scripts acham a pasta sozinhos: ela é a pasta acima de `build/`, ou a variá
 ### 3.1 Só remontar o vídeo (sem mudar nada)
 ```bash
 cd projetos/janeiro-profetico/segmentos
-ffmpeg -f concat -safe 0 -i list8.txt -c copy v8.mkv
+ffmpeg -f concat -safe 0 -i list9.txt -c copy v8.mkv
 ffmpeg -i v8.mkv -i mix_final.wav -map 0:v -map 1:a -c:v libx264 -preset slow -crf 17 -profile:v high \
   -pix_fmt yuv420p -c:a aac -b:a 320k -shortest -movflags +faststart final.mp4
 ```
@@ -177,6 +177,8 @@ Ajuste a config da pessoa (seção 3.3, passo 5), renderize só aquele segmento 
 16. **Montagem final só depois** que o usuário avisa que a lista de convidados terminou.
 
 ## 5. Problemas conhecidos e soluções
+- **Recorte de cabelo cacheado e roupa estampada**: o recorte local (GrabCut + PyMatting) comeu cachos e deformou o braço do casaco da Mariana. O usuário reprovou. A solução aprovada foi o `remove_background` do Higgsfield (`dl/fotos/m4_recorte_higgsfield.png`). Quando houver créditos, use ele primeiro para foto com cabelo cacheado ou fundo parecido com a pessoa; confira sempre lado a lado com a original.
+- **Legenda queimada no vídeo do convidado** (ex.: "Levita / Mariana Melo"): `build/s3m_legenda.py` acha os pixels parados e claros da legenda e preenche por inpaint.
 - **Instagram bloqueia o yt-dlp**: use o conector Apify (instagram-reel-scraper). Pode ser preciso liberar o host da CDN (`scontent-*.cdninstagram.com`) na rede do ambiente.
 - **Remoção de fundo paga**: Higgsfield ficou sem créditos e Canva pede plano pago. O recorte local (GrabCut + PyMatting) resolveu.
 - **Letras da parede atrás da cantora** "comiam" as tranças no recorte: máscara manual da letra e reconstrução da borda pela escuridão das tranças (`s1head.py` + ajustes no `HISTORICO.md`).

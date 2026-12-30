@@ -1,7 +1,7 @@
 # Banner v2: pessoas recortadas soltas no fundo (sem cards), pastor grande, data/hora/endereço no rodapé
 import sys
 fmt=sys.argv[1]
-CANT=[('s1','MORGANA','VIEIRA'),('s2','GABRIEL','DE JESUS'),('s3','NYCOLLE','SILVEIRA')]
+CANT=[('s1','MORGANA','VIEIRA'),('s2','GABRIEL','DE JESUS'),('m3','MARIANA','MELO')]
 PREG=[('s4','PR. MARCELO','RIBEIRO'),('p2','PR. LUCIEL','PORTELA'),('p3','PR. STEFANI','SANTOS'),('p4','PR. ROBSON','MALDONADO'),
       ('p5','EV. MILMER','ARAÚJO'),('p6','EV. ISAÍAS','SILVA'),('p7','EV. PAULO','JÚNIOR'),('p8','PR. R. V.','SILVA')]
 BR=900/770  # proporção do busto (largura/altura)

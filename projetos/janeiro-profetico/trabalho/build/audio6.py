@@ -27,7 +27,7 @@ LOC='vo/locucao.mp3'
 SEG=[('intro',9.4,(LOC,0.0,8.70),None),
  ('s1',P['s1']['L'],(LOC,8.80,11.02),(SD,SN,st['01']+P['s1']['src'],-16)),
  ('s2',P['s2']['L'],(LOC,11.06,12.54),(SD,SN,st['02']+P['s2']['src'],-16)),
- ('s3',P['s3']['L'],(LOC,12.57,13.97),(SD,SN,st['03']+P['s3']['src'],-16)),
+ ('s3',7.3,('vo/mar/t2.mp3',0.0,1.60),('stems13/vocals.flac','stems13/no_vocals.flac',14.5,-16)),  # Mariana Melo (substituiu Nycolle)
  ('p0',8.4,(LOC,14.12,18.00),('stems05/vocals.flac','stems05/no_vocals.flac',14.9,-20)),
  ('s4',9.4,(LOC,18.06,21.15),(SD,SN,st['04']+41.2,-20)),
  ('p2',9.7,(LOC,21.25,22.88),('stems06/vocals.flac','stems06/no_vocals.flac',49.9,-19)),

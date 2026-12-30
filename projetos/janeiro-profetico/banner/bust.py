@@ -7,6 +7,7 @@ F={ # id: (arquivo, topo do cabelo, queixo, centro do rosto x) em pixels da foto
 's1':(J+'dl/fotos/s1_f.png',253,512,403),
 's2':(J+'dl/fotos/s2_f.png',160,311,350),
 's3':(J+'dl/fotos/s3_f.png',212,405,395),
+'m3':('mariana_recorte.png',426,685,280),   # Mariana Melo (substituiu a Nycolle, s3)
 's4':(J+'dl/fotos/s4.png',224,410,415),
 'p2':(J+'dl/fotos/p2.png',85,304,597),
 'p3':('p3_cut.png',230,598,405),
@@ -68,7 +69,7 @@ def retouch(rgb, alpha, head):
     return np.clip(out,0,255).astype(np.uint8)
 
 def make(k, ow=OW, oh=OH, wf=2.7, topf=0.22, out=None):
-    f,t,c,cx=F[k]; h=c-t; a=ADJ.get(k,{})
+    f,t,c,cx=F[k]; h=c-t; a=ADJ.get(k,{}); fcx=cx
     z=a.get('z',1.0); cx+=a.get('dx',0)*h
     im=Image.open(f).convert('RGBA')
     cw=wf*h*z; ch=cw*oh/ow
@@ -80,7 +81,7 @@ def make(k, ow=OW, oh=OH, wf=2.7, topf=0.22, out=None):
     ca[...,:3]=fill_bg(ca[...,:3],ca[...,3],er)      # defringe na resolução original
     cr=Image.fromarray(ca).resize((ow,oh),Image.LANCZOS)
     ar=np.array(cr); s=ow/cw
-    head=((cx-box[0])*s,(t-box[1])*s,(c-box[1])*s)
+    head=((fcx-box[0])*s,(t-box[1])*s,(c-box[1])*s)
     rgb=retouch(ar[...,:3],ar[...,3].astype(np.float32),head)
     al=ar[...,3].astype(np.float32)
     # fades: lados e base

@@ -175,3 +175,26 @@ O áudio transcreveu "presidente do Slack", mas o usuário corrigiu para "pastor
 - Corrigida a linha vertical ao lado do pastor, causada pela sombra cortada pela máscara.
 - Pr. Stefani: corrigido o tom roxo da luz do palco.
 - Limite: as fotos de origem da Nycolle, do Pr. Marcelo e do Pr. Stefani têm pouca resolução. Ficaram nítidas o quanto a foto permite, sem inventar detalhe.
+
+
+---
+
+## Fase 6 (30/12): troca da cantora Nycolle Silveira pela Mariana Melo (vídeo e banners)
+
+**Pedido:** "A cantora Nicole não vai mais poder participar… substituir a Nicole pela Mariana Mello… pegar o ponto mais alto dela e colocar no lugar da Nicole. E também colocar na arte." Depois: "A foto para você usar é essa que eu tô te mandando agora. Não precisa usar um frame… coloque ela atrás do nome." E, sobre o primeiro recorte: "O braço dela aí do casaco ainda está deformado. Você está entrando muito com o recorte." / "Cabelo também… Precisa ser mais minucioso."
+
+**Grafia:** a legenda do próprio vídeo dela diz **"Mariana Melo"** (a mensagem dizia "Mello"). Usamos MELO; a pronúncia na locução é a mesma.
+
+**Vídeo (segmento s3, 7,3 s, mesma posição e duração da Nycolle):**
+- Fonte: `dl/13/video_mariana.mov` (576×1024, 60 s). Voz e instrumental separados no Higgsfield (`stems13/`).
+- Ápice: 14,5 s a 21,8 s. Escolhido pela maior energia da voz (janela que pula a locução) e por ter o rosto visível o tempo todo; termina entrando no refrão "Ele sempre resolve". Depois dos 23 s ela fica de costas.
+- Legenda queimada "Levita / Mariana Melo" removida em cada quadro (`build/s3m_legenda.py`).
+- Mesmo filtro de cor dos outros; zoom 1,1× (o vídeo dela já é fechado no rosto; 1,25× ficou apertado e mole). `zoom.py` id `s3m`.
+- Foto atrás do nome: a foto enviada pelo usuário (`dl/fotos/m4_orig.jpg`), recortada pelo Higgsfield e cortada acima do púlpito → `pc/m4.png` (`pcmake.py … l`), config `"pc":"pc/m4.png","pw":720,"pt":840`.
+- Locução: ElevenLabs Daniel Mercer, eleven_v4, "[animado, voz de locutor de evento] Mariana Melo!", 3 tomadas; usada a `vo/mar/t2.mp3` (0,00 a 1,60 s; a fala termina em 1,41 s, corte no silêncio). Conferida no Whisper: "Mariana Melo!".
+- Áudio: `audio6.py`, linha s3 trocada (a versão antiga ficou em `audio6_v14_nycolle.py`). Voz dela no mesmo nível dos outros cantores (−11 LUFS na janela).
+- Montagem: `list9.txt` (v7_s3m.mkv no lugar de v7_s3.mkv). Final: 1:54, −12,1 LUFS, pico −1,1 dB. WhatsApp 2 passes 5 Mbps.
+
+**Recorte, o que deu errado:** primeiro usei um quadro do vídeo (6,37 s); o usuário mandou uma foto melhor. O recorte local da foto (GrabCut + PyMatting, `m3cut.py`/`m4cut.py`) cortou cachos e deformou o braço do casaco. Reprovado. Trocado pelo `remove_background` do Higgsfield (havia 112 créditos), conferido lado a lado com a original: cachos inteiros, os dois braços com o contorno certo.
+
+**Banners:** `bust.py` ganhou o id `m3` (`banner/mariana_recorte.png`, topo 426, queixo 685, rosto x 280, `badj` dx 0,32 para mostrar o ombro); `banner2.py` CANT agora tem `('m3','MARIANA','MELO')`. `make()` passou a usar o centro do rosto original no tratamento de pele mesmo com dx. Stories e post regerados em `banner/` na raiz.
