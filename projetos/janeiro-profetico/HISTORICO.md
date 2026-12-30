@@ -198,3 +198,11 @@ O áudio transcreveu "presidente do Slack", mas o usuário corrigiu para "pastor
 **Recorte, o que deu errado:** primeiro usei um quadro do vídeo (6,37 s); o usuário mandou uma foto melhor. O recorte local da foto (GrabCut + PyMatting, `m3cut.py`/`m4cut.py`) cortou cachos e deformou o braço do casaco. Reprovado. Trocado pelo `remove_background` do Higgsfield (havia 112 créditos), conferido lado a lado com a original: cachos inteiros, os dois braços com o contorno certo.
 
 **Banners:** `bust.py` ganhou o id `m3` (`banner/mariana_recorte.png`, topo 426, queixo 685, rosto x 280, `badj` dx 0,32 para mostrar o ombro); `banner2.py` CANT agora tem `('m3','MARIANA','MELO')`. `make()` passou a usar o centro do rosto original no tratamento de pele mesmo com dx. Stories e post regerados em `banner/` na raiz.
+
+### Correção 30/12: recorte do Pr. Robson Maldonado (vídeo e banners)
+
+**Pedido:** o usuário marcou num print uma falha atrás do pescoço do Pr. Robson ("Houve um erro aí no pastor Robson Maldonado… só consertar essa falha").
+
+**Causa:** a foto dele veio com o fundo xadrez "falso" (PNG salvo como JPG). O recorte antigo deixou a borda de trás do pescoço semitransparente e misturada com o xadrez claro, o que aparecia como uma névoa entre a orelha e a gola. Também sobrou um pedaço de xadrez entre a barba e o microfone, inclusive no busto do banner.
+
+**Correção:** novo recorte pelo `remove_background` do Higgsfield (`dl/08/recorte_higgsfield.png`). A borda foi apertada em 1 px e recebeu a cor do interior (`fill_bg`), para não sobrar linha clara → `dl/08/recorte.png` (o antigo ficou em `recorte_v1_falha_pescoco.png`). Os quadros do segmento foram refeitos com `build/p4frames.py` (mesmo movimento do `photos6.py`), o `v7_p4.mkv` foi renderizado de novo e o vídeo final remontado. `bust_p4.png` e os dois banners também foram refeitos.
