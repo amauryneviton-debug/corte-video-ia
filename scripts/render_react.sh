@@ -27,9 +27,9 @@ echo "B pronto"
 # 1) abertura
 if [ -z "$ONLY_REACAO" ] && [ -z "$FORMATO2" ]; then
 ffmpeg -v error -y -loop 1 -framerate 30 -i cover_src.png -ss $AS -t $AD -i A.${EXT:-mov} -loop 1 -framerate 30 -i banner.png -filter_complex \
-"[0:v]scale=1080:-2:flags=lanczos,crop=1080:1250:0:${TOPY:-470},format=yuv420p[top];\
-[1:v]$ACROP,$HDR,scale=1080:740,fps=30,$RAMP[bot];\
-color=c=black:s=1080x1920:r=30[bg];[bg][top]overlay=0:0[t1];[t1][bot]overlay=0:1180[t2];[t2][2:v]overlay=0:0,format=yuv420p[v];\
+"[0:v]${TOPVF:-scale=1080:-2:flags=lanczos,crop=1080:1250:0:${TOPY:-470}},format=yuv420p[top];\
+[1:v]$ACROP,$HDR,scale=1080:740,fps=30,trim=start_frame=1,setpts=PTS-STARTPTS,${BOTVF}$RAMP[bot];\
+color=c=black:s=1080x1920:r=30[bg];[bg][top]overlay=0:0[t1];[t1][bot]overlay=0:${BOTY:-1180}[t2];[t2][2:v]overlay=0:0,format=yuv420p[v];\
 [1:a]loudnorm=I=-16:TP=-1.5:LRA=11,aresample=48000[a]" \
 -map "[v]" -map "[a]" -t $AD $ENC out/seg1.mp4
 echo "abertura pronta"
@@ -45,7 +45,7 @@ for f in $(ls engage*.png 2>/dev/null | sort); do
   EXTRA_IN="$EXTRA_IN -i $f"; EXTRA_F="$EXTRA_F;[$LAST][$((i+1)):v]overlay=0:${ENG_Y:-0}:enable='between(t,$st,$en)'[o$i]"; LAST="o$i"
   echo "pedido de comentário $i: $f de ${st}s a ${en}s"
 done
-# lembretes de seguir animados + efeito sonoro (follow1..3.png; FOLLOW=0 desliga). Intervalo: <=45 s: 10 s; <=90 s: 12 s; mais longo: 15 s. Se cair em cima de um pedido de comentário, desloca para depois dele.
+# lembretes de seguir animados + efeito sonoro (follow1..3.png; FOLLOW=0 desliga). Intervalo: <=45 s: 20 s; <=90 s: 28 s; mais longo: 38 s (FOLLOW_IV=n muda). Posição alterna entre 3 lugares; o som alterna entre 3 variações. Se cair em cima de um pedido de comentário, desloca para depois dele.
 NI=$((NE+2)); FOLLOW_F=""; FOLLOW_A=""; NS=0
 SEG=0; [ -f seguir_1.mov ] && [ -f seguir_sfx.wav ] && SEG=1   # botão Seguir->Seguindo com dedinho (scripts/gera_seguir.py); sem ele cai na pílula simples
 if [ "${FOLLOW:-1}" != "0" ] && { [ "$SEG" = 1 ] || [ -f follow1.png ]; }; then
@@ -54,7 +54,7 @@ if [ "${FOLLOW:-1}" != "0" ] && { [ "$SEG" = 1 ] || [ -f follow1.png ]; }; then
   PLAN=$(python3 - "$D" "${PCTS:-}" "$NE" <<'PY'
 import sys
 D=float(sys.argv[1]); pcts=[float(x) for x in sys.argv[2].split(',') if x]; ne=int(sys.argv[3])
-iv=10 if D<=45 else 12 if D<=90 else 15
+iv=int(__import__("os").environ.get("FOLLOW_IV","0")) or (20 if D<=45 else 28 if D<=90 else 38)
 eng=[(D*p/100-1.0,D*p/100+5.0) for p in pcts[:ne]]
 t=7.0; out=[]
 while True:
@@ -73,7 +73,8 @@ PY
     k=$((k+1)); en=$(python3 -c "print(round($st+3.6,2))"); n=$(( (k-1) % NF + 1 ))
     if [ "$SEG" = 1 ]; then
     EXTRA_IN="$EXTRA_IN -i seguir_$n.mov"
-    FOLLOW_F="$FOLLOW_F;[$NI:v]setpts=PTS+$st/TB[sg$k];[$LAST][sg$k]overlay=380:${FOLLOW_Y:-1092}:eof_action=pass[f$k]"; LAST="f$k"; NI=$((NI+1))
+    FP=$(( (k-1) % 3 )); case $FP in 0) FX=380; FDY=0;; 1) FX=30; FDY=0;; 2) FX=205; FDY=-34;; esac
+    FOLLOW_F="$FOLLOW_F;[$NI:v]setpts=PTS+$st/TB[sg$k];[$LAST][sg$k]overlay=$FX:$(( ${FOLLOW_Y:-1092} + FDY )):eof_action=pass[f$k]"; LAST="f$k"; NI=$((NI+1))
     else
     EXTRA_IN="$EXTRA_IN -i follow$n.png"
     FOLLOW_F="$FOLLOW_F;[$LAST][$NI:v]overlay=x='if(lt(t-$st,0.4),1080-660*(1-pow(1-(t-$st)/0.4,3)),if(gt(t-$st,3.2),420+660*pow((t-$st-3.2)/0.4,2),420))':y=1192:enable='between(t,$st,$en)'[f$k]"; LAST="f$k"; NI=$((NI+1))
@@ -83,7 +84,7 @@ PY
   NS=$k
   for j in $(seq 1 $NS); do
     st=$(echo $PLAN | cut -d' ' -f$j); ms=$(python3 -c "print(int($st*1000))")
-    if [ "$SEG" = 1 ]; then EXTRA_IN="$EXTRA_IN -i seguir_sfx.wav"; else EXTRA_IN="$EXTRA_IN -i sfx.wav"; fi
+    if [ "$SEG" = 1 ]; then SF=seguir_sfx_$(( j % 3 + 1 )).wav; [ -f "$SF" ] || SF=seguir_sfx.wav; EXTRA_IN="$EXTRA_IN -i $SF"; else EXTRA_IN="$EXTRA_IN -i sfx.wav"; fi
     FOLLOW_A="$FOLLOW_A;[$NI:a]adelay=${ms}:all=1,volume=1.0[s$j]"; NI=$((NI+1))
   done
 fi
@@ -103,9 +104,9 @@ if [ -n "$LAYOUT_INV" ]; then   # reação (b_pp) em cima 1080x740, vídeo reagi
 FC="[0:v]scale=1080:-2:flags=lanczos,crop=1080:1250:0:${TOPY:-250},fps=30,$RAMP[top];\
 [1:v]format=yuv420p[bot];color=c=black:s=1080x1920:r=30[bg];[bg][bot]overlay=0:0:shortest=0[t1];[t1][top]overlay=0:670:shortest=0[t2]$EXTRA_F$FOLLOW_F;[$LAST]format=yuv420p[v];$AUD"
 else
-FC="[0:v]scale=1080:-2:flags=lanczos,crop=1080:1250:0:${TOPY:-470},fps=30,format=yuv420p[top];\
-[1:v]$RAMP[bot];\
-color=c=black:s=1080x1920:r=30[bg];[bg][top]overlay=0:0:shortest=0[t1];[t1][bot]overlay=0:1180:shortest=0[t2]$EXTRA_F$FOLLOW_F;[$LAST]format=yuv420p[v];$AUD"
+FC="[0:v]${TOPVF:-scale=1080:-2:flags=lanczos,crop=1080:1250:0:${TOPY:-470}},fps=30,format=yuv420p[top];\
+[1:v]${BOTVF}$RAMP[bot];\
+color=c=black:s=1080x1920:r=30[bg];[bg][top]overlay=0:0:shortest=0[t1];[t1][bot]overlay=0:${BOTY:-1180}:shortest=0[t2]$EXTRA_F$FOLLOW_F;[$LAST]format=yuv420p[v];$AUD"
 fi
 ffmpeg -v error -y -i reagido.mp4 -stream_loop -1 -i b_pp.mp4 $EXTRA_IN -filter_complex \
 "$FC" \
